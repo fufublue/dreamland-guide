@@ -26,6 +26,7 @@ dist-ssr
 
 # ===== 測試用資料 =====
 /src/engine/test/
+/src/tools/strength-v2/calculations/test
 
 # ===== 不需要上傳的舊檔案（確認不再使用後才啟用）=====
 # /src/App.css
