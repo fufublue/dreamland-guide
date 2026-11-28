@@ -58,11 +58,11 @@ export default function BackToTop({
           justifyContent: "center",
 
           padding: 0,
-          border: "1px solid #D8CDEB",
+          border: "1px solid var(--border)",
           borderRadius: "50%",
 
-          background: "#FFFFFF",
-          color: "#8565B5",
+          background: "var(--surface)",
+          color: "var(--accent)",
 
           boxShadow: "0 3px 10px rgba(0,0,0,0.15)",
 

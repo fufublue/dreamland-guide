@@ -58,18 +58,25 @@ export interface ActivityImages {
 }
 
 export interface ActivityEvent {
+    /** 活動名稱 + 陸服首次開始日期，作為不受試算表列位影響的穩定 ID */
     id: string;
-    name: string;
-    type: string;
+    /** 陸服活動開始日期（YYYY-MM-DD） */
+    cnStartDate: string;
+    /** 台服活動開始日期 */
     startDate: string;
+    /** 台服活動結束日期 */
     endDate: string;
+    /** 顯示用台服日期文字 */
     dateText: string;
     rerun: string;
+    name: string;
+    type: string;
     images?: ActivityImages;
     note?: string;
     link?: string;
 }
 
+/** GAS 與 GitHub 活動資料共用的外層回應格式 */
 export interface ActivityDataResponse {
     success: boolean;
     updatedAt: string;

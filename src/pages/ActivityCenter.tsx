@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import type {
-  ActivityEvent,
-  ActivityDataResponse,
-  ActivityView,
-} from "../types";
-import { fetchWithVersionCache } from "../versionCache";
-import { DATA_VERSIONS } from "../data/dataVersions";
+import type { ActivityEvent, ActivityView } from "../types";
+import { loadActivityData } from "../data/activityData";
 import PageHeader from "../components/PageHeader";
 import Icon from "../components/Icon";
 
@@ -86,49 +81,13 @@ function getRerunClass(value: string): string {
 
 /* ===== 活動項目 ===== */
 
-/* ===== CSV 資料解析 ===== */
-
-function parseCSV(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let inQuotes = false;
-
-  text = text.replace(/^\uFEFF/, "");
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-
-    if (char === '"') {
-      if (inQuotes && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else {
-        inQuotes = !inQuotes;
-      }
-    } else if (char === "," && !inQuotes) {
-      row.push(field);
-      field = "";
-    } else if (char === "\n" && !inQuotes) {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else if (char !== "\r") {
-      field += char;
-    }
-  }
-
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-
-  return rows;
-}
-/* ===== 活動資料的圖片配對程式 ===== */
+/* ===== 活動圖片路徑 ===== */
 function resolveImagePath(path?: string): string | undefined {
   if (!path) return undefined;
+
+  // 新版活動 JSON 使用相對於網站根目錄的 data/images/... 路徑。
+  // 保留完整網址相容性，避免未來資料來源真的提供外部圖片網址時被錯誤拼接。
+  if (/^https?:\/\//i.test(path)) return path;
 
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 }
@@ -200,7 +159,7 @@ function ActivityItem({
               {images.map(([name, src]) => (
                 <img
                   key={name}
-                  src={src}
+                  src={resolveImagePath(src)}
                   alt={`${event.name} ${name}`}
                   loading="lazy"
                 />
@@ -372,136 +331,9 @@ export default function ActivityCenter({ icon }: ActivityCenterProps) {
         setLoading(true);
         setError("");
 
-        const data = (await fetchWithVersionCache(
-          "activity-data",
-          DATA_VERSIONS.activityData,
-          async () => {
-            const csvUrl =
-              "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUhkNXcmlY_9hVmBx6uQPcrQpJJUdgOaMVFOIuVDW3na0ir98e6DqzFh8WvkMJUgbNVNKmaB6wZxW1/pub?gid=1900196781&single=true&output=csv";
-
-            const [csvResponse, jsonResponse] = await Promise.all([
-              fetch(csvUrl),
-              fetch(`${import.meta.env.BASE_URL}data/activities.json`),
-            ]);
-
-            if (!csvResponse.ok) {
-              throw new Error("CSV 活動資料讀取失敗");
-            }
-
-            if (!jsonResponse.ok) {
-              throw new Error("舊活動圖片資料讀取失敗");
-            }
-
-            const csvText = await csvResponse.text();
-            const legacyData =
-              (await jsonResponse.json()) as ActivityDataResponse;
-
-            if (!legacyData.success || !Array.isArray(legacyData.events)) {
-              throw new Error("舊活動圖片資料格式不正確");
-            }
-
-            const rows = parseCSV(csvText);
-
-            if (rows.length < 3) {
-              throw new Error("CSV 活動資料格式不正確");
-            }
-
-            const headers = rows[1].map((value) => value.trim());
-
-            const getColumn = (name: string) => headers.indexOf(name);
-
-            const requiredColumns = [
-              "台服時間線",
-              "復刻情況",
-              "活動",
-              "活動類型",
-            ];
-
-            if (requiredColumns.some((name) => getColumn(name) === -1)) {
-              throw new Error("CSV 缺少必要的活動欄位");
-            }
-
-            // 以活動名稱配對圖片，不依賴試算表列號或日期。
-            // 活動整列移動後，圖片仍會跟著相同活動名稱。
-            const normalizeMatchValue = (value: string) =>
-              value.trim().replace(/\s+/g, " ");
-
-            const legacyMap = new Map<string, ActivityEvent[]>();
-
-            legacyData.events.forEach((event) => {
-              const key = normalizeMatchValue(event.name);
-              const matched = legacyMap.get(key) ?? [];
-              matched.push(event);
-              legacyMap.set(key, matched);
-            });
-
-            const events: ActivityEvent[] = [];
-
-            for (const [rowIndex, row] of rows.slice(2).entries()) {
-              const getValue = (name: string) => {
-                const index = getColumn(name);
-                return index === -1 ? "" : (row[index]?.trim() ?? "");
-              };
-
-              const dateText = getValue("台服時間線");
-              const name = getValue("活動");
-              const type = getValue("活動類型");
-
-              if (!dateText || !name || !type) continue;
-
-              const dateParts = dateText
-                .split("~")
-                .map((value) => value.trim());
-
-              const startDate = dateParts[0];
-              const endDate = dateParts[1] || startDate;
-
-              const legacyId = `row-${rowIndex + 3}`;
-              const matchKey = normalizeMatchValue(name);
-              const matchedEvents = legacyMap.get(matchKey);
-              const legacyEvent = matchedEvents?.shift();
-
-              const csvLink = getValue("連結");
-
-              events.push({
-                id: legacyId,
-                name,
-                type,
-                startDate,
-                endDate,
-                dateText,
-                rerun: getValue("復刻情況"),
-                images: legacyEvent?.images
-                  ? {
-                      pool1: resolveImagePath(legacyEvent.images.pool1),
-                      pool2: resolveImagePath(legacyEvent.images.pool2),
-                      pool3: resolveImagePath(legacyEvent.images.pool3),
-                      freeCharacter: resolveImagePath(
-                        legacyEvent.images.freeCharacter,
-                      ),
-                      ssr: resolveImagePath(legacyEvent.images.ssr),
-                      carriage: resolveImagePath(legacyEvent.images.carriage),
-                    }
-                  : undefined,
-                note: getValue("備註") || legacyEvent?.note || "",
-                link: /^https?:\/\//i.test(csvLink)
-                  ? csvLink
-                  : legacyEvent?.link || "",
-              });
-            }
-
-            return {
-              success: true,
-              updatedAt: new Date().toISOString(),
-              count: events.length,
-              events,
-            };
-          },
-        )) as ActivityDataResponse;
-
-        if (!data.success || !Array.isArray(data.events)) {
-          throw new Error("活動資料格式不正確");
-        }
+        // 活動中心直接使用第一階段建立的共用資料讀取器。
+        // 活動 ID、日期、備註、連結及圖片路徑皆以新版 activities.json 為準。
+        const data = await loadActivityData();
 
         if (!cancelled) {
           setEvents(sortByStartDate(data.events));
@@ -848,7 +680,7 @@ export default function ActivityCenter({ icon }: ActivityCenterProps) {
                                 .map(([name, src]) => (
                                   <img
                                     key={name}
-                                    src={src}
+                                    src={resolveImagePath(src)}
                                     alt={`${event.name} ${name}`}
                                     loading="lazy"
                                   />
