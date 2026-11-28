@@ -1,10 +1,11 @@
 {
   "success": true,
-  "updatedAt": "2026-11-28T08:29:47.966Z",
+  "updatedAt": "2026-11-28T17:15:29.811Z",
   "count": 129,
   "events": [
     {
-      "id": "row-4",
+      "id": "馬戲團魅影_2023-08-16",
+      "cnStartDate": "2023-08-16",
       "startDate": "2025/10/29",
       "endDate": "2025/11/12",
       "dateText": "2025/10/29~2025/11/12",
@@ -12,16 +13,17 @@
       "name": "馬戲團魅影",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awfStbSwFnUH-M3lhUH15v2PvMLRa3TuRPRx27kUl5FFxAlm9XIpawpxK7UU5nPShFXJ8DLEuvjgkQwT_0fF95J1XFz7HKv2nd7W9Hp0Iym_qREZNzbCdx4sWFcMyEmL7dwr_7Iv_N7GYtVvEMzQyD6GNuI5zlTXRLIg2p40j7MBcSd=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azW4p4nkhYi_iUWCXkDL3RyTgErX0bAtrsk6C0b_qjTAY7WRw7gE6IQgBd48qjc4G6HpsuoS1yfLm9Fz8PFWvLW0ChadPzJHG7rIw9KXB1tRGvdNbZrmvZamaI2sTgL3wPyOTmEYu1ClAEA1k5kLrTPW4Bwi7TVinwKPBtdIN0H_Agi=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azJqyfp8yXPq2sqrabZgWN12FeLmzdRr24C6PjyK7o4QFtLa2JwMSmZBGZf0dt3Gluch2BPNXcFw4hH5qWiH4ctphTBJ4BYG2q3nuHrDks6ExdvxLc-qz8GPP8b0Kp_FDHWkKwQyQZoAh8ioCkpWSogNiiizF7ZVcGlCI3e8BX2AMzI=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "ssr": "https://docs.google.com/sheets-images-rt/ADdU-azvKB6kGlsEn6eZlMoHjk3i-UPmVUofuOYAb9dGs7bU9dVlOvtbaOnyyzlYQmX078ziwx7_1Xw_UAQKCahbCo8wEG4eBEgjqLgVuqAw0s1r8mmebTPjU2aff6bzJ4lyVNqtR-pYDaf9XtNDlAk0wWrlp7WrosADkmU5qp4M_lwDMQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8bed31dd706a0f37e1716a3268b2d059531c5da7800d5954def242363f473a8a.jpg",
+        "pool2": "data/images/ca6337b1791a4f61c925c334966dcbc96c4c2e5b40ef92c42b54c8cad70356e9.jpg",
+        "freeCharacter": "data/images/92d07fed1cc45b96b21b507c59f08f3725c80c3cec090739a8603365263ccb85.jpg",
+        "ssr": "data/images/7c38d6b2e81068a6febb673349a92b44187734bb56fb262c245f06ee3351ab0f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-5",
+      "id": "輕曳的砂礫_2023-08-30",
+      "cnStartDate": "2023-08-30",
       "startDate": "2025/11/12",
       "endDate": "2025/11/26",
       "dateText": "2025/11/12~2025/11/26",
@@ -29,15 +31,16 @@
       "name": "輕曳的砂礫",
       "type": "主線劇情",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awy9SBFbVUxx75_RGdTtYPmmbPk_8x3Ff1IokWTjEP-bgQhgH61r9hxXPZ9kDdpjsxwP0I0PbJNrcDa2GVRV6zw3JuZ6HBAPKGronJ7mdLhqxumGRM2VDlKLpj3b3Y5r-XCawa3s4nbk3dsBAENuzuNnDZofF8qjjf6NwrxjLxNG_Ha=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-az6z8iAJ_xXqJEFp7z2aAUVZAJSLH3EOPN8tOThrh2VcrPhcwGPOqdeIxy3M3Jkv5gqH8m-Y2NpWPlHCG2vhL9NwK_5azcrA2lfYpykxGiePFelUJKBCClK9nlXa1WM7Ppg1EwYBd17cj9DRqCoTjUy1C7RNSlNtwGqlxTSzDLFnF2J=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "ssr": "https://docs.google.com/sheets-images-rt/ADdU-azxuaj54Di48HNO0N7jLLhuTm6vuW827RGZiLFNwnLKNfxjReG8jHtk7RMltx9zeAK0zhOsHmSgJvImBeTLWg946BA6WdwXr8F4_sXmWq22TlBMRAnFM8qR575n9P6Lya5m6A3g3A7miHe7_4eyddewBmAz05Fbzm4a6AghEf_BAg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/0bdc4b9c08a0efb97adff53959d4e13a478526368b0dba05c07f6afb162a1971.jpg",
+        "pool2": "data/images/9d2d8598caae0d3e957d720a6bf71cf9abbc32b7151491a3d3382949f0cedccf.jpg",
+        "ssr": "data/images/2d9a76ff51b47ba0dfc869808b62fe781f930e35bc69c0dc95361e283a174527.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-6",
+      "id": "夜鶯邀約-午夜的朦朧會談_2023-09-06",
+      "cnStartDate": "2023-09-06",
       "startDate": "2025/11/19",
       "endDate": "2025/12/03",
       "dateText": "2025/11/19~2025/12/03",
@@ -45,15 +48,16 @@
       "name": "夜鶯邀約\n午夜的朦朧會談",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axDea1biBT2h6TXIMSOcTirLtfHNpzN_uYIfVgfl4hrjd0q92I1NLQgtH93h41_tqxIsePLtRxeVKSPPHDk_tSXVPBhuSuUdevq6NTQl_CWIYOtxiLIkGFXFpS6gEtOcjQLw2f6lYmTYb8UsKgepuo_E7O86WtoI3ANNs9TCJ7GaZwM=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-aziC_KfIOMh_tCkungVW6GhK9EGWDA1mNMEXO6YUb4Wgu_XaNmjTLX7lDDE4bHAAQl1RiRiEa4d1XukkHtJSUCdvDlA7Au-5fClX0cEATk0vP04ErVKtD6fSRo7AHepS3-KRtxw5BHecjzbijPjZjaY6SIk0W4Zg2tq0D5Ljtxd9Q=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-az3SQ7gBNH6TKf2ctzxXxdf9PRvF9JQtoV7vGGYS6AVlVBBGBe-6-VxxMcznV5HzhvmVJXmj9XzFgOkDTci4ke1-pd--vIDbCOSBgVHI74g48415PrpPu5OJ_I4LbVx9cV-8sj0AHhqScVbXf0TqVwXLmOIAfdvoNt1Yxa_4UfwokAK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8d0090809458476a6199864faec3fbee487c6da03c8fe7b71bb63601611155f2.jpg",
+        "pool2": "data/images/bc2d52850873ba629896e9a188989f6f2a6783c937865aee0d388244b33612b8.jpg",
+        "freeCharacter": "data/images/b11ee90a667f2868cceccf1c0f667bac3eb62bbbb32a1655e81b5b6252246d54.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-7",
+      "id": "初夏！-黃金沙灘與水上樂園_2023-09-20",
+      "cnStartDate": "2023-09-20",
       "startDate": "2025/12/03",
       "endDate": "2025/12/17",
       "dateText": "2025/12/03~2025/12/17",
@@ -61,15 +65,16 @@
       "name": "初夏！\n黃金沙灘與水上樂園",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayuTF0NceqTr5MsoshhYBW2_7Vtp1n__u8sU7AHnuFGsPIz1JbhhYG6P7Hz_l1XTlQD5QGhefkUn_uM93uV5M__qVHeAvReW-Q7qK28CfXhYgz80S4SPM_cRui8_6njV4fBvndBhsYJ3r58RinSAJ7Ft5McKdkYZeHFH_Ms0SpT3rZs=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axLiDehV9ftewzbAlNEOkcH3xvN6n_Dce_tCLEkjSzj3MCTbzZ5YAI29L6ZCMN6CmXa5U8gGfbAzRpnf5YpHj3d6W9LAHYr398qbaNy6H_JhoWqVeyZmYdSlUKGMQwbmrCBW99WZZWHl8T1ZOMncuzny6ONxcNUuX7raJItpjvQ3PY_=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azCTAqhTkFvagtsO22MJeTtqZ1V4c_zuPmTiQ-5B-NA_AEENkUDnUdu-nyMPBnqqISPnzxTO9iTnXkHyjmAVRMhtqS1Ha9oxPuPKSACDOtLT98Sgk1TD2HYmNxA8eANkxP8Jqc0afG57L7-C3fuiil5xhqI2vcfBSmPtn-x9sQvWhBK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/408675a019ffd79b760993b2e044fa0117c1d2a0cf14132853311ba2305bd244.jpg",
+        "pool2": "data/images/a7a9a84ed56b35712891e4b6148b85d8cae6896f7f097c39a51854344bcf711d.jpg",
+        "freeCharacter": "data/images/8c1b91a23849c07000a839cb9cf37da131238af649dfb9b7dae93c8c3461c4a4.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-8",
+      "id": "盛夏！-湛藍海岸與水槍激戰_2023-10-04",
+      "cnStartDate": "2023-10-04",
       "startDate": "2025/12/17",
       "endDate": "2025/12/31",
       "dateText": "2025/12/17~2025/12/31",
@@ -77,15 +82,16 @@
       "name": "盛夏！\n湛藍海岸與水槍激戰",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aysFWWB-qcHP4Swv7hHl_iCBOhk1NQM_GLombwH96hrmYuEr-kgdVTsrA0KLHusf-2c_cEdEk3rTG17qcYai1koMmvXgEYhQ_MxnYWTLpCDUYHbAoH78necWKM9E99AqMRBBh0QaGgUXFOUDZi4e1GUwXaU6UU0eKKPY6AuwyJxpofB=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-aw7pEA4GXtEMqweRNozoKz1BulMy4u_Hbu6lZqMxq4xVgT7OpUqv-wtl-j-p6-YM0S0YuT06PvKu0EMNh2BWgBj6hL4xchEgZPrA7OtsNBb4BhSr_Fhr3PTWHsYFVlxqVoTTLVKfj7LV1t8NhfWQ3QWV069O75nc02grsuv89TJgSda=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awFbaoR22CW4sN2rJ_rBA8zpbDkvT-U9jgA5fdtNQN4-iunhZZJ47eX5NasaAtQJEj41evahRoKHM18ux7K4Q5agf9e69MMi-5fnc6lTGfTm7rzobDeAqt-KQJZQeUaNrV8wBXxkW7VDltqVq6q0n1tRgl5jaB0HdM_go_kc0bHgad-=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/941cdfd9d85339b41fca04fed976999d7bcadf7994019493efa7ac1238a2bb21.jpg",
+        "pool2": "data/images/5804f383da416e9f1de0da9d7c500f738ff38cad49a770700f206ba02aa98c79.jpg",
+        "freeCharacter": "data/images/899d4375277ca4ca30871045451df210636ce5413a2a58bb77c5b08228cbd6bb.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-9",
+      "id": "特別邀約-可可迪_2023-10-18",
+      "cnStartDate": "2023-10-18",
       "startDate": "2025/12/24",
       "endDate": "2026/01/07",
       "dateText": "2025/12/24~2026/01/07",
@@ -93,13 +99,14 @@
       "name": "特別邀約\n可可迪",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axP_CvTjyWucEmNGBSAT5zhM-Ru7CHWPmYTEO5gpZGG3NRp65_3miurBE6Z9X_HVk2Oh4O3EtgkhYzeMJ75MfdF5m608WHKR62rDgxSwI71LoV93IpadC6Q_vBUTFvNLx3eZFc8sNQy5EiPuYIzUEdA9h4d7pDnYCatTSjthveOmULg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "freeCharacter": "data/images/f414a3f895eb0c3458081e98cb7bfea40f1e39ddef71d32d0acafe7e6a6adeb5.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-10",
+      "id": "聚光燈下的懸案_2023-10-25",
+      "cnStartDate": "2023-10-25",
       "startDate": "2025/12/31",
       "endDate": "2026/01/14",
       "dateText": "2025/12/31~2026/01/14",
@@ -107,15 +114,16 @@
       "name": "聚光燈下的懸案",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awU9icHPghykHzICsxGxP4xGB7DYw5c0x4QkZO-Yq7K3byvGtJGoKDfGklHAlu6GOs1BTUafLetzsXlKsqwMnOrlX93NaS0L-pOLJFz2gSbG6eM5CeiDzhS_ZuOMDWHO6f7U7MA01OH7tzELcbaEco-YEtQUQk2R6HTLOkVFQcaex9I=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axmGxiJRZolZxDwoB3n1Hdta6Xmv5TxdW7qp39_GnQKi4o-ZHTI0uQ8nAQCRhwGK4DjGkBdPxisTo4TI612CowFKsFTB3jZafxi-prrB9ef2XiKr6FLcwu70XJD-uetyjdr5YELlNV9ayCKwBlI-TB2tjUW-mkpnySt-0fQksXk-2dR=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aynGlT7Jjkr88vHermp_5IP8xj_Mz7RyWE5LZJbibcp1_8U20B0zp_YQwiyy_EyJmQjI5Yk-1kteqOwLpXZnvGJ5QuDgMaetrl-MHkGM9Tt4GOlEQf-1b2i9tF2SF-vMMbtxrRo6xUInzVwcOYDQ2IiwQ9tp9pr2FJAOUJanPzqEu1m=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/901b2724100c3371b9bb64b351c88075809803fbec6a7acf521008a5060b1fe8.jpg",
+        "pool2": "data/images/84d3f4384c8c52b2e848f00d21ce3722dd2d232ee6496b6384824d277557b2d1.jpg",
+        "freeCharacter": "data/images/361c89a0ccd6803443eec3e9e911d6cc1d3711a1cd7572d6ab73515121663b65.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-11",
+      "id": "深淵的獄火_2023-11-15",
+      "cnStartDate": "2023-11-15",
       "startDate": "2026/01/14",
       "endDate": "2026/01/28",
       "dateText": "2026/01/14~2026/01/28",
@@ -123,14 +131,15 @@
       "name": "深淵的獄火",
       "type": "主線劇情",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay8QHdcmT7jCp1JpRIn_AkWYOKy-UrZE9djhu0I6lOulHpLEd2nJBiiAyK82EUjoUshtE1Gk2MkrkzRQE4QhmNOW1T2hzPrzjPUr9eq8nKvvIqfVOpGp2h06ptKlANYrjMdTzMxWXbnPe8cT7-VNOijZh9CmpN8inSY1TMPWShrnrWc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azEd_2Qur550e80l1gjbuVxvHtZkQDCSraoaNrXI5qAHdq142Wnl8x3kDPY2nVAWQ-E9d0MqJHSLlzz1H1WvFuOgi-Dr9PrswnJTh8TH1_HsAfm_PkD5vEW4Y_p8v8HUioZNt00HaQ7hYRIesRmRURqmAryKDzzGU2BlrPyVlAbvYey=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f0e856e6c2a5d63fe2f7cb09d3602897b4300823f960c1d348d973034e1bf814.jpg",
+        "pool2": "data/images/8d592a0c07cb4280fec5e833e576b339404c0561b99815e99fdafa668237b5ab.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-12",
+      "id": "特別邀約-京彥_2023-11-22",
+      "cnStartDate": "2023-11-22",
       "startDate": "2026/01/14",
       "endDate": "2026/01/28",
       "dateText": "2026/01/14~2026/01/28",
@@ -138,13 +147,14 @@
       "name": "特別邀約\n京彥",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ay9321orOyplQU8oexFPzNm85k2IIS9oP60aJYfv1ArRh-X-8pd6aOuCHzDF-zSzEcwIwJmQCRv7Gs9-NsAo4pNREjEbBYFmEMRGvfSvqL9iCzLFD9uWjLiHUwDnaFiM0CSY_4OujstFTwx_sig0KeOMhSxnp5AHL04DBVfdjmiwV_Z=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "freeCharacter": "data/images/23ef99c8a02e2e9e8fb632adc54c9c67ecc0e1d854abc3f433d002ea07d208cb.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-13",
+      "id": "夜鶯邀約-雨夜的特別營業_2023-11-29",
+      "cnStartDate": "2023-11-29",
       "startDate": "2026/01/21",
       "endDate": "2026/02/04",
       "dateText": "2026/01/21~2026/02/04",
@@ -152,15 +162,16 @@
       "name": "夜鶯邀約\n雨夜的特別營業",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axSKJ1VFr6sin98scFbfm6myeNbVmuBrW2GEeBorNBdXVpBToJlWPcKcaPKnKh85sNw5hYhzhhM1mHqMySLiY3MHlkdJftMEHqceD-X0Iae0oD-flxH3btCHw2Sjt78W4OTG7ZNyEQuZgPIhMZOGkptCqV6wTKANdWrtbfiAnqvpQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azvDlN9Lciqlyxmv2JHX1pDwmyVj1Qa7rKjfqbNA1x7aVJVgHzYM7k5MsCT4z0cUQwwq5ENnTjUm5NsKIQUJqsH737fJU-P6Jw5LeJTo0XurA-6rzz8pD1X1Lb12pIfT5hCg6gLq-RrvSlHdxGnXaN-4qsygYUAwrwZEaPf15AJpN8l=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awfQcGi7sl5PeuM6zt22fhh-QvXvkx2j2JLUXii-HpcwbHs1d28596mM0FmT9Dv_g3iHAtw4jkOT4A1yK-Y8cd_nEMu26Q5pnB1dyEqIgLr14qYZv_KaMZ51y0XFxmcfPOWZDXTCMCCmUQvIy5SiZGPSmsabv30NWehFfDzHv_vAQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/98dc2575891e2589519789c11d54e44d28d808d257f80915a971f685b60bfa1f.jpg",
+        "pool2": "data/images/d292435ffc3b12030ab617bf40f8ab39f7fc07d24162e29c3387878d3bbc1d6d.jpg",
+        "freeCharacter": "data/images/c8e293744899d33597c2a908bfbeaee5121fd8cd525997bc262a8c8b62a34924.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-14",
+      "id": "冥府的渡船_2023-12-20",
+      "cnStartDate": "2023-12-20",
       "startDate": "2026/02/04",
       "endDate": "2026/02/18",
       "dateText": "2026/02/04~2026/02/18",
@@ -168,15 +179,16 @@
       "name": "冥府的渡船",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axtmin2pTZU4dHnvxuOp8uGHLAnVnZ_Ce1xKArHfxsFKGzTPsdGoZ2543uRpffR9TFIvRLIsnf4zKktV2cq3xyM8LmMZuPSTIZWPl6c65FQ0_mDlZN0rG6ffW072TwZGdghOmUVV2gBuEuz9qgi32sNk1puPEwsihc3M61bTJu_ndcf=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awiedZEkYMOd8sLredH3Vgm7TdAP8TEKsZnLf7lF82M2yXhYpazV5w4zzd260ZbdoXhuEo2QgaUW39WM9OcezMGC9pRXi2O0z99RqCuGCcM1U8a_WUh6E3eK2cGDC9SIXD7HXs4U56Y6z_NLD7oh3CX8Sp9dL741-VrB7Lk01vNtaIQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awPO_-oZv7sJwrLlDOdXRckrMJQjpBw_Yw9aWZAuCGVts4XojVEQDjk5GaUk7MlSIFe8X5wDlWHpcPSHD8YoO_Q0v9HoUZgC6qZbpmSDDAkUKJT0-oxq41ErDEReFrrr5eZj42WQRzQYRytmv-CwjII4GEhDAN3cLilmO1K-JRDd9k6=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/1bdd647afa069b88cf88e99cb299e6b5432ffcb1d1b3ab5c5b9bdba0d6531cf2.jpg",
+        "pool2": "data/images/5029dff66992cfb2f26b4f08eb3902d66fa5b1a50c100db6602c3670c453df4c.jpg",
+        "freeCharacter": "data/images/2ae5f669c595f926d903706152066a4f1b461bd6e6a504b7e461aab7f72e1347.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-15",
+      "id": "風雪中的-溫泉鄉_2024-01-10",
+      "cnStartDate": "2024-01-10",
       "startDate": "2026/02/18",
       "endDate": "2026/03/04",
       "dateText": "2026/02/18~2026/03/04",
@@ -184,15 +196,16 @@
       "name": "風雪中的\n溫泉鄉",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axZcGWWqLYKzJDaI3yvZ74W6X8pEkWwqqHf7k6oTF5Cy_DTwCYAkfyThL_2nMUrFbyqLsUCTIqluod2aWDCP6oQsiR6GCjXIf_twuln_GYNr1Uke1cFqHbPD6_Gg6znlyXrS5DCuwMcquo-SrJVn246CLDuWVDNfM7xSJP_L7aRK43j=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awtbMv9ecQ1ZKJwTUbcb2XukczVw5zIM-v5TelWPKYYMQjLMXGy8ZnPa7HImob7XoNQT-oSZF7zGWpXHHiKc2blZ3zaOPT9qM8UND0Fg0FwmzAQtj5cVwZUuih8dPBHnZH6GEtRVnQLCVjKoYFXocYUnRxg3V5ZS_plYY3Hz_EHofgZ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azfH-Pwt3AdyE7-VnLw3N_o8C42S7rZpYBU3qM0K2d6XvRK8Pq9foBYFH2tfQmz1afqvl7WG_wBzHoiOUainRVCOzVmF5JSOFiTwiP7lNFYFlmBV-jEySDgkuj8NNd-2DEHkzQOC_gaB-6VcVOUdV47cq8NTRJGH4ZkyMvAZVQNwbF1=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/442b13d92292e5d9ef851ac37076f0575722cca46ca5bff8bee16a59d2d3b46c.jpg",
+        "pool2": "data/images/f34d793f7bf812e7254e80fba93d35d91215baa1b548f1a52426201a768539c6.jpg",
+        "freeCharacter": "data/images/e7bca423523f2591aa826ccfeb5081ee4a367e63b4be0588190a4e90b8bf1200.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-16",
+      "id": "特別邀約-斯絨_2024-01-24",
+      "cnStartDate": "2024-01-24",
       "startDate": "2026/02/25",
       "endDate": "2026/03/11",
       "dateText": "2026/02/25~2026/03/11",
@@ -200,13 +213,14 @@
       "name": "特別邀約\n斯絨",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azXyWlqBBTACT_T1sS8qQHGzXWaVyf1ft5_s7hmAjhqCSmrSBvJ8NkYt_yYNoRSdgj2cogCdYng4r7RhSSqwYI1Z0j4Vr9lu6DbPxBjK6eD9eFUDf5Gc4BuR2QW-i1n2v_gtUfRcwnh6PH52Y9yKtKysvOIrKpQzUtqex8rRYU5yGt5=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "freeCharacter": "data/images/01efe7e9881c8d1c9409fe5e5a6554f410cbedf646b35360aeaeeb3db9b0c071.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-17",
+      "id": "冬日的花車大遊行_2024-01-31",
+      "cnStartDate": "2024-01-31",
       "startDate": "2026/03/04",
       "endDate": "2026/03/18",
       "dateText": "2026/03/04~2026/03/18",
@@ -214,15 +228,16 @@
       "name": "冬日的花車大遊行",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azJjof3g3wsjjCIhhyDG5iiRh7FIxRFiN0iF5g230MQgtpAD_yST6EgO9Nfl0jneeutDjQTf_nHU003t9DUjyuOE2oImbQpmYcSeliL5X3iHjh9DKEKPBYoHy3AP5vTI_KYUTwmU42pXeCbxWyr_QXj8JllOPaJkgnKXz7WkrvbhY4k=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayVSo6FdpKsG1aCM37FE5VYYkfFfIJ0i-Z0jhyb1KDJMJidjnfWkTqgN1-l4XP11-IaPRhw6yELI6kJ2AgPcJmaH7Vkj6PntQN95KS3Gp7TmEUdukUySi6jBC9iK4yU2POMTPqRN6fEpX_hQWGkLpKfGFA0tMZcH96AYulmkacKT0-g=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ax8ak86l5iCofGfzMefgHnS5wBxQ5WT1LAm5-ht4-cAURn_OARe7dh15Tp3-R1KUuqc5ayENZK5eixFczQ-oBJma1cLAEuQhQGQ_blpiK1rEPhmW3ZQVsh-DiZbTQlLinGS1ttwiO8V-oTKK_siRqKkrQqTesJny-12XXecWN_HOFHj=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b09b1cd88bb16829e6c1b7426ac97b9214f75c3392e8d65efc081f86e6515cc3.jpg",
+        "pool2": "data/images/8c339a5c4f2c89add8573d9cff30e1d430b8344b226915b040ca6dc9ebb2e792.jpg",
+        "freeCharacter": "data/images/d0ff357d54a785f0fb90caa3a0dc99f712eab61a845d7772a754b876987bbc50.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-18",
+      "id": "權杖的棺匣_2024-02-28",
+      "cnStartDate": "2024-02-28",
       "startDate": "2026/03/18",
       "endDate": "2026/04/01",
       "dateText": "2026/03/18~2026/04/01",
@@ -230,14 +245,15 @@
       "name": "權杖的棺匣",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az6_UHV9-dEBNjoNuU2MQuAu3bqpcGMh9iL0y65czAWUFRp9ESEkpmNkRuGcYeWFaYSkTyeR6HtAjm1qULYe9zpTnGx2JypQ0M1L1I8SG7cvoSxgX0oZ6a1wB8y_AIRu9xqq7hKwRnoVmUUZOIZE3mA3qMdOJkmg7bY8I874zs40wfh=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aybFqqKlFs8c4OyXYOmA7XyStu8aTObCs7hA1ZxzedBwuWGSlMbNJtbWY_5FyPsSzyiUc6a-dgLfnkGvbHZD-m6W-r40wRpPTQin0S9M5CIJ-hF1zEyGC7boYkLyn47F9dnKYHMa40RRdAni-tLUC8zuWXzwXX-H6GGUKdOSkzVJvSr=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/de63fec340f15b455613e2c3719184031379fb8eff92cb225a0a4dffef3bfe51.jpg",
+        "freeCharacter": "data/images/c2ede9516132634d8b837c689b70f5b436afe0abad9427b6c33045f5f37c5181.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-19",
+      "id": "青草牧場_2024-03-20",
+      "cnStartDate": "2024-03-20",
       "startDate": "2026/04/01",
       "endDate": "2026/04/15",
       "dateText": "2026/04/01~2026/04/15",
@@ -245,15 +261,16 @@
       "name": "青草牧場",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axmKfd1c-lehuMgjFyIVTHk7koTorh8yf90w2e5rPfVWrmIYI22wibMzEZUB59L7MNWU7Wcxrf2d4lR63cuFUFtPnqCBIDaZa3pivsW8E3HhYT11lFvNJZf__tMPmx8kxiVVxVFCiKJaz9YT6Lqxv9wasRwWBr_ZUQPiuaC7URouane=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayfGVsi8aBuqh0UTnO4D6jmiquTsGfwUNjDZOUnalFgVdO7AbPAd84rCMVLSu93a9imoEEzS9ONQTd5duji7brNpplmozQXAMXy-lUxJiBuxk0hsO9KvbOlcQqkPdJjDsUknCk2n1OkXSpuDAgVJfNUsIZHM_gR-g4e3alvSdajEBwE=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awJ-epnttRwshDKcx8e1VVE7ldMY_2tWuVwaqErFlHxNo0xFZv9wLQYBVJBHYgS20e_FWdRcegjyfZ25GQkPcUvZbDL8F48EHTk15_-oGc-PKWPwmnhMBRLPibYWpsO3d29wZ8L6OW9Qrde-CptRSHY0tau0nbJC2r49U1k8_C8Hdpg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8e764be8dc80df79d7159690da029656f5fa28dc18e3da604b253b72f59bbbbf.jpg",
+        "pool2": "data/images/90400355a98b13d2f7aac45c245e8e28a43a3076cd8f5da74c1f3d64d237478b.jpg",
+        "freeCharacter": "data/images/20b45eca697749d7e82c36a1c13e99d0bc197fd3b92c8dd97b37f24e6c880abb.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-20",
+      "id": "馬戲團魅影_2024-04-10",
+      "cnStartDate": "2024-04-10",
       "startDate": "2026/04/15",
       "endDate": "2026/04/22",
       "dateText": "2026/04/15~2026/04/22",
@@ -261,16 +278,17 @@
       "name": "馬戲團魅影",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awfStbSwFnUH-M3lhUH15v2PvMLRa3TuRPRx27kUl5FFxAlm9XIpawpxK7UU5nPShFXJ8DLEuvjgkQwT_0fF95J1XFz7HKv2nd7W9Hp0Iym_qREZNzbCdx4sWFcMyEmL7dwr_7Iv_N7GYtVvEMzQyD6GNuI5zlTXRLIg2p40j7MBcSd=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azW4p4nkhYi_iUWCXkDL3RyTgErX0bAtrsk6C0b_qjTAY7WRw7gE6IQgBd48qjc4G6HpsuoS1yfLm9Fz8PFWvLW0ChadPzJHG7rIw9KXB1tRGvdNbZrmvZamaI2sTgL3wPyOTmEYu1ClAEA1k5kLrTPW4Bwi7TVinwKPBtdIN0H_Agi=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azJqyfp8yXPq2sqrabZgWN12FeLmzdRr24C6PjyK7o4QFtLa2JwMSmZBGZf0dt3Gluch2BPNXcFw4hH5qWiH4ctphTBJ4BYG2q3nuHrDks6ExdvxLc-qz8GPP8b0Kp_FDHWkKwQyQZoAh8ioCkpWSogNiiizF7ZVcGlCI3e8BX2AMzI=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "ssr": "https://docs.google.com/sheets-images-rt/ADdU-azvKB6kGlsEn6eZlMoHjk3i-UPmVUofuOYAb9dGs7bU9dVlOvtbaOnyyzlYQmX078ziwx7_1Xw_UAQKCahbCo8wEG4eBEgjqLgVuqAw0s1r8mmebTPjU2aff6bzJ4lyVNqtR-pYDaf9XtNDlAk0wWrlp7WrosADkmU5qp4M_lwDMQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8bed31dd706a0f37e1716a3268b2d059531c5da7800d5954def242363f473a8a.jpg",
+        "pool2": "data/images/ca6337b1791a4f61c925c334966dcbc96c4c2e5b40ef92c42b54c8cad70356e9.jpg",
+        "freeCharacter": "data/images/92d07fed1cc45b96b21b507c59f08f3725c80c3cec090739a8603365263ccb85.jpg",
+        "ssr": "data/images/7c38d6b2e81068a6febb673349a92b44187734bb56fb262c245f06ee3351ab0f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-21",
+      "id": "夜鶯邀約-月夜的微醺夢鄉_2024-04-17",
+      "cnStartDate": "2024-04-17",
       "startDate": "2026/04/22",
       "endDate": "2026/05/06",
       "dateText": "2026/04/22~2026/05/06",
@@ -278,15 +296,16 @@
       "name": "夜鶯邀約\n月夜的微醺夢鄉",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axIqMGmn60WanE3nybKhPVqeVU5MQGN3fur3ilUUxpRdYA1Bp3mAe2vsQkeuoW3V6Eb2AzNoILH-o9quoAIWXghzNEJZyxHB2tZRFhnCW113snWAUJhQ8psN9PKprWWSPiw7-uxNNoAfIzUhItx6fJGsMrDi7qUqM2zyOGs__Q55IWc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awLzskNJ1mxcXLPGvBmgH1VhVATfZgvwvdI39mt8P9hQQHAolSO4upmrOUdziFoStDkI9B9RKv6hZnxxw_5nVj1AUCe7Y7SBJpmcQSqFXW2J372gJQhuA9J9lD3PL5R8VbfdQE3D6QxuNUQYVtmOQidka1v24fkDNfpj7Q86C37-Dx-=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayGmAIWK5O7mlvStWXs1GEevrcw7RFegILPycs1J4eMXMwwZWjJY8_z-VdIitUkNjF2fY68TBGrJI0F-XEt5UzixEdYW9lkJONoQmfjtFbNc6rU5AdJjwIaL2OzldYqP9wcGw2b2yiDHca65ULvLA-_x2vdmrrJfkJcn7pJH-_1xijn=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/a05aad9278f4bb27179a288c0c31972501b1b0580d2ddd180c0c1987f24affb4.jpg",
+        "pool2": "data/images/c5ce731b83deec20d720151eae82b534cf4c49527483e2c0c40e054adae88175.jpg",
+        "freeCharacter": "data/images/40a7209115a9ae4908ba5dc435341bfc88276502353159f22db72e61c0f5f779.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-22",
+      "id": "夜鶯邀約-午夜的朦朧會談_2024-05-08",
+      "cnStartDate": "2024-05-08",
       "startDate": "2026/05/06",
       "endDate": "2026/05/13",
       "dateText": "2026/05/06~2026/05/13",
@@ -294,15 +313,16 @@
       "name": "夜鶯邀約\n午夜的朦朧會談",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axDea1biBT2h6TXIMSOcTirLtfHNpzN_uYIfVgfl4hrjd0q92I1NLQgtH93h41_tqxIsePLtRxeVKSPPHDk_tSXVPBhuSuUdevq6NTQl_CWIYOtxiLIkGFXFpS6gEtOcjQLw2f6lYmTYb8UsKgepuo_E7O86WtoI3ANNs9TCJ7GaZwM=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-aziC_KfIOMh_tCkungVW6GhK9EGWDA1mNMEXO6YUb4Wgu_XaNmjTLX7lDDE4bHAAQl1RiRiEa4d1XukkHtJSUCdvDlA7Au-5fClX0cEATk0vP04ErVKtD6fSRo7AHepS3-KRtxw5BHecjzbijPjZjaY6SIk0W4Zg2tq0D5Ljtxd9Q=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-az3SQ7gBNH6TKf2ctzxXxdf9PRvF9JQtoV7vGGYS6AVlVBBGBe-6-VxxMcznV5HzhvmVJXmj9XzFgOkDTci4ke1-pd--vIDbCOSBgVHI74g48415PrpPu5OJ_I4LbVx9cV-8sj0AHhqScVbXf0TqVwXLmOIAfdvoNt1Yxa_4UfwokAK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8d0090809458476a6199864faec3fbee487c6da03c8fe7b71bb63601611155f2.jpg",
+        "pool2": "data/images/bc2d52850873ba629896e9a188989f6f2a6783c937865aee0d388244b33612b8.jpg",
+        "freeCharacter": "data/images/b11ee90a667f2868cceccf1c0f667bac3eb62bbbb32a1655e81b5b6252246d54.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-23",
+      "id": "滿月的鬼謠_2024-05-15",
+      "cnStartDate": "2024-05-15",
       "startDate": "2026/05/13",
       "endDate": "2026/05/27",
       "dateText": "2026/05/13~2026/05/27",
@@ -310,14 +330,15 @@
       "name": "滿月的鬼謠",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azO8HfjZ8_tgKd38s8SHgkQEXUA6ZlvWW14vk6GiexrqatYkTUkjNPx-XmPpyh1f5zhRzOaDTToBMMq6PGgblmEUEx27ejeVh4pGD25So3lmt_gEw-y236K1RhMYtFUCZuqtSroVUElGlGrOZDnY7eOIhKte2LIJzVR4ckk6bqPY8iC=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ax0WLCi4r8m8LvQNHNYJ0Q-I9mkAfsbdwima2CnBS4s_JOqabDn4inNQtFWFd_8MkKYcjWobtysLWZHftSgL-qrN4LzD3fkOdHxRMOErklX9EghbhwU-cFZ7dI3vmCPbUjKA-ApgUyABEmiTQaRrp6AOuaoBn5f_CbtiG2enIGcGA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b8b24ea67b73da31fdff4168a12ce03e0bdceb91792113da56847953f99360ba.jpg",
+        "freeCharacter": "data/images/0b50b36ecc1d0d9aa46c93a6fbc86eee8bdce4ac5c070b5e0cb7aa3e72ef0ec1.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-24",
+      "id": "初夏！-黃金沙灘與水上樂園_2024-06-05",
+      "cnStartDate": "2024-06-05",
       "startDate": "2026/05/27",
       "endDate": "2026/06/03",
       "dateText": "2026/05/27~2026/06/03",
@@ -325,15 +346,16 @@
       "name": "初夏！\n黃金沙灘與水上樂園",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayuTF0NceqTr5MsoshhYBW2_7Vtp1n__u8sU7AHnuFGsPIz1JbhhYG6P7Hz_l1XTlQD5QGhefkUn_uM93uV5M__qVHeAvReW-Q7qK28CfXhYgz80S4SPM_cRui8_6njV4fBvndBhsYJ3r58RinSAJ7Ft5McKdkYZeHFH_Ms0SpT3rZs=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axLiDehV9ftewzbAlNEOkcH3xvN6n_Dce_tCLEkjSzj3MCTbzZ5YAI29L6ZCMN6CmXa5U8gGfbAzRpnf5YpHj3d6W9LAHYr398qbaNy6H_JhoWqVeyZmYdSlUKGMQwbmrCBW99WZZWHl8T1ZOMncuzny6ONxcNUuX7raJItpjvQ3PY_=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azCTAqhTkFvagtsO22MJeTtqZ1V4c_zuPmTiQ-5B-NA_AEENkUDnUdu-nyMPBnqqISPnzxTO9iTnXkHyjmAVRMhtqS1Ha9oxPuPKSACDOtLT98Sgk1TD2HYmNxA8eANkxP8Jqc0afG57L7-C3fuiil5xhqI2vcfBSmPtn-x9sQvWhBK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/408675a019ffd79b760993b2e044fa0117c1d2a0cf14132853311ba2305bd244.jpg",
+        "pool2": "data/images/a7a9a84ed56b35712891e4b6148b85d8cae6896f7f097c39a51854344bcf711d.jpg",
+        "freeCharacter": "data/images/8c1b91a23849c07000a839cb9cf37da131238af649dfb9b7dae93c8c3461c4a4.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-25",
+      "id": "學院的試卷風暴_2024-06-12",
+      "cnStartDate": "2024-06-12",
       "startDate": "2026/06/03",
       "endDate": "2026/06/17",
       "dateText": "2026/06/03~2026/06/17",
@@ -341,15 +363,16 @@
       "name": "學院的試卷風暴",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azdIFeUpEsAeCYqGXAP51xc-BePVuZS3Uu51GBKroCeLb0fq_KEcQf_v2-Q-ku6Ok7G_s70y80jhChHT2VAcCCfrP85Gb-0cTJhB4OtJDifMIh1UP6eYRVrQDNC_v2JulHNQ38pAktSz3BP46apy2wYVH-yGNE6CCUet_nqM5IhO_1W=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axn-t0c4-y-QHkJMZAU0QbdRSlXJkBFpK17MLAJpjIX2iTd8cibzQCcqbnn35WtG7bwQAsqhu7v33MAtgkxkwlU35pYdNs5LO_gq9R7bAuARyUclTsuhcTDBQMS36sk1JWlN8qQNo6WxzFiY6pOaGdEgNjneSBg14OFkXyEs8qUrt7b=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azpAlT05Ta-ST3_CycBiit33MdB_1SDcd61P4YI1Pv1O1GgoE5YB5aPQL1ULo29nPJkvGug_tP_Y0NnuSxx76aGEFW_ChvsFLU399hPAkzb3Fj0GMlPnUko1DmAhs5zBJnzn09kt8GcjFggRczb0PVuam26IjUWMyMjEtaZbDUrgJh8=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f645680acfe6f94ff571232a9f7435dd4167ecc5c5358c39d75e422dd4449bb6.jpg",
+        "pool2": "data/images/d88ef85feaa91b9dcd3f39e086d4a0d2a4f9c706a88d90edab6d36ddbb87c008.jpg",
+        "freeCharacter": "data/images/9ff5cd5a05986a9655677f2501d6936aab1152c7eebe01d9c0a4c634b2c0c98f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-26",
+      "id": "專屬時刻-雷塞爾_2024-06-26",
+      "cnStartDate": "2024-06-26",
       "startDate": "2026/06/17",
       "endDate": "2026/06/24",
       "dateText": "2026/06/17~2026/06/24",
@@ -357,13 +380,14 @@
       "name": "專屬時刻\n雷塞爾",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axRf1-7GvaEYiDBDoCjt5ZR76_wQ-TACpg90MbvN5DBcQQLNPDYnSbc9fKpfhuRwHCEXHMRoFS9_q5_7ESGTcMmrX6_LVd_437JCzeOylPqFInX9iQkbTBKzqhnlerFutkS-Z-tXGtzNUfGWbQk4BpWSqlo1_rJIEC2WZzGtvoNnrnJ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/395baaa8494594d7ef87fbed943cb5da63e557b98e00a17d6a33461795c3452d.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-27",
+      "id": "盛夏！-湛藍海岸與水槍激戰_2024-07-03",
+      "cnStartDate": "2024-07-03",
       "startDate": "2026/06/24",
       "endDate": "2026/07/01",
       "dateText": "2026/06/24~2026/07/01",
@@ -371,15 +395,16 @@
       "name": "盛夏！\n湛藍海岸與水槍激戰",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aysFWWB-qcHP4Swv7hHl_iCBOhk1NQM_GLombwH96hrmYuEr-kgdVTsrA0KLHusf-2c_cEdEk3rTG17qcYai1koMmvXgEYhQ_MxnYWTLpCDUYHbAoH78necWKM9E99AqMRBBh0QaGgUXFOUDZi4e1GUwXaU6UU0eKKPY6AuwyJxpofB=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-aw7pEA4GXtEMqweRNozoKz1BulMy4u_Hbu6lZqMxq4xVgT7OpUqv-wtl-j-p6-YM0S0YuT06PvKu0EMNh2BWgBj6hL4xchEgZPrA7OtsNBb4BhSr_Fhr3PTWHsYFVlxqVoTTLVKfj7LV1t8NhfWQ3QWV069O75nc02grsuv89TJgSda=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awFbaoR22CW4sN2rJ_rBA8zpbDkvT-U9jgA5fdtNQN4-iunhZZJ47eX5NasaAtQJEj41evahRoKHM18ux7K4Q5agf9e69MMi-5fnc6lTGfTm7rzobDeAqt-KQJZQeUaNrV8wBXxkW7VDltqVq6q0n1tRgl5jaB0HdM_go_kc0bHgad-=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/941cdfd9d85339b41fca04fed976999d7bcadf7994019493efa7ac1238a2bb21.jpg",
+        "pool2": "data/images/5804f383da416e9f1de0da9d7c500f738ff38cad49a770700f206ba02aa98c79.jpg",
+        "freeCharacter": "data/images/899d4375277ca4ca30871045451df210636ce5413a2a58bb77c5b08228cbd6bb.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-28",
+      "id": "專屬時刻-沙菲_2024-07-10",
+      "cnStartDate": "2024-07-10",
       "startDate": "2026/07/01",
       "endDate": "2026/07/08",
       "dateText": "2026/07/01~2026/07/08",
@@ -387,13 +412,14 @@
       "name": "專屬時刻\n沙菲",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayKJcb_STe9WyqtnYMPogsc3Jr4lCaVpthTUdjntyF5wS0Bz4hkmwIh37cghD7ZttU0ZhpEiIlAtxfa3Qsen0GBIns4v3jOWLX_O6b4een6unNqSZRSjCGcQ1vz0YG5l1Zu_YHII2L0HPyaQQZsgq4UU7iBzsboO2kayn0NKVD4mW7q=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/deb1bd79b9970c6a90fc3fde3fe65ab0694e724cbfc8dec1ef0aa92d76478f1e.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-29",
+      "id": "星辰的高塔_2024-07-24",
+      "cnStartDate": "2024-07-24",
       "startDate": "2026/07/08",
       "endDate": "2026/07/22",
       "dateText": "2026/07/08~2026/07/22",
@@ -401,13 +427,14 @@
       "name": "星辰的高塔",
       "type": "主線劇情",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awxb3KR-D67Y9cjDqCbeR0ratzL9qULAvR0z9X-WnUKMQ_n7Ts_aO2HC45_Wey-wLiWGOWxNmLh_E0xLbAGfAhpMb53XbTBLv0zTXgC0pccOt1075_qczBxWGOdUfbr5M6ErY6jDidm9cv2VmmMJAjm0Wj-fYu4OtpGwV2NNKkS6sl4=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/6d39422dd5ef8aeaad18b23d7e4cf0ba96f80bc74353ec4947375a0aa15cc2ae.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-30",
+      "id": "專屬時刻-默狄厄_2024-07-31",
+      "cnStartDate": "2024-07-31",
       "startDate": "2026/07/15",
       "endDate": "2026/07/22",
       "dateText": "2026/07/15~2026/07/22",
@@ -415,13 +442,14 @@
       "name": "專屬時刻\n默狄厄",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awyR6qhu-wdlsBR8B8GkDvSQ4kOF5i7RpR74ref_Os8i-7twYabLe5YMh77fmJGjyWhSOvTKaKcxIG1ffC4b74LydOyI71zMPcgymqeiKUcp5AsqajQlxjXxPJAlIEYIJZ2t4NXC6Tr86ZNI1Sovdoq7JdUHcXRl8NVJOKUVFga7vY3=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/327be886ce9ee0d60fd1fcddf7a44f72076b60956c18847da384d3d5e9820b8b.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-31",
+      "id": "驚奇！-熱帶海島與竊竊私語_2024-08-07",
+      "cnStartDate": "2024-08-07",
       "startDate": "2026/07/22",
       "endDate": "2026/08/05",
       "dateText": "2026/07/22~2026/08/05",
@@ -429,15 +457,16 @@
       "name": "驚奇！\n熱帶海島與竊竊私語",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awa16Oryxjscla-2QcpoYr6OIs5o8OuosV-atAE58xmrZM72KuHfPA2_jz60bsn3HI2vTuDR0loNhlp7tm92ZcB7178xJLXJcfJoPgr9fr9EdJ5b0Wg_F6iMGIw7oUjocqD54pzDQh9oXyhvfAiYcNa9KA8gA7rPXdgIIq4fHGxjQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-aygygZYCiF5LmAv4-Ni58iQswNAGLResDO8XgJZ9ZcBMPQK_jtAgO3gk3WQqJFpUUDS8NpmGlMD1w17afDVJpgxc-Mkqc4IZ7y_688PgFXg6X_VTqn2TQh_q03cpwdzzHh6NbBvni39TRGrIhaAwzRawiTb5RR5jcW1oP9nf1SBMTnf=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azUS_JM3IpM30nH1TEp918tjWjeGdJ5ZClLJ-bjLkQZq3ckG-HcS6d_yrbGuZ5uxp_hIPQp-nra6tjdvcwqWXeXAEiiCnWQOqwH6zbVaKAQNGuCij0WXzEWtEhPit1j9I_wBVfEQi5ZtmnB2ETpbcIDOmxPL_42MfBZdo1M2_i8nIKi=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/5e11fc3a47146dfaef5d655ee2537efb3c1e044f9a974f872f814f38b30514af.jpg",
+        "pool2": "data/images/dfa113c283a63f43f6623fa7e621824b922c941cc1ca9f5f087d7946eae0c322.jpg",
+        "freeCharacter": "data/images/637c108a9308d09a0870cd4db7d26f849bc17d6631a82ede28f04ced6fc5e604.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-32",
+      "id": "聚光燈下的懸案_2024-08-21",
+      "cnStartDate": "2024-08-21",
       "startDate": "2026/08/05",
       "endDate": "2026/08/12",
       "dateText": "2026/08/05~2026/08/12",
@@ -445,15 +474,16 @@
       "name": "聚光燈下的懸案",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awU9icHPghykHzICsxGxP4xGB7DYw5c0x4QkZO-Yq7K3byvGtJGoKDfGklHAlu6GOs1BTUafLetzsXlKsqwMnOrlX93NaS0L-pOLJFz2gSbG6eM5CeiDzhS_ZuOMDWHO6f7U7MA01OH7tzELcbaEco-YEtQUQk2R6HTLOkVFQcaex9I=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axmGxiJRZolZxDwoB3n1Hdta6Xmv5TxdW7qp39_GnQKi4o-ZHTI0uQ8nAQCRhwGK4DjGkBdPxisTo4TI612CowFKsFTB3jZafxi-prrB9ef2XiKr6FLcwu70XJD-uetyjdr5YELlNV9ayCKwBlI-TB2tjUW-mkpnySt-0fQksXk-2dR=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aynGlT7Jjkr88vHermp_5IP8xj_Mz7RyWE5LZJbibcp1_8U20B0zp_YQwiyy_EyJmQjI5Yk-1kteqOwLpXZnvGJ5QuDgMaetrl-MHkGM9Tt4GOlEQf-1b2i9tF2SF-vMMbtxrRo6xUInzVwcOYDQ2IiwQ9tp9pr2FJAOUJanPzqEu1m=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/901b2724100c3371b9bb64b351c88075809803fbec6a7acf521008a5060b1fe8.jpg",
+        "pool2": "data/images/84d3f4384c8c52b2e848f00d21ce3722dd2d232ee6496b6384824d277557b2d1.jpg",
+        "freeCharacter": "data/images/361c89a0ccd6803443eec3e9e911d6cc1d3711a1cd7572d6ab73515121663b65.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-33",
+      "id": "專屬時刻-奇琪蒂_2024-08-28",
+      "cnStartDate": "2024-08-28",
       "startDate": "2026/08/12",
       "endDate": "2026/08/19",
       "dateText": "2026/08/12~2026/08/19",
@@ -461,13 +491,14 @@
       "name": "專屬時刻\n奇琪蒂",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axl-hgIXI-DKmv-l-g2Tp82QfMq-WM09EwgKFaEkUBnO2H_nNXTaKTQvL-6akNqkWtgYTGYeL2n05JBE68HeqEyAFl2o2BqaOhX4-qPpLWLCTS5dgNIjD929yxazEO7-zAwPh6lWmQyFWk3j2AKKu3ql_yB_-oFwjgWl4-gzm8ISQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/c7c83d371fef9a68518a5d89e69dd4fff21119d1c8e5f9b2d002c139ea9f3d42.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-34",
+      "id": "夜鶯邀約-幻夜的熱沙盛夏_2024-09-11",
+      "cnStartDate": "2024-09-11",
       "startDate": "2026/08/19",
       "endDate": "2026/09/02",
       "dateText": "2026/08/19~2026/09/02",
@@ -475,15 +506,16 @@
       "name": "夜鶯邀約\n幻夜的熱沙盛夏",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayLtYLDcYicm792lnstZBLnil2oUEi_DXw3UnA_VymC7vy3AwSJ6JzHwhmZ0a_jT9XfM1DS_O76DEJPM_WvqjhWH0V3RerZdauKfQ4Mw_3G4WrNci7D61PiShzmQcs_ma3rXOB-ryPu9I2TVO4jc7fu2SDs8ahbNE9jJWKxmvTas6wX=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awHSrGPqWXo23EdNi6Qr6AJUpZB_pTRXm_mbC9FGHYDPsJ-V6L7Rst1WCvInxLfsX0HutW22QEHs6dB4Bv2PboKjWuOF5vb2Se_5Ixq9587fsxuWXTjLeHb1HIGI2egb_C-NK42jKvo9aDG4xdqwvLvUjlh9Hsapa9zMGNV2CEo7MdA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azA_-eXA0QbDYhcCktLsixOPYxiwy27G0KDNJoh7uURjecexu-HNU3wv5qEpeoylLVAAM2qTxjfNdzublKXgB7IokswIWPpYSkDhjdzhLLTRdKkOaOaXOcPMdGNL3Yh7lgkV4gkcUlxWJ6rRP4HiSP7U3gqK1Xe3QMkEqWDPRtpbQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/782372ad77f2e3d69800966c1e6be9fdee0eced8ca3bd2ed67e92528fa677308.jpg",
+        "pool2": "data/images/32e7cce073af3c39dae6ebc46a10bfda578d0fb28d912da48f2fcb8c311555ae.jpg",
+        "freeCharacter": "data/images/ae78134a230e738901db9005b709f827104729151fc2eb0405ee426249fff74d.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-35",
+      "id": "專屬時刻-伊斯雷爾_2024-09-25",
+      "cnStartDate": "2024-09-25",
       "startDate": "2026/09/02",
       "endDate": "2026/09/09",
       "dateText": "2026/09/02~2026/09/09",
@@ -491,13 +523,14 @@
       "name": "專屬時刻\n伊斯雷爾",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axvegMWK87sHxf9KvYsMf7-LzAJrNUhDAU83BwX6fApqTplByzjdbAJE2gLZlB852O2h_KyX-xG6Gn957lQqv3ly7XMaNlvHkPuVTt5lNJ9-Bx1gQe0CNK7FC5UV6pJW77xCrYfjin5qkl2XtCLZDy6siSO-qSEfr5-XbwKZPiMuJFe=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/718c291b8abebb8094d975fcd7c35e46d776804d1ec0a09beb905cf14a47d690.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-36",
+      "id": "夜鶯邀約-雨夜的特別營業_2024-10-02",
+      "cnStartDate": "2024-10-02",
       "startDate": "2026/09/09",
       "endDate": "2026/09/16",
       "dateText": "2026/09/09~2026/09/16",
@@ -505,16 +538,17 @@
       "name": "夜鶯邀約\n雨夜的特別營業",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axSKJ1VFr6sin98scFbfm6myeNbVmuBrW2GEeBorNBdXVpBToJlWPcKcaPKnKh85sNw5hYhzhhM1mHqMySLiY3MHlkdJftMEHqceD-X0Iae0oD-flxH3btCHw2Sjt78W4OTG7ZNyEQuZgPIhMZOGkptCqV6wTKANdWrtbfiAnqvpQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azvDlN9Lciqlyxmv2JHX1pDwmyVj1Qa7rKjfqbNA1x7aVJVgHzYM7k5MsCT4z0cUQwwq5ENnTjUm5NsKIQUJqsH737fJU-P6Jw5LeJTo0XurA-6rzz8pD1X1Lb12pIfT5hCg6gLq-RrvSlHdxGnXaN-4qsygYUAwrwZEaPf15AJpN8l=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awfQcGi7sl5PeuM6zt22fhh-QvXvkx2j2JLUXii-HpcwbHs1d28596mM0FmT9Dv_g3iHAtw4jkOT4A1yK-Y8cd_nEMu26Q5pnB1dyEqIgLr14qYZv_KaMZ51y0XFxmcfPOWZDXTCMCCmUQvIy5SiZGPSmsabv30NWehFfDzHv_vAQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-awX2ZGIZIUeARZzOgefus4j6Oqj0pTUUauCWHMuM12alsyCBn5B0LiOOipErr_K1fP2kmHFR273S9IZ_OiFYrZRRnFJa2lwQjUcGY0PoBb_3zR-nFnoQNSw1put0sXe0eb6VfeseRX1OM1LhmXAQVQomVDUkf1UKX9g7l8MnkLm_9E_=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/98dc2575891e2589519789c11d54e44d28d808d257f80915a971f685b60bfa1f.jpg",
+        "pool2": "data/images/d292435ffc3b12030ab617bf40f8ab39f7fc07d24162e29c3387878d3bbc1d6d.jpg",
+        "freeCharacter": "data/images/c8e293744899d33597c2a908bfbeaee5121fd8cd525997bc262a8c8b62a34924.jpg",
+        "carriage": "data/images/a658e628e4d4d447ce40ea510d9edbb77c0302e58a6d68057430430dc5defb91.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-37",
+      "id": "專屬時刻-獠夜[妖魎驚魂]_2024-10-09",
+      "cnStartDate": "2024-10-09",
       "startDate": "2026/09/16",
       "endDate": "2026/09/23",
       "dateText": "2026/09/16~2026/09/23",
@@ -522,13 +556,14 @@
       "name": "專屬時刻\n獠夜[妖魎驚魂]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aw_llykTbYHOrMwCSrt_L9oCm_gneaQtRm8gP-gGYMlTQdfXsJuH6hI9XL8QTsksfpKIce3ejTFjQI9K55Caj4nUiqMBXNZJWRdR2bvmDRdPiONW0J_N1XVieBLUZLB6KY4BuVze1TM8wynRZMSGBrNC9o5rYuANIqdHLwi-QNXpS91=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b3c7698a5524f3834b2bb5a842afb0630e48fb288e65ee2a56560aaef049ecce.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-38",
+      "id": "玻利西亞的寶石_2024-10-23",
+      "cnStartDate": "2024-10-23",
       "startDate": "2026/09/23",
       "endDate": "2026/10/07",
       "dateText": "2026/09/23~2026/10/07",
@@ -536,15 +571,16 @@
       "name": "玻利西亞的寶石",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayk2Na6Eia1x3eijBMbxPURsVj87lrv-U508i9nn3jJwOaYVJPurr1DxaxkqdCquWYINFBYRpnLqmSVyRVchDTw1jZooUm2PnlB1kdj2b1WKOAkWAx6FP-bx_N6mT-9f64zKZhgxxczDfPVAyHEzE6WUSwFwCjQCuGCQ_ySuzlpTQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayfCjz7JnHmtOx4_Po0-Yjpo-z_dJWzt8Kfxx9Gd8QwdCX0UzyE1XJOda9PPlfIKK-waPQ3v68i-CwA6rfuXq0jAtf6tJSRrhmbuXheovZUWwS5AYd7-UeqitPG_yqaEa5E5m3NLzvYZDIObl9zjHxTLznzryRCMbg__xYoSxWyTA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-az8rndF33xhAnPHlXR5NUWqnFPvxkJPb_FGcsoaDjZ0MOQmoKXUM0dBEVn--xbyJvPLw97ezCJoZepi499qw6C8Itik7ABeGgZ7KYzvlzxzQbBOuwC8gNPgsN5hijS1n6TOoKOz3w8mRzidYR_xeZweb5gXJuByRbypAeBaM0GUMw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/fa7cabb1c69ab05c7d4f793fa8c21c8554ca8ca6d2ac2dc55cc1b86c72b5a5df.jpg",
+        "pool2": "data/images/93ed033e74223360936939073cc22431d1f7ec1374a2cce7c1ed62dacbdf39aa.jpg",
+        "freeCharacter": "data/images/7fb7a7a75539465f8253062ebfbba173456fa65b951d162353268791211d293f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-39",
+      "id": "專屬時刻-恩貝爾[輪盤籌碼]_2024-11-06",
+      "cnStartDate": "2024-11-06",
       "startDate": "2026/10/07",
       "endDate": "2026/10/14",
       "dateText": "2026/10/07~2026/10/14",
@@ -552,13 +588,14 @@
       "name": "專屬時刻\n恩貝爾[輪盤籌碼]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayO79r5u-6eEfm_MlVVIyKd13vAxs_7qmV2GoJY8AO5XYkLW0D95oMNpCLtnlSXqEVaX7Mp6VrnLh2ovTdpXU0TLclfi0sTb-KwTXxTz6JRok-Z2gla7qFxLh5FhR-C6IUs_M6g2kKIUyJASREv37kT-MiVqJzq0VwfSvBgox420E0X=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f089111543328fa8f5dab7a9eadc94f4e1dfa08b6c2df492977f2a9ba6cce960.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-40",
+      "id": "冥府的渡船_2024-11-13",
+      "cnStartDate": "2024-11-13",
       "startDate": "2026/10/14",
       "endDate": "2026/10/21",
       "dateText": "2026/10/14~2026/10/21",
@@ -566,16 +603,17 @@
       "name": "冥府的渡船",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azqX--jzBQr7oOl2d3OG1l_f6t-paQaEgjWw_pS3Qj_odxPOEh8j6o9MKeENBxdZOnk5yWOlBRq90u_wWTssEQwSc7g7N2-9myaylAEme7yauUIdm2I6U4MZwdMHShb2x0_TvXSL7pgzS25Tc_-4-7PxtPD3m_mEmBhO2LVllm4JYNt=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awiedZEkYMOd8sLredH3Vgm7TdAP8TEKsZnLf7lF82M2yXhYpazV5w4zzd260ZbdoXhuEo2QgaUW39WM9OcezMGC9pRXi2O0z99RqCuGCcM1U8a_WUh6E3eK2cGDC9SIXD7HXs4U56Y6z_NLD7oh3CX8Sp9dL741-VrB7Lk01vNtaIQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awPO_-oZv7sJwrLlDOdXRckrMJQjpBw_Yw9aWZAuCGVts4XojVEQDjk5GaUk7MlSIFe8X5wDlWHpcPSHD8YoO_Q0v9HoUZgC6qZbpmSDDAkUKJT0-oxq41ErDEReFrrr5eZj42WQRzQYRytmv-CwjII4GEhDAN3cLilmO1K-JRDd9k6=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-azMD_1DF_pnZtaywv2xp_eu-QSitxywHPzPLZNQQbu_VspcVSf27ofiTQbhf4l48ttFt6RBYQmADSHZUZPX3AYyrLL851TD7Y4uyiiKigXH2BNHZYTwGxNC42YMwFtiYaK4LedW2YQs10CcZ98YB4P-7vC-RxzK99kd33B1afKvr9JQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/1bdd647afa069b88cf88e99cb299e6b5432ffcb1d1b3ab5c5b9bdba0d6531cf2.jpg",
+        "pool2": "data/images/5029dff66992cfb2f26b4f08eb3902d66fa5b1a50c100db6602c3670c453df4c.jpg",
+        "freeCharacter": "data/images/2ae5f669c595f926d903706152066a4f1b461bd6e6a504b7e461aab7f72e1347.jpg",
+        "carriage": "data/images/49d25878d203389d847b79b254e2ed32c2c6deb8d9764fec58e6203ea5a9a48f.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-41",
+      "id": "專屬時刻-德米安[純白誓約]_2024-11-20",
+      "cnStartDate": "2024-11-20",
       "startDate": "2026/10/21",
       "endDate": "2026/10/28",
       "dateText": "2026/10/21~2026/10/28",
@@ -583,13 +621,14 @@
       "name": "專屬時刻\n德米安[純白誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axuvxzWonw0an1v8qXrFtI3xgL68xAgbqcoxva6JpFcThz-12r8gPXmiEiEPQj7g_B213MmFs_azgIhjyuVJljjN_qrhTTk86Ir3UtwsVo37oXq0Ttm-TGQzNA-bMS-5tFfBF8-5mDaoAvjmXKwFINcNBc4ECKXvuBYs6eWa6n4HMxY=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/adb9e01f89ee475c7361971b0dd8426535d51253b16d515b7ebaa28aefd69af7.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-42",
+      "id": "特別邀約-可可迪_2024-11-27",
+      "cnStartDate": "2024-11-27",
       "startDate": "2026/10/21",
       "endDate": "2026/11/04",
       "dateText": "2026/10/21~2026/11/04",
@@ -597,13 +636,14 @@
       "name": "特別邀約\n可可迪",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axP_CvTjyWucEmNGBSAT5zhM-Ru7CHWPmYTEO5gpZGG3NRp65_3miurBE6Z9X_HVk2Oh4O3EtgkhYzeMJ75MfdF5m608WHKR62rDgxSwI71LoV93IpadC6Q_vBUTFvNLx3eZFc8sNQy5EiPuYIzUEdA9h4d7pDnYCatTSjthveOmULg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "freeCharacter": "data/images/f414a3f895eb0c3458081e98cb7bfea40f1e39ddef71d32d0acafe7e6a6adeb5.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-43",
+      "id": "第一期時光的馬車-（自選池）_2025-01-29",
+      "cnStartDate": "2025-01-29",
       "startDate": "2026/10/21",
       "endDate": "2026/11/11",
       "dateText": "2026/10/21~2026/11/11",
@@ -611,13 +651,14 @@
       "name": "第一期時光的馬車\n（自選池）",
       "type": "時光馬車",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayTHDT-EEEna-3Pz5lmVpf0DQtBRLQYErXtBWp6-h9jcQtI3d5DlH7tT_u3uKKfFZCsrWNGZU9Unpbd9o9-h2OdXfW5RzI9DSMhUDhmLNgJX-jmytNzyvgnHIv2lBSjSCRZgHyShdidPKmptIic-egj6JaxKmFNV3IObTmmfNjUPlJT=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/9a3e148201d75fe36665bdb9d759cd9ae28a3b44384299a3f760fc9f742ffc27.jpg"
       },
       "note": "限定角收錄至\n雨夜的特別營業",
       "link": "https://www.bilibili.com/read/cv40542153/?plat_id=5&share_from=article&share_medium=android&share_plat=android&share_session_id=01de30bd-61e0-4fe8-8ced-a22948f9f8b0&share_source=COPY&share_tag=s_i&timestamp=1761453063&unique_k=pgRCIE6&opus_fallback=1"
     },
     {
-      "id": "row-44",
+      "id": "罪惡山莊的鑰匙_2024-12-04",
+      "cnStartDate": "2024-12-04",
       "startDate": "2026/10/28",
       "endDate": "2026/11/11",
       "dateText": "2026/10/28~2026/11/11",
@@ -625,15 +666,16 @@
       "name": "罪惡山莊的鑰匙",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awlAy1xw1J0dw_OjcovgbkntYXqze4pcwPAKw07RGz90tPNxkKkBUg4C3pZV0j_kMw3FtcRqqZ6egPCxvC03Qz8l8phiK9PCWb9GRjbfQabhog8rYZZyjcw6o3q0G799YnzeyXHTUP7ciL1ia6CYzJEco3feH2Zmlq0HRAm36EFMXzh=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azZXQU9BwAKWCA9U_x3kL0BPQEi3eFv9LS3vGcgZ_7HEPY7GE1IMupmJUYNsNIjs9JHhvcDnEYW8yE0ivVfchdfOmo1kHvvDOZ1fqytGKBASbXXZ7M6f8-ZMmvUnKb4w_eM6zC0mdj9zqajLew4r20QFq6x1gmbPXDmByX3e297Zl-O=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axvrMyOh7lyn0goHX48kZpMd2Q103m0KPFNp34t5GScietaQLJtKRzqcmZGxd7cFZuaW6M9X_buPkQGbZSIjejVCOW-uRbTkrJsswEw3q5KvINrOht8GMvK5xIr09TbsUTcmlylvSndw4tRdqLoEmli6EjiZqfmNUSxoT8KXIJBJ0da=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/58ffbfad79387770afe4321373319eb61c7ac2ab3d18f05343f1bf37526b5c21.jpg",
+        "pool2": "data/images/15b2f631b6476cd1ece6f9f91d794ffedd9280317e0298242af68d0fffb06d86.jpg",
+        "freeCharacter": "data/images/200dc8e3c262c693a04cc32a2aa534e5e13ccea7da77b6c7de7b0aa4b19c01c3.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-45",
+      "id": "綺念邂逅-沙菲_2024-12-18",
+      "cnStartDate": "2024-12-18",
       "startDate": "2026/11/11",
       "endDate": "2026/11/18",
       "dateText": "2026/11/11~2026/11/18",
@@ -641,14 +683,15 @@
       "name": "綺念邂逅\n沙菲",
       "type": "綺念邂逅",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az-XzaUMUubsKaHIJyuysr3vVWdo1zNaKNeJEpTTH1qrq6P04KYRFnblmjXWKf5aDuJwlAvxJ5mnJulSausKgb-0zjJneJX0yNruNWSc_pOenHGIWWRzd-YK9JGPtOCHGeJ3gIgg3Tam0012XwgBY2soRXoIm4Q0NjkjB_Udmjly0YK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-ayasUzHnEBVHbRrlxLfTnAPibTB2PDIe0tiIlAH7yzpwOMHfYGBY7a6k4DRKUg_tUvFjNHFENlRsDA3cVOhh_0in1oyy7zNLTelxFlQRO31rQS9-ZF8OObcXK5axsEn8rmxhvQlfbLKlzl5aC6FKlVDS8AooUfwXINwAWzsnQE5pbo-=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/0eddd03805d6255c16a9004c8ca0127aa3ba429f867a80eaf9d31bff0b605734.jpg",
+        "carriage": "data/images/992b3509a766718aa26e72c1782c40c7bdc292639110328412aef0056ae50d70.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-46",
+      "id": "風雪中的溫泉鄉_2024-12-25",
+      "cnStartDate": "2024-12-25",
       "startDate": "2026/11/11",
       "endDate": "2026/11/18",
       "dateText": "2026/11/11~2026/11/18",
@@ -656,15 +699,16 @@
       "name": "風雪中的溫泉鄉",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axZcGWWqLYKzJDaI3yvZ74W6X8pEkWwqqHf7k6oTF5Cy_DTwCYAkfyThL_2nMUrFbyqLsUCTIqluod2aWDCP6oQsiR6GCjXIf_twuln_GYNr1Uke1cFqHbPD6_Gg6znlyXrS5DCuwMcquo-SrJVn246CLDuWVDNfM7xSJP_L7aRK43j=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awtbMv9ecQ1ZKJwTUbcb2XukczVw5zIM-v5TelWPKYYMQjLMXGy8ZnPa7HImob7XoNQT-oSZF7zGWpXHHiKc2blZ3zaOPT9qM8UND0Fg0FwmzAQtj5cVwZUuih8dPBHnZH6GEtRVnQLCVjKoYFXocYUnRxg3V5ZS_plYY3Hz_EHofgZ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azfH-Pwt3AdyE7-VnLw3N_o8C42S7rZpYBU3qM0K2d6XvRK8Pq9foBYFH2tfQmz1afqvl7WG_wBzHoiOUainRVCOzVmF5JSOFiTwiP7lNFYFlmBV-jEySDgkuj8NNd-2DEHkzQOC_gaB-6VcVOUdV47cq8NTRJGH4ZkyMvAZVQNwbF1=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/442b13d92292e5d9ef851ac37076f0575722cca46ca5bff8bee16a59d2d3b46c.jpg",
+        "pool2": "data/images/f34d793f7bf812e7254e80fba93d35d91215baa1b548f1a52426201a768539c6.jpg",
+        "freeCharacter": "data/images/e7bca423523f2591aa826ccfeb5081ee4a367e63b4be0588190a4e90b8bf1200.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-47",
+      "id": "專屬時刻-雪柾[冰雪白影]_2025-01-01",
+      "cnStartDate": "2025-01-01",
       "startDate": "2026/11/18",
       "endDate": "2026/11/25",
       "dateText": "2026/11/18~2026/11/25",
@@ -672,13 +716,14 @@
       "name": "專屬時刻\n雪柾[冰雪白影]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awIWN9eFWzqTmMitGEHOkLPb87vAIojF_d_WzHyLwIli69r6JUAmhxYDNCDMHn9SP9p1-GzxCnbvBys7kGle06YWJWFMIXblmX9g93AJDo-oFUntdVG1SaIx9U1onoYAWViA0B7VNw9L_JHv5WCHxzGDC005ppclBtq_Mj_fXbwxU6X=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/c62106e4f30e01f6213638df6a15c5df0c650e545bd28368005ae6e5b22ae7c1.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-48",
+      "id": "冬日的花車大遊行_2025-01-15",
+      "cnStartDate": "2025-01-15",
       "startDate": "2026/11/25",
       "endDate": "2026/12/02",
       "dateText": "2026/11/25~2026/12/02",
@@ -686,16 +731,17 @@
       "name": "冬日的花車大遊行",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azJjof3g3wsjjCIhhyDG5iiRh7FIxRFiN0iF5g230MQgtpAD_yST6EgO9Nfl0jneeutDjQTf_nHU003t9DUjyuOE2oImbQpmYcSeliL5X3iHjh9DKEKPBYoHy3AP5vTI_KYUTwmU42pXeCbxWyr_QXj8JllOPaJkgnKXz7WkrvbhY4k=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayVSo6FdpKsG1aCM37FE5VYYkfFfIJ0i-Z0jhyb1KDJMJidjnfWkTqgN1-l4XP11-IaPRhw6yELI6kJ2AgPcJmaH7Vkj6PntQN95KS3Gp7TmEUdukUySi6jBC9iK4yU2POMTPqRN6fEpX_hQWGkLpKfGFA0tMZcH96AYulmkacKT0-g=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ax8ak86l5iCofGfzMefgHnS5wBxQ5WT1LAm5-ht4-cAURn_OARe7dh15Tp3-R1KUuqc5ayENZK5eixFczQ-oBJma1cLAEuQhQGQ_blpiK1rEPhmW3ZQVsh-DiZbTQlLinGS1ttwiO8V-oTKK_siRqKkrQqTesJny-12XXecWN_HOFHj=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-ay7sS2lEpOhjrluMaLIDqKmdckSJb87impfRW321uNmSYnwab5iknCsxuGrrNU5nuW6pokqIKG4WzbSOkc3TaHX8KJC9qUPY1q3KqFoWjKNwm1ufDd138N4KeA6-3rQkSfLXD_EgpJCfkzKGiBNZSyd7azAdOBPIx9vXUreriDNiQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b09b1cd88bb16829e6c1b7426ac97b9214f75c3392e8d65efc081f86e6515cc3.jpg",
+        "pool2": "data/images/8c339a5c4f2c89add8573d9cff30e1d430b8344b226915b040ca6dc9ebb2e792.jpg",
+        "freeCharacter": "data/images/d0ff357d54a785f0fb90caa3a0dc99f712eab61a845d7772a754b876987bbc50.jpg",
+        "carriage": "data/images/f8cb517b757daa1b1e048c5fb13347009fe99add05071df05ed0d989c9c8768a.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-49",
+      "id": "特別邀約-格倫亞_2025-01-22",
+      "cnStartDate": "2025-01-22",
       "startDate": "2026/11/25",
       "endDate": "2026/12/09",
       "dateText": "2026/11/25~2026/12/09",
@@ -703,13 +749,14 @@
       "name": "特別邀約\n格倫亞",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awFg1KXl53449Wknfca8uxxxz2qFXm_kg0CeiSENYNdaTtjhmJ2fb6hAWVv1R1GQu921MhoRaDu7kL83MNV35AHdWlNPkTJjaIKgBrnYk4K4MDzY1dWAVzlCS7TJ4Ml0V6Y0tzXmNQANCTtygetw6bnaiR73ZT382HDzTzXNn0Jx0um=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "freeCharacter": "data/images/ba08ba404d437b3cc889c1230232821b4b0dfdb4b21d1deddaafbf7613ec2e1a.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-50",
+      "id": "綺念邂逅-奇琪蒂_2025-01-22",
+      "cnStartDate": "2025-01-22",
       "startDate": "2026/11/25",
       "endDate": "2026/12/02",
       "dateText": "2026/11/25~2026/12/02",
@@ -717,13 +764,14 @@
       "name": "綺念邂逅\n奇琪蒂",
       "type": "綺念邂逅",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azrB2PVRIBUQ177J1dbh6FbT9DpDcP-F6X3kRbLdEU0weQ51bceABwfV-U1rOCfinO0JD82FEYb6lI6iBTqJ9AxrK0JixMu9456AhhjHL2ZvdDQNS9kRYo1-4JerL-oapNTyM3h4HpWHjuEm7GYa1_kbhRsrOZxdgrnZcQGVO3IuBly=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f71128d725a1663c6b3e9ba4f811bb1aa257e261b7752c36180c88155495c2af.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-51",
+      "id": "專屬時刻-瑟琉[青緲仙逸]_2025-01-29",
+      "cnStartDate": "2025-01-29",
       "startDate": "2026/12/02",
       "endDate": "2026/12/09",
       "dateText": "2026/12/02~2026/12/09",
@@ -731,14 +779,15 @@
       "name": "專屬時刻\n瑟琉[青緲仙逸]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ax_b4ZkFbI8R7DGSGh_MuORICJH0g__ds-15_A8xGCbaAK-OlryqJmlz4lnmDACY7al0f9LbcecjRmfjIQ52d6_0XPQqjLdzAbNKpm1M-zp6MIwLPjDXBkbZUvTZUDM5UAoYsmnG3gN0uZQ_-np4zaTiF4cRLZ6UNObTxGu-48mKtVX=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-axGTbb_yU9VhGD86OycXttormU4JXMbk6YRwp529HU29cMyagJpZsTXS7WPcicwJyjjemrG0BjFH0wGdR3hLbvCk9MmVpdvjQSqeeFAd8JkHrG0r1JhEDD_9kkLJwxIc4ZuMguKKBhi4jQkJT_Z-Q7fv7XjmBIMkSrG-yLBImayypK2=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/742744e818285a441c8a181c60d67ba782b499afef7162e8455a86357e44b904.jpg",
+        "carriage": "data/images/5b15430ca34c337ce437c7ad5f502ac88301ef7d6179f92ec60a92fd81625735.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-52",
+      "id": "成為偶像_2025-02-05",
+      "cnStartDate": "2025-02-05",
       "startDate": "2026/12/09",
       "endDate": "2026/12/23",
       "dateText": "2026/12/09~2026/12/23",
@@ -746,16 +795,16 @@
       "name": "成為偶像",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azbw8BhDrnI8qrcYnEO2ebpk5UNns7zOO0tkP1-R6y8ACDrhIt32qPGgLBvigDjx4OHGHAhaaV-UDkt0pXxuY56gggGIJ72uM6n_zeImCeT1nAY05A1c6_3zxO5A69WVwCU7orGoPgjP042Qok1UXmo-ItxbuJjEP4My2EwrntL67iY=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azNRW07DYBOJk8tj8zLz3aqAg2CtoxC4QgPvMaKYtaJOsYyFK6VGnw3uyL5zYkXwMxo1j10z5PiNRbwQSC7TPvOgtGqz44_tkhjK7UpFBVjPoT3YVbQqKKw2lsp87M7o2stIE8RxGee2xZhJY3nz_EYzkWIN4nBgJQCkp_7aZ7XbLe0=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awRgIK4W7xI0_6pJyvrP5kxECvdm8QMW4j1XsR83jDnSzQQTEzaptxaYUHFOA7Bq3hIYiRb0Jzyew6cW9gKoxIEJY0Pj5l6YgRYT94dxnkgbrSCUkc8-HoZ4lxyAJNLY6f_D7Iiua_rYgsol9KV5LkHseDMaFhY_L35H6X1VvlsWTkA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-axPoIZeM9-W95bVjXJ1BWvJC8TV-N0zUxQIsp8TZsbzq2K3djUWmomIAQe0zovegm7qaHt1ftq_bKAsHfKtPAyeaWvC2WIvo7wqEQTbKLxTOTnwPAM-pxAifhd7OTSQfo2RQM5hTHhaJG4ZkYVyOGAOoo9KymT-rtarFfI8u9Ksrc3G=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/c6861deb9c5537156054b7b5c4e7660828d2c7005376010f9b1322d0985eab24.jpg",
+        "pool2": "data/images/14ad37cae34327bd2c161c5d4ca2f01fb1f5b7d76476331c40de62e57247557b.jpg",
+        "freeCharacter": "data/images/3e47e63b91e8e8c090c83ee04d855f228e39ecd0bf2e57f67fc3cda94861f9c1.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-53",
+      "id": "綺念邂逅-維恩_2025-02-19",
+      "cnStartDate": "2025-02-19",
       "startDate": "2026/12/23",
       "endDate": "2026/12/30",
       "dateText": "2026/12/23~2026/12/30",
@@ -763,13 +812,14 @@
       "name": "綺念邂逅\n維恩",
       "type": "綺念邂逅",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awwwdHX2ajLFneOi_pakhyRu6ePTH7xYg6x8XCC3zfrYLHNm-aNYoMCTVhhXuKA7uzgbYOPZ1qDdxOr7lItnCuwYcQkaBkxLGWxH1UbDuDKiWzbloH4DvCPMRvWZgbGZgVAgFUThTNDm1-IBT5kcYmI7Lk4ojX1TrB2HkGjITo_-g=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/bb0b2de0b5965f65258c76df17925d41df97b8f7bfbb64353c69a78e1ea509ab.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-54",
+      "id": "專屬時刻-以剎[風雪散時]_2025-02-26",
+      "cnStartDate": "2025-02-26",
       "startDate": "2026/12/23",
       "endDate": "2026/12/30",
       "dateText": "2026/12/23~2026/12/30",
@@ -777,13 +827,15 @@
       "name": "專屬時刻\n以剎[風雪散時]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayUtVYXPs_ECaycWYjj1tX99-rDB5NpigRu70CO8YG5rH8Gl9FI2TGXGtWCZDHwAWc1k_B1JBCBNyr-VK-lWSu0k3CNZ2RYw2JEI_HvLpqTAKUOLQwjcgCvLR3671STyzEKAyHoMLtiktqAIgIdg-uvFcnWFjgzlMrnrh4MDkPr1ZY9=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/47d4ac00dcc0795f16ccaeaeefec6bbec71abf6a45c5c69fd9722d785cfcfcfc.jpg",
+        "carriage": "data/images/ce6a1b63c0883dc125e6396013e4d6eb417214f5f3e34501f08d30a5032cbe5a.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-55",
+      "id": "權杖的棺匣_2025-03-05",
+      "cnStartDate": "2025-03-05",
       "startDate": "2026/12/30",
       "endDate": "2027/01/06",
       "dateText": "2026/12/30~2027/01/06",
@@ -791,15 +843,15 @@
       "name": "權杖的棺匣",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az6_UHV9-dEBNjoNuU2MQuAu3bqpcGMh9iL0y65czAWUFRp9ESEkpmNkRuGcYeWFaYSkTyeR6HtAjm1qULYe9zpTnGx2JypQ0M1L1I8SG7cvoSxgX0oZ6a1wB8y_AIRu9xqq7hKwRnoVmUUZOIZE3mA3qMdOJkmg7bY8I874zs40wfh=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aybFqqKlFs8c4OyXYOmA7XyStu8aTObCs7hA1ZxzedBwuWGSlMbNJtbWY_5FyPsSzyiUc6a-dgLfnkGvbHZD-m6W-r40wRpPTQin0S9M5CIJ-hF1zEyGC7boYkLyn47F9dnKYHMa40RRdAni-tLUC8zuWXzwXX-H6GGUKdOSkzVJvSr=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-azSyyy5b0XZ56D8CQob6Okhno2QSdiljlfrgg0HKX4YLCrLqIpvE7e87BOoDr-30RqdqHIpj51_KnofAHIIu0mD5n5Mu8ViiUYO8AjHKzH6YZGmRdBsrkWhuwDD4Djf6P9UVY65IrFZK_uj85yvGLvX3-LOpiXVJsyr8wu-pR1fKBHm=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/de63fec340f15b455613e2c3719184031379fb8eff92cb225a0a4dffef3bfe51.jpg",
+        "freeCharacter": "data/images/c2ede9516132634d8b837c689b70f5b436afe0abad9427b6c33045f5f37c5181.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-56",
+      "id": "綺念邂逅-路亞_2025-03-12",
+      "cnStartDate": "2025-03-12",
       "startDate": "2027/01/06",
       "endDate": "2027/01/13",
       "dateText": "2027/01/06~2027/01/13",
@@ -807,13 +859,14 @@
       "name": "綺念邂逅\n路亞",
       "type": "綺念邂逅",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azSVojggnt4ObE7OCYmk6NPFSXujpr3VtINUxoro5ZkAe4yAcB0FwOVozRJIuu7QNc3Hwp_q-fONuyjLlLmehcW3WQShoISV7sMk8UpCQRBVtLDArhTjCxe2vAi4f7cwQ0Hptmf6BCalzdy7aNE-41Vg3nRgw-4WAT6Sd9Cl3AqaGyz=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/1b73e22d3ef7b72638f8edbf8fea4dc7fb0c7afdceda80d9ae40dacd750e2b7f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-57",
+      "id": "夜鶯邀約-暗夜的心跳迷夢_2025-03-19",
+      "cnStartDate": "2025-03-19",
       "startDate": "2027/01/06",
       "endDate": "2027/01/20",
       "dateText": "2027/01/06~2027/01/20",
@@ -821,16 +874,17 @@
       "name": "夜鶯邀約\n暗夜的心跳迷夢",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayWKOZ4G4xnSH35NxuCmHsNIZAZ-QVF-PI9pBX2Tr--e1Fj9-aDnLZ9viywkwGKEgcpD7cyzBpU7t52dVSjuzE8--n0Csias7XjkfKCKwDLzJUvoTnANrxtWVzQn9EDdjVNunayJOx_lljwzFAMNf66wMc2KQshkhG_M9XPcRh-r2dH=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awxMQQgZXT0SFiROFtW3K8TmdImTIy9c-rZ-jzOivhz850WJ2vNram8SKkhYgUrEPJ5NhmAGeD9Y7cUoIx3us-mn0VXEuYRQ7p9L74TyahrDkNm2Cnq5Ng9KJ-HJDey5ac-vQyT9SYl7jdeg0Ady4iXOasDRxgq1iAGSOfJTvsxwGCW=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azNfhyvVFCVaQQ0lrj_Bcz-zrcR4Hdb5YKCM7_1xg_4-_lhUeYUgb-NgaJkUjrwYSKzwjYKod1bR1AC65-dTeBnhgh6F5WN1BRXiGbCk3n3Oaw_lbhQYZPoMg15qFi2J0h6fJtgVJ32wbfI2malmq370-dsq7Eaf9w9ji9KDZk5HDwL=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-axd7_PMZUdEfwiBprO3lmf4hVXirJutddEeZf_U4BE4k2Th-8lU3dcUnbIYKcn-k8eXMFRN-z-OZ1kZcwoiS6Owk3q0qBIMgX1IapzoiTDuylY5sRYgwq0nF1YduSXbfqoyI8vN6RMrav5c9z7fLIzpeSUTgcKC_7ueDEwYNiChgcZS=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/7afa4650c98e7f499251fab6d242091f8cd7293a6fc7d6eab9d6323d8e74b9a2.jpg",
+        "pool2": "data/images/a05ae31a76e33c6b6f8acfcee5167aa6df4079b7c504c8c7197cd979e77bcef4.jpg",
+        "freeCharacter": "data/images/9abc90cf0c6a4df096eb8dd8247fcbd16c3baa52566eaebd8149bcd3f4c52169.jpg",
+        "carriage": "data/images/73630111a3bbe7db9d9e6f6d2e3ea1794ffd652bc748fb10d2d0ba145e900a86.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-58",
+      "id": "特別邀約-京彥_2025-04-02",
+      "cnStartDate": "2025-04-02",
       "startDate": "2027/01/20",
       "endDate": "2027/02/03",
       "dateText": "2027/01/20~2027/02/03",
@@ -838,13 +892,14 @@
       "name": "特別邀約\n京彥",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayeZWeArH5zTUPmP19sj3aWWtAHQEH9NoVYGAFnicO5adbaA_Qkt6336HvjFjlP0KIe6GeaIEtV2D_UZxW1-CiYIkUywIFFXdOAdUUEZmM7DVXAE9Hes79CQcOfBhvhZoSi6uhSKOgGo1AJMmyP5U4PegPkFTJb4rmGymFT8QcgM5fG=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "freeCharacter": "data/images/d57f2f2195bc84053ffbf0b5862d0d0d8111cb5b8ce2d51acc38b4ce9cdc3176.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-59",
+      "id": "專屬時刻-米迦[暗羽之刻]_2025-04-09",
+      "cnStartDate": "2025-04-09",
       "startDate": "2027/01/20",
       "endDate": "2027/01/27",
       "dateText": "2027/01/20~2027/01/27",
@@ -852,14 +907,14 @@
       "name": "專屬時刻\n米迦[暗羽之刻]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azOKCBCMLE4vVNLEl0yV9aL9k4mcNHrYM0AhvyqzkfebezkHYHQXcELGzzIRjnooKvQ5GrGcZIVgnqZ6HkEHd0s17B8po4VhV-GwIE5P8UHTZwIqaftYpkFs4qePiWJTedehp-_NNuvk5db8QgVQeJXnBOZqPzsCWOnueT7fwOWcHRw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-aw6qfi7yBwwPa9kI3kvyawBF_QC3NajqPaH5swtZ6P47Kxy70kemLU9knCGglfuWR3Q9UyKIe5HkjJytoSibWfFDgTNq5bTFi-Y-61XFK4YxxfrPfwJKJKIgM6bdCyGPu8gpyZF4EMgLgsyd5suDWqwalgY3Aqcseqs28yh-01WRvEl=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/6fb9e488bca58cefe03b629591902bf9af2a54fdfb745774d0b1af55fc03fbec.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-60",
+      "id": "青草牧場_2025-04-16",
+      "cnStartDate": "2025-04-16",
       "startDate": "2027/01/27",
       "endDate": "2027/02/03",
       "dateText": "2027/01/27~2027/02/03",
@@ -867,15 +922,17 @@
       "name": "青草牧場",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axmKfd1c-lehuMgjFyIVTHk7koTorh8yf90w2e5rPfVWrmIYI22wibMzEZUB59L7MNWU7Wcxrf2d4lR63cuFUFtPnqCBIDaZa3pivsW8E3HhYT11lFvNJZf__tMPmx8kxiVVxVFCiKJaz9YT6Lqxv9wasRwWBr_ZUQPiuaC7URouane=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayfGVsi8aBuqh0UTnO4D6jmiquTsGfwUNjDZOUnalFgVdO7AbPAd84rCMVLSu93a9imoEEzS9ONQTd5duji7brNpplmozQXAMXy-lUxJiBuxk0hsO9KvbOlcQqkPdJjDsUknCk2n1OkXSpuDAgVJfNUsIZHM_gR-g4e3alvSdajEBwE=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awJ-epnttRwshDKcx8e1VVE7ldMY_2tWuVwaqErFlHxNo0xFZv9wLQYBVJBHYgS20e_FWdRcegjyfZ25GQkPcUvZbDL8F48EHTk15_-oGc-PKWPwmnhMBRLPibYWpsO3d29wZ8L6OW9Qrde-CptRSHY0tau0nbJC2r49U1k8_C8Hdpg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8e764be8dc80df79d7159690da029656f5fa28dc18e3da604b253b72f59bbbbf.jpg",
+        "pool2": "data/images/90400355a98b13d2f7aac45c245e8e28a43a3076cd8f5da74c1f3d64d237478b.jpg",
+        "freeCharacter": "data/images/20b45eca697749d7e82c36a1c13e99d0bc197fd3b92c8dd97b37f24e6c880abb.jpg",
+        "carriage": "data/images/83d40f113109162428abe832635e4430c172d83d53633e97b8c87198c4a40ce9.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-61",
+      "id": "童話世界的冒險_2025-04-30",
+      "cnStartDate": "2025-04-30",
       "startDate": "2027/02/03",
       "endDate": "2027/02/17",
       "dateText": "2027/02/03~2027/02/17",
@@ -883,15 +940,16 @@
       "name": "童話世界的冒險",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azjoJdyzIaEG6qV61GM10mGzp61eZ0ijC5sXIdIS_1S45R_-Je4Cct6JP_xmjsu65kiZ80-Od3mCOh49UUSfeXxLpPLM9IytCyxoo6imXLZBukDo-8UbWAYbIvlNPoLcG2Pp903p6_WPKSXyouD81jQEBxO2Qm-YtYcGIAP1TkxiwD_=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-az0gWAQL9HNCQxvYbolRLcbrJupmJ7ciqOba9_qm7rljGUvAMSRjmgWva_ePPN3jZTyl8FNrFfHWrkVx-xtKyj0fT1zFyi3kCLCIu3HMBixArk7zvp45T8mipc-m5l2UXpMhjzPe_Wot_0RynaqWPypl0vwCSaMD99oT--GmgK81w=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aya_iMp6uukMJMuEDqQuBjDPhDEAFLjfu7WXfWlPIZyVMhcfJoC7MX0wPtlOSzFIAxmIUWH1-fRAbu-1PjKL_D-WjedbLbznRX1LWOj6s2fskutIaUXinrKobZAtDpzXjO-siDp71L3TwBE_ta5JvTOhBMISX1gbABQ1Dh4w_eOFUlk=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f689ec8ef01d2934f40e7b9f256b82b759dbc30bb81fa186e645b3013230f152.jpg",
+        "pool2": "data/images/038a57b1c25c69e6ab9e9f060d0d54765571f3768c39164480a748ffa7cb178c.jpg",
+        "freeCharacter": "data/images/373391c77ff26762e9ae20ac52bb02230d2b19d565e44b1e6c7092d6395cd0c9.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-62",
+      "id": "專屬時刻-洛蜜歐[暮夜沉醉]_2025-05-14",
+      "cnStartDate": "2025-05-14",
       "startDate": "2027/02/17",
       "endDate": "2027/02/24",
       "dateText": "2027/02/17~2027/02/24",
@@ -899,13 +957,14 @@
       "name": "專屬時刻\n洛蜜歐[暮夜沉醉]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axapuFrHe6Idp1NDS5senQXdB9T2Xfhjl7ztDNnxeBYY-boUgeRNek9sMuzhCOmfTGZqk1kJhR01NkxH3eVvcy13HB4BhAw_Fop69ZZWn_HH7FLB141uKGrAOC7826NuqbtlArJdZ3uHj-IkqucNDwjE4wJtZcayje_AbE8SHndmUHQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/cc63b4278cdfe655596151c9d9a8b3bd316d905a00107e8cffcc57021abf7e1b.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-63",
+      "id": "夜鶯邀約-月夜的微醺夢鄉_2025-05-21",
+      "cnStartDate": "2025-05-21",
       "startDate": "2027/02/24",
       "endDate": "2027/03/03",
       "dateText": "2027/02/24~2027/03/03",
@@ -913,15 +972,17 @@
       "name": "夜鶯邀約\n月夜的微醺夢鄉",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axIqMGmn60WanE3nybKhPVqeVU5MQGN3fur3ilUUxpRdYA1Bp3mAe2vsQkeuoW3V6Eb2AzNoILH-o9quoAIWXghzNEJZyxHB2tZRFhnCW113snWAUJhQ8psN9PKprWWSPiw7-uxNNoAfIzUhItx6fJGsMrDi7qUqM2zyOGs__Q55IWc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awLzskNJ1mxcXLPGvBmgH1VhVATfZgvwvdI39mt8P9hQQHAolSO4upmrOUdziFoStDkI9B9RKv6hZnxxw_5nVj1AUCe7Y7SBJpmcQSqFXW2J372gJQhuA9J9lD3PL5R8VbfdQE3D6QxuNUQYVtmOQidka1v24fkDNfpj7Q86C37-Dx-=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayGmAIWK5O7mlvStWXs1GEevrcw7RFegILPycs1J4eMXMwwZWjJY8_z-VdIitUkNjF2fY68TBGrJI0F-XEt5UzixEdYW9lkJONoQmfjtFbNc6rU5AdJjwIaL2OzldYqP9wcGw2b2yiDHca65ULvLA-_x2vdmrrJfkJcn7pJH-_1xijn=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/a05aad9278f4bb27179a288c0c31972501b1b0580d2ddd180c0c1987f24affb4.jpg",
+        "pool2": "data/images/c5ce731b83deec20d720151eae82b534cf4c49527483e2c0c40e054adae88175.jpg",
+        "freeCharacter": "data/images/40a7209115a9ae4908ba5dc435341bfc88276502353159f22db72e61c0f5f779.jpg",
+        "carriage": "data/images/7656a502b5bdcef5bf963d36e49310ba6648b9102a7820a452efcbb8ee33122a.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-64",
+      "id": "專屬時刻-伊斯雷爾[湛藍誓約]_2025-05-28",
+      "cnStartDate": "2025-05-28",
       "startDate": "2027/03/03",
       "endDate": "2027/03/10",
       "dateText": "2027/03/03~2027/03/10",
@@ -929,14 +990,14 @@
       "name": "專屬時刻\n伊斯雷爾[湛藍誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay788UvaXACSukI1UWgvOMd5VUdETJ4W6Vaal6iqBKaMNSfcbCsFqH5pwhYRDTe2FGvBJL4enthti8tXdR6qkiPw-zZ1RuwBU1Qw5k6pGSTWcjbeuPohhUBONjRl9iOaFWRP2XErF3cEiJ9f-Kp1nDqe6s0JMuUkfWYTtBVEMUrUZDK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-azOL7EyvE_HQFX7CkIYE21GAoqBfxX_KGk975dJiXaaY06vIoPJLass37GHXMJMhw1Vb_ndHicNuIBRtHeeXKrrIz0wBw7qv-Qh99zY_EqqAKRImstwnO72kYDr8Cjx4FBJmpfvAc3WS2U9A3fp4nD-OyACJKF_Q79HsfUYigZjDg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/17bb6eabe930bb71191c035208cb8df68bca1a1a6ed5aa1304506ce00719caaa.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-65",
+      "id": "綺念邂逅-赫蘿_2025-06-04",
+      "cnStartDate": "2025-06-04",
       "startDate": "2027/03/10",
       "endDate": "2027/03/17",
       "dateText": "2027/03/10~2027/03/17",
@@ -944,13 +1005,14 @@
       "name": "綺念邂逅\n赫蘿",
       "type": "綺念邂逅",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axyGqOKoNVh9KoyWghc7amJBqbSokz0woj4Z9QZcE36ttdyA0o0xhtMzSQmYOhVtZi-vlEqmSVaED1jctJiNDLmAWHGlYrehhHnsD8gEKjovBXon7GoODXieZ8zhZId_arUT7S-Mj9kOZ3xu0ADRNWTnpom_T3WftJYxUYyrGeDZLY5=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/d0cdd883c7767ba3094116f869916358625df5083226537a0605c0c451420bbb.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-66",
+      "id": "學院的騎士守則_2025-06-11",
+      "cnStartDate": "2025-06-11",
       "startDate": "2027/03/10",
       "endDate": "2027/03/24",
       "dateText": "2027/03/10~2027/03/24",
@@ -958,15 +1020,17 @@
       "name": "學院的騎士守則",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azn7Z_6mM8tRPWVpXw6IpKyRqkYJiY1I9YF6Fr7_UU5RssZco0Mkv7ynFneMZBZyo3-Abf-YDI_2-edUga0lraDS6HjV-oXPp54hMaogDTPdZDkNcS4jb1_2nG3ZovUmFgUaeeArnjl44SgP7o5LsUt5n40fVPWXuPJfo_x0MtvV145=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-az7Uft6fNzXrafNH7Bo8ypdH9oOOHFP-pcbySk6Z96fx4UJxZlc2ZVns94v8-EXLvM1KaVQIvbbZRhOdE1_Hw5G3yNxbA_3zri3VgTfz81lnUXgFqRYRxV-bqtBO0lHK02f8nZQRIp7ihax8KUc4TRL8yaC0FajVvalTniipMc5JC0x=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ax8ddbg0hiV0W47qAS2VIhs4XMeKe89-w2cUMjrTzyMuJklB6FNQyAnFNag513lgg71MFH6FQq1e-4F7RiC3V6TMbk0nk8Q0CdfHohRvxi3_6IP0JldHIh1prcD8CDml0Jm6fG-jQlvp7721cTNfvRFuPZ0oIwmeaJDilD6TIgSrfcG=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/3f3058516416aa927b3c8c1433939344224b837f87e17779200229d30cf6e640.jpg",
+        "pool2": "data/images/7deffc1f3bf0e7432db4c9733c6fb60003b6a0ac6e934839b8fedd9f0ef8b604.jpg",
+        "freeCharacter": "data/images/62f2709539a5de3abed9602bf9e32c44fbed509c053a423ea6009f93306fc73a.jpg",
+        "carriage": "data/images/39872193390fedf141b905d0c4820f47241a8ac41c067bc437e771ad3672280e.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-67",
+      "id": "專屬時刻-繆爾夏[琥珀誓約]_2025-06-25",
+      "cnStartDate": "2025-06-25",
       "startDate": "2027/03/24",
       "endDate": "2027/03/31",
       "dateText": "2027/03/24~2027/03/31",
@@ -974,13 +1038,14 @@
       "name": "專屬時刻\n繆爾夏[琥珀誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aymsowlou6YIENqiTVs0bq55vKdoCmq7_PUpB7MAhQBNiC7SAQf_cgAt1xTBNat4eYiAijHfm32HRJa0VTZDrLy0dl2emRpljpik2_eECWa8ULi0ZHBKzk4yo5Jvub8pf9PYnfPlq85BpM5sSBwjx-ei4JrBa3hlQkpGk3On9JRXHGe=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/9b235332fbc14936e8c719e82a8d571bfbf6021bc4511ff2ee9f76113e288b4d.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-68",
+      "id": "滿月的鬼謠_2025-07-02",
+      "cnStartDate": "2025-07-02",
       "startDate": "2027/03/31",
       "endDate": "2027/04/07",
       "dateText": "2027/03/31~2027/04/07",
@@ -988,14 +1053,15 @@
       "name": "滿月的鬼謠",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azO8HfjZ8_tgKd38s8SHgkQEXUA6ZlvWW14vk6GiexrqatYkTUkjNPx-XmPpyh1f5zhRzOaDTToBMMq6PGgblmEUEx27ejeVh4pGD25So3lmt_gEw-y236K1RhMYtFUCZuqtSroVUElGlGrOZDnY7eOIhKte2LIJzVR4ckk6bqPY8iC=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ax0WLCi4r8m8LvQNHNYJ0Q-I9mkAfsbdwima2CnBS4s_JOqabDn4inNQtFWFd_8MkKYcjWobtysLWZHftSgL-qrN4LzD3fkOdHxRMOErklX9EghbhwU-cFZ7dI3vmCPbUjKA-ApgUyABEmiTQaRrp6AOuaoBn5f_CbtiG2enIGcGA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b8b24ea67b73da31fdff4168a12ce03e0bdceb91792113da56847953f99360ba.jpg",
+        "freeCharacter": "data/images/0b50b36ecc1d0d9aa46c93a6fbc86eee8bdce4ac5c070b5e0cb7aa3e72ef0ec1.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-69",
+      "id": "專屬時刻-雪柾[微醺失溫]_2025-07-09",
+      "cnStartDate": "2025-07-09",
       "startDate": "2027/04/07",
       "endDate": "2027/04/14",
       "dateText": "2027/04/07~2027/04/14",
@@ -1003,13 +1069,14 @@
       "name": "專屬時刻\n雪柾[微醺失溫]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azYc6vbe0Cr__z9kFJri7WgzhG4fKn2Eq01k1LECsxpXT6_tW4bOMcVezeObBlJpew--EeucKUgtQuQmAkyBhhhXYFnHlnVvouq0RgQsY1rjnoTi4yhCt25VDMqvZHXuNjRPqSciqB58ftjpyNvcZSMcT4RS1cXfAqJrLQJcBP5bl1L=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/d7f1280083c0f3a53186dce9bbcfc8aedbf4701b56f2b9f4264a623fb9f2bac7.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-70",
+      "id": "冰封的絕境_2025-07-16",
+      "cnStartDate": "2025-07-16",
       "startDate": "2027/04/14",
       "endDate": "2027/04/28",
       "dateText": "2027/04/14~2027/04/28",
@@ -1017,14 +1084,15 @@
       "name": "冰封的絕境",
       "type": "主線劇情",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awrsVWjmhaq2VkV4HoksDMeRSYDborNUo4XeQBfqF2QPU0okvreKd2VZjm5p3ijqOakY64bu4slLycIkIeVNfqtV4575bpW2g9DF5dLw1rjzOltHRNwWKNDeyQZcoJi5RU12i1Iq-_ZUxH7L3d2LKMxTEZUq_1odpvjVyWBBgCO3nXo=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayguV-ELjUqX8qZjJ9bYBx4emkWqmMzxzljsPsOwPXCBHaJ9vhQPWo-XY1-_-kKWblBbopAiz7Efbj76fxDMLVntZHcJ-NkcOhk_suo2hpjiZftVNEnqEJdPbwebOJmpnz4m9EBpIrx51-MJ5L9y0-xqszHtC78sNTiBVomUfLafg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/eba3b3bdaa5f6cb02c908682a407b4353371716791b384becb8bb9115d39e04a.jpg",
+        "freeCharacter": "data/images/298e1785fed77f4a26802eeab92946fc35a5186d5488428d7460b2d74c07989f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-71",
+      "id": "專屬時刻-萊米爾[冰鑽星芒]_2025-07-23",
+      "cnStartDate": "2025-07-23",
       "startDate": "2027/04/21",
       "endDate": "2027/04/28",
       "dateText": "2027/04/21~2027/04/28",
@@ -1032,13 +1100,14 @@
       "name": "專屬時刻\n萊米爾[冰鑽星芒]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayb_KJitqpmx9tnazAg6lkjBWdsutdN1mFJsFSYog2aHQS0Q-EHv-Ui1FfVyIfJA5L7dcVZflAsXfDNw_BICNRQoeBo1I98agp643_dFdx4NOMlTnaxfEr2h-ASzV_upqcMcJlRvZknUQRr_Siv68Roo30cmNtHJAPYkEzjunMJD48O=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/0bfefc397f041ad9327e80020a19a7db854b5f86c91d4d05c3c9970e8cbcf003.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-72",
+      "id": "第二期時光的馬車-（自選池）_2025-07-30",
+      "cnStartDate": "2025-07-30",
       "startDate": "2027/04/28",
       "endDate": "2027/05/19",
       "dateText": "2027/04/28~2027/05/19",
@@ -1046,13 +1115,14 @@
       "name": "第二期時光的馬車\n（自選池）",
       "type": "時光馬車",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aygkCjsZzilhxNg1VWG29VYe9HEHZTYAi_ISAnVfiV2kiZLAi-BGhUFAV5-775ErbE15ZLFoLLKsJTyFOxZv4RxqmSW8qsqJtFQXdVeqlqQTH8EP3lLKqezFr2B0NJqVyjJy1ajDvDPK5O7K187tHVq2bPCxShRORsZscul9ImFaZA3=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b280d0ce24d18acdaab4dd065440e7cfd56b6b373dcd11305d34a5ff0d9a8d7b.jpg"
       },
       "note": "限定角收錄至\n月夜的微醺夢鄉",
       "link": "https://www.bilibili.com/opus/1094933194819502088?plat_id=186&share_from=dynamic&share_medium=android&share_plat=android&share_session_id=cd9e23c8-c9a0-423d-bee9-1c86f1873692&share_source=COPY&share_tag=s_i&spmid=dt.opus-detail.0.0&timestamp=1761454455&unique_k=V6K7PX8"
     },
     {
-      "id": "row-73",
+      "id": "病房的心電詭波_2025-08-06",
+      "cnStartDate": "2025-08-06",
       "startDate": "2027/04/28",
       "endDate": "2027/05/12",
       "dateText": "2027/04/28~2027/05/12",
@@ -1060,15 +1130,16 @@
       "name": "病房的心電詭波",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axfXjMEeRReCKnU0CyMEIBKitKZTTBIRmONhQlSP1N1R8MXFrRJdDmkuwQK-YChJVhUNUgTfCSrt5AH_MPTpBCAmeqGhgcwykKTgwHcFqFQ4TCwctZDAGlkqKb-CzlL6JOHoe73P0gjADKvgRhmk8mEDmyqVX7E7ggCdkUaic7DCA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azaQGzomEyZKnBlLDhB-PwzfTWT_AOyHb1l7hc78h-ypMSPNmyr__BV3zkfHjHvlQac3If3g3_5n-tlSL1HRNBv1pa8FkOHtGE2CgE65I9DCoD-9vm9sbkMFe5l3dJzfGQo-uqlZmSy3J4_3W23uDx1fpt-rPjxtHGkHmU_BCS6zKdj=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axEO0JlxPPGnK6dgiqCWHYvOEHM3nnQlPfOo9jpW5bSY3LCmQLK1bKmbZWfBQHHtc_T8SQeERQTka50Qq9HgrazipQz323YWfJCbpGjX2ffwJo2TiQFuW_vH6marQ1mtKAZDvaup-rA3j-dZ5JG0xHIrgyhM2uHLNHY5s_d7jDNniDt=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/57820e058efbfa42314ea3a068e25c320096cde5d471173247ed29b40e4bdef3.jpg",
+        "pool2": "data/images/0af76ae22582e1e99b95a22265fae7f43ff548c6bd70ef65d8718202c068714c.jpg",
+        "freeCharacter": "data/images/029b79f11bda617109319a47a69126e2243a0486c5f30032da0bdf7c8f62f4f6.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-74",
+      "id": "專屬時刻-路亞[夜刑侍從]_2025-08-20",
+      "cnStartDate": "2025-08-20",
       "startDate": "2027/05/12",
       "endDate": "2027/05/19",
       "dateText": "2027/05/12~2027/05/19",
@@ -1076,13 +1147,14 @@
       "name": "專屬時刻\n路亞[夜刑侍從]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axdlujNRgrSD_eJGhm4TlJaq19Ngab1GKSzknHVPFn9OXUvPKRI49PeCZWNQOOE0ta8v5QzHiYopqz_dwxFmY-8XEX0iklE1IzcVSjZH2DJgZTEbQ57GZsINuJEXvGwFJgOgzO09nOgVb2_2QJn8UipysAGYMBgt2r3bYIItndxVdT7=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/d635d2eef9b93233c1afcbb6aa3222899fa3227af31b26f59d4b4eb13ea47e0f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-75",
+      "id": "學院的試卷風暴_2025-08-27",
+      "cnStartDate": "2025-08-27",
       "startDate": "2027/05/19",
       "endDate": "2027/05/26",
       "dateText": "2027/05/19~2027/05/26",
@@ -1090,15 +1162,16 @@
       "name": "學院的試卷風暴",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azdIFeUpEsAeCYqGXAP51xc-BePVuZS3Uu51GBKroCeLb0fq_KEcQf_v2-Q-ku6Ok7G_s70y80jhChHT2VAcCCfrP85Gb-0cTJhB4OtJDifMIh1UP6eYRVrQDNC_v2JulHNQ38pAktSz3BP46apy2wYVH-yGNE6CCUet_nqM5IhO_1W=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axn-t0c4-y-QHkJMZAU0QbdRSlXJkBFpK17MLAJpjIX2iTd8cibzQCcqbnn35WtG7bwQAsqhu7v33MAtgkxkwlU35pYdNs5LO_gq9R7bAuARyUclTsuhcTDBQMS36sk1JWlN8qQNo6WxzFiY6pOaGdEgNjneSBg14OFkXyEs8qUrt7b=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azpAlT05Ta-ST3_CycBiit33MdB_1SDcd61P4YI1Pv1O1GgoE5YB5aPQL1ULo29nPJkvGug_tP_Y0NnuSxx76aGEFW_ChvsFLU399hPAkzb3Fj0GMlPnUko1DmAhs5zBJnzn09kt8GcjFggRczb0PVuam26IjUWMyMjEtaZbDUrgJh8=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f645680acfe6f94ff571232a9f7435dd4167ecc5c5358c39d75e422dd4449bb6.jpg",
+        "pool2": "data/images/d88ef85feaa91b9dcd3f39e086d4a0d2a4f9c706a88d90edab6d36ddbb87c008.jpg",
+        "freeCharacter": "data/images/9ff5cd5a05986a9655677f2501d6936aab1152c7eebe01d9c0a4c634b2c0c98f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-76",
+      "id": "專屬時刻-德米安[眠雪之諾]_2025-09-03",
+      "cnStartDate": "2025-09-03",
       "startDate": "2027/05/26",
       "endDate": "2027/06/02",
       "dateText": "2027/05/26~2027/06/02",
@@ -1106,13 +1179,14 @@
       "name": "專屬時刻\n德米安[眠雪之諾]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azIQveL7tTu9fk1Oj8cl8su4h6bPNeaEqUqkmDz7qnrytgZ5Kbe_9IXIoJhoY3x5PjqnDAjJohGsYmeXvhr5LcLuwpV-CXswOAPKfr4T-aVjCE-UwyYN8r__PyN9DPGT3pFwJrHJ5J6wB9EFf-NRwwjckTXTlonvUkDWeP8XZ8qxA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/c9fb304083bf4da5db3f149b3ddff36b3b775549679bc62361456535542f4ed5.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-77",
+      "id": "綺念邂逅-埃彌克_2025-09-10",
+      "cnStartDate": "2025-09-10",
       "startDate": "2027/06/02",
       "endDate": "2027/06/09",
       "dateText": "2027/06/02~2027/06/09",
@@ -1120,13 +1194,14 @@
       "name": "綺念邂逅\n埃彌克",
       "type": "綺念邂逅",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aymkXR_E-KUt3leTeNvMi-3P88z9J-C-6igYBxInc1Ab_GT01vN2QdlX3XL2ytRNr0R7Dm8cTLacqxPuWvaDYgNlQ8KQ88o-wWTZJjAv4mujEcr58LdDr4YiYCNfvtJm4l23vXvGTKH5XDEbJ-foZAHOvfLvx3IS9AKIgVRaDM1zDIQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/284c032dc86e98f1ac378dd05037838e11fe8db26bca182b3b9cf36966b9f2f5.jpg"
       },
       "note": "同步舉行",
       "link": ""
     },
     {
-      "id": "row-78",
+      "id": "專屬時刻-雷塞爾[秩序之初]_2025-09-10",
+      "cnStartDate": "2025-09-10",
       "startDate": "2027/06/02",
       "endDate": "2027/06/09",
       "dateText": "2027/06/02~2027/06/09",
@@ -1134,13 +1209,14 @@
       "name": "專屬時刻\n雷塞爾[秩序之初]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axRf1-7GvaEYiDBDoCjt5ZR76_wQ-TACpg90MbvN5DBcQQLNPDYnSbc9fKpfhuRwHCEXHMRoFS9_q5_7ESGTcMmrX6_LVd_437JCzeOylPqFInX9iQkbTBKzqhnlerFutkS-Z-tXGtzNUfGWbQk4BpWSqlo1_rJIEC2WZzGtvoNnrnJ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/395baaa8494594d7ef87fbed943cb5da63e557b98e00a17d6a33461795c3452d.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-79",
+      "id": "綠洲的金砂旋律_2025-09-17",
+      "cnStartDate": "2025-09-17",
       "startDate": "2027/06/09",
       "endDate": "2027/06/23",
       "dateText": "2027/06/09~2027/06/23",
@@ -1148,15 +1224,16 @@
       "name": "綠洲的金砂旋律",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axKascF_yRA03gtuaEUiF7YR9cNMZcx1kGaAROitKurwjd_YTyMRSYdyz_MVEUhmeROdSBMZbPl62B7F_NuYmDK7_NN9pstJiIq8lb_l56bB9wEV2oBd3aZ1Ovwq5Asaloz05GQDTbryeYkqT6LpkC7aIdnevMIOMpeKA9dx3bsWw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayj-S7lFO2zuvyiaX7uCM2atQgJ3BhR-KrmQEEGZhBIgQSZa3q0fZFpbW__lFgUCGS2V5fdkGuOedk13yKsBDaNB1q_7UFdnbn1iAqWs9dmA-xAGdjDSsnSe67tnMVxQb7MIowYYpDopKBjwmqnRDXOSQB_7Ja4uEMi5QLI3noH62rb=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awZa17iN2wk9lq1XRZ5kprF4ac7tqNXh4aV5So3t7xvKqmHGpttNZgDOFEIfpLxCBVG-cYGmIUukgDbqO4TsH5CgFqK36HToeZ3guhxdE7d2Em0zdIllb4fhbBZB06_OrwvsQyh3NuFlFmOgSoO_rRbovYifopedtdi9gt9qFiaIbkc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/52dde32f81a991fd0a30540d3b7e38ed756dda30bb56a23fa524d541567e04bd.jpg",
+        "pool2": "data/images/f46835ea4ff214528af1d938def17089bcb143e9ae74babbe009abe436a6e201.jpg",
+        "freeCharacter": "data/images/d84e12281d4a15a9d67c4e12de6433739b9db460123248e965c19b969e8f4023.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-80",
+      "id": "專屬時刻-埃彌克[花束序曲]_2025-10-01",
+      "cnStartDate": "2025-10-01",
       "startDate": "2027/06/23",
       "endDate": "2027/06/30",
       "dateText": "2027/06/23~2027/06/30",
@@ -1164,13 +1241,14 @@
       "name": "專屬時刻\n埃彌克[花束序曲]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aywI1RB15E7PKVFUwdeny-6WBhVdSqsmEZ56ck1aREgpRbzeJBJf45frKTVu4WH8ZXaiTsmKQLuPPfynaH-KDU84TD35iqSC4jic1SdsTB_AP1aa2K2R7rKFyKwg9JZ6OfaxuVsA3LXsvb1XNyuvgERBoVqB9P-xUH05aFjRjalPQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b19b906063db45dbdc4d629d6d9da324e816d7fa30c2e12afa545878de13525e.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-81",
+      "id": "驚奇！-熱帶海島與竊竊私語_2025-10-08",
+      "cnStartDate": "2025-10-08",
       "startDate": "2027/06/30",
       "endDate": "2027/07/07",
       "dateText": "2027/06/30~2027/07/07",
@@ -1178,15 +1256,16 @@
       "name": "驚奇！\n熱帶海島與竊竊私語",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awa16Oryxjscla-2QcpoYr6OIs5o8OuosV-atAE58xmrZM72KuHfPA2_jz60bsn3HI2vTuDR0loNhlp7tm92ZcB7178xJLXJcfJoPgr9fr9EdJ5b0Wg_F6iMGIw7oUjocqD54pzDQh9oXyhvfAiYcNa9KA8gA7rPXdgIIq4fHGxjQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-aygygZYCiF5LmAv4-Ni58iQswNAGLResDO8XgJZ9ZcBMPQK_jtAgO3gk3WQqJFpUUDS8NpmGlMD1w17afDVJpgxc-Mkqc4IZ7y_688PgFXg6X_VTqn2TQh_q03cpwdzzHh6NbBvni39TRGrIhaAwzRawiTb5RR5jcW1oP9nf1SBMTnf=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azUS_JM3IpM30nH1TEp918tjWjeGdJ5ZClLJ-bjLkQZq3ckG-HcS6d_yrbGuZ5uxp_hIPQp-nra6tjdvcwqWXeXAEiiCnWQOqwH6zbVaKAQNGuCij0WXzEWtEhPit1j9I_wBVfEQi5ZtmnB2ETpbcIDOmxPL_42MfBZdo1M2_i8nIKi=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/5e11fc3a47146dfaef5d655ee2537efb3c1e044f9a974f872f814f38b30514af.jpg",
+        "pool2": "data/images/dfa113c283a63f43f6623fa7e621824b922c941cc1ca9f5f087d7946eae0c322.jpg",
+        "freeCharacter": "data/images/637c108a9308d09a0870cd4db7d26f849bc17d6631a82ede28f04ced6fc5e604.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-82",
+      "id": "專屬時刻-伽利爾亞[鳶紫誓約]_2025-10-15",
+      "cnStartDate": "2025-10-15",
       "startDate": "2027/07/07",
       "endDate": "2027/07/14",
       "dateText": "2027/07/07~2027/07/14",
@@ -1194,13 +1273,14 @@
       "name": "專屬時刻\n伽利爾亞[鳶紫誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayFJSBaUmILbVr2lhwU3HWEvoqRHRsgZmqJYf_eH-oX2sESU5yKrHU4_CcjHx3MrBpXOBfdlvxX0CgNxJ1snpTrWN8ysh2GBJuv8SK8hIGrC-GQj2h45eHg7n5VGELlxYjECyeYu37nAjhLLtlLlaYouFFAh8E6gK9nZ5oec8_4puxE=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/0afe8058f201c6c4ffea6309aee12d53d87b8fd5867c79e4050e8a7d5211e24e.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-83",
+      "id": "專屬時刻-沙菲[夏夜燈光]_2025-10-22",
+      "cnStartDate": "2025-10-22",
       "startDate": "2027/07/14",
       "endDate": "2027/07/21",
       "dateText": "2027/07/14~2027/07/21",
@@ -1208,13 +1288,14 @@
       "name": "專屬時刻\n沙菲[夏夜燈光]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayKJcb_STe9WyqtnYMPogsc3Jr4lCaVpthTUdjntyF5wS0Bz4hkmwIh37cghD7ZttU0ZhpEiIlAtxfa3Qsen0GBIns4v3jOWLX_O6b4een6unNqSZRSjCGcQ1vz0YG5l1Zu_YHII2L0HPyaQQZsgq4UU7iBzsboO2kayn0NKVD4mW7q=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/deb1bd79b9970c6a90fc3fde3fe65ab0694e724cbfc8dec1ef0aa92d76478f1e.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-84",
+      "id": "航海鐘的迴響_2025-10-29",
+      "cnStartDate": "2025-10-29",
       "startDate": "2027/07/21",
       "endDate": "2027/08/04",
       "dateText": "2027/07/21~2027/08/04",
@@ -1222,15 +1303,16 @@
       "name": "航海鐘的迴響",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az0iejJlIcN2Hxw4JapW-cXNpjuK7aTzsT5ZEmMDcm-ehjsZlHoUJXU5Fx7VDSJ6nrpwtFwTXbol7KofaVzKEJDt-2hCzUEmLBxnJtjT_oWsjt0MVcwhhnwgC7weo9gNaVgU5dU7EhrpIPkbA3AHJBdqg0Abz5nf9DE6WxaRumaoaGL=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awZmfFPMCYTtT-OvDrDQAqvqnwa-U4dR_Rf3sgGqaC4B7RLjAm-SKGHgyRw4XqU4WefBDfEKqrXOpj4BR2usSH9bTXFJug9XgqJeECqEjmvetiCcLyvWnc2WFHARB_wDZx8srtAhS8rHgaxS7BObD8PO8VJcc8ZQT_tWmIbSJrFyA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayWX88U27FfwdkGxAF8CefXDRq07GVk43Z6UmwCVIEXI7_QRdQMme_GL6e7yx60pGI_dpJlq-9lHQN7M7OybCU8lrqZ_rBBjn3Yi4mz-uCTG1tYCl42-8UpSWZbcoRdJlwJXCtt-YtDed48QOQm6tF0Z2MCIDfsNMKZC5J72hkPBA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/0a794c234ffcdf02458986570f23ce34223fadcab3330e4a6b366633c95ab914.jpg",
+        "pool2": "data/images/43c93b6f6c4829e95b616d7ec9cffeb95b8ea09e8d4c3e6c747664c969c24a9e.jpg",
+        "freeCharacter": "data/images/7f25af46ac3e942e50f32d62cf2c4da0bd33e6f8dee7ba17bef0c317cc78b379.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-85",
+      "id": "專屬時刻-瑟琉[沁綠誓約]_2025-11-12",
+      "cnStartDate": "2025-11-12",
       "startDate": "2027/08/04",
       "endDate": "2027/08/11",
       "dateText": "2027/08/04~2027/08/11",
@@ -1238,13 +1320,14 @@
       "name": "專屬時刻\n瑟琉[沁綠誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aw_efjtborumZ5mMjKbaBxMf3cnj2jqDVKifBY6xRwwdX17zQ-grYtPlX71aRBCRZl_Wcj3PXwbbpRdXHOYZB-LHW12-Vy3mvrSisYiiVgOsK1BEmO9FxW9eYbRxxfANOJDy0jrtOSH8ybJlR_zLQBzpt8Wt5afvUUOS0DDCNI2nqaP=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/3e8ae2c01d43c732b2723d26fa7f13f87a1bb276b008999ba7eaae069087dfad.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-86",
+      "id": "夜鶯邀約-幻夜的熱砂盛宴_2025-11-19",
+      "cnStartDate": "2025-11-19",
       "startDate": "2027/08/11",
       "endDate": "2027/08/18",
       "dateText": "2027/08/11~2027/08/18",
@@ -1252,15 +1335,16 @@
       "name": "夜鶯邀約\n幻夜的熱砂盛宴",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayLtYLDcYicm792lnstZBLnil2oUEi_DXw3UnA_VymC7vy3AwSJ6JzHwhmZ0a_jT9XfM1DS_O76DEJPM_WvqjhWH0V3RerZdauKfQ4Mw_3G4WrNci7D61PiShzmQcs_ma3rXOB-ryPu9I2TVO4jc7fu2SDs8ahbNE9jJWKxmvTas6wX=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awHSrGPqWXo23EdNi6Qr6AJUpZB_pTRXm_mbC9FGHYDPsJ-V6L7Rst1WCvInxLfsX0HutW22QEHs6dB4Bv2PboKjWuOF5vb2Se_5Ixq9587fsxuWXTjLeHb1HIGI2egb_C-NK42jKvo9aDG4xdqwvLvUjlh9Hsapa9zMGNV2CEo7MdA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azA_-eXA0QbDYhcCktLsixOPYxiwy27G0KDNJoh7uURjecexu-HNU3wv5qEpeoylLVAAM2qTxjfNdzublKXgB7IokswIWPpYSkDhjdzhLLTRdKkOaOaXOcPMdGNL3Yh7lgkV4gkcUlxWJ6rRP4HiSP7U3gqK1Xe3QMkEqWDPRtpbQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/782372ad77f2e3d69800966c1e6be9fdee0eced8ca3bd2ed67e92528fa677308.jpg",
+        "pool2": "data/images/32e7cce073af3c39dae6ebc46a10bfda578d0fb28d912da48f2fcb8c311555ae.jpg",
+        "freeCharacter": "data/images/ae78134a230e738901db9005b709f827104729151fc2eb0405ee426249fff74d.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-87",
+      "id": "專屬時刻-默狄厄[暗魑封印]_2025-11-26",
+      "cnStartDate": "2025-11-26",
       "startDate": "2027/08/18",
       "endDate": "2027/08/25",
       "dateText": "2027/08/18~2027/08/25",
@@ -1268,13 +1352,14 @@
       "name": "專屬時刻\n默狄厄[暗魑封印]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awyR6qhu-wdlsBR8B8GkDvSQ4kOF5i7RpR74ref_Os8i-7twYabLe5YMh77fmJGjyWhSOvTKaKcxIG1ffC4b74LydOyI71zMPcgymqeiKUcp5AsqajQlxjXxPJAlIEYIJZ2t4NXC6Tr86ZNI1Sovdoq7JdUHcXRl8NVJOKUVFga7vY3=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/327be886ce9ee0d60fd1fcddf7a44f72076b60956c18847da384d3d5e9820b8b.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-88",
+      "id": "猩紅劇場的鬼魅_2025-12-03",
+      "cnStartDate": "2025-12-03",
       "startDate": "2027/08/25",
       "endDate": "2027/09/08",
       "dateText": "2027/08/25~2027/09/08",
@@ -1282,15 +1367,16 @@
       "name": "猩紅劇場的鬼魅",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayopDvvun1ZslESYkvQdc2OejDP80R7_5GqOsKFsSAv8urQGcnDssGYuZ_ZR-la76XMbpBWcP0wE_oByOrAyZtsvx-NQbSOqfRGQdQUa3F01fq0t9Fr6-iE3WVaCtPpLG16oybNnXaCglj55_4Igda0IMVkYBLdK75-m2Lv82tQ4RGV=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axSfck2wYCcYqp5a1zVftD94M-kJFQrFEtCICxaIdIh2CjAOaqVA6IyuTWU3f7_TkHQpcoLaqLITnd0uogP0dBIpwR2_yQ24tpzqkSbrVPPP6gtOmWFV0aiY0ITeiRvqDcsvQdH33bsctHWXlFvL79vhO-LADCl9V8plkqrqUGDig=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aw5XKkPlDcQgcWfW-MqtZAVeVV9uPLWcBNDrOF2BSvocl3HFxAI6jMng1XbR8uUToYL54iYFlqKphOHxjUSprNbRj1wFo7bokQV6cssbK_OaNcLkJ7pRm2NIrXaog9dSSiPX5AoMClwvfRGAIYhn82gNKni3jVCdyFMPQM6dl31Mw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/9d71808a756613faebff8936b9d6a5553f8993c2b52d4a8eb3ebcd580634dce7.jpg",
+        "pool2": "data/images/2fe92461abd0c3dcf179304ec7b0df9ae367b2f5c7f0ab68317f4c17dec1001a.jpg",
+        "freeCharacter": "data/images/95fd2b5e388e7a00e1773dc52bcaa8da9904e7fa6c62a3b544f33f2bf3a3e8fa.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-89",
+      "id": "專屬時刻-奇琪蒂[午夜戲謔]_2025-12-17",
+      "cnStartDate": "2025-12-17",
       "startDate": "2027/09/08",
       "endDate": "2027/09/15",
       "dateText": "2027/09/08~2027/09/15",
@@ -1298,13 +1384,14 @@
       "name": "專屬時刻\n奇琪蒂[午夜戲謔]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az5SSSMNV6_WTg5pAuaYFvmTku1fuGW26_6gfQLer0w-TcTGlnWGAxo7OgC7FC9YaX5NEKzrR3nakOTC_MtCKiLUuOD1LcKNZGOWQ5SJ4g529cc9U1QzAssAydEJBivSBMhLIpkhCnTfrvMlmkPjWGA9vwoo3RrBrMDNpgeR5WvmuKU=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/ef67082cf6d6becd1de2ee7b4ca83d174b5941e16e592ffe4b15af43ba456a44.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-90",
+      "id": "玻利西亞的寶石_2025-12-24",
+      "cnStartDate": "2025-12-24",
       "startDate": "2027/09/15",
       "endDate": "2027/09/22",
       "dateText": "2027/09/15~2027/09/22",
@@ -1312,15 +1399,16 @@
       "name": "玻利西亞的寶石",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayk2Na6Eia1x3eijBMbxPURsVj87lrv-U508i9nn3jJwOaYVJPurr1DxaxkqdCquWYINFBYRpnLqmSVyRVchDTw1jZooUm2PnlB1kdj2b1WKOAkWAx6FP-bx_N6mT-9f64zKZhgxxczDfPVAyHEzE6WUSwFwCjQCuGCQ_ySuzlpTQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayfCjz7JnHmtOx4_Po0-Yjpo-z_dJWzt8Kfxx9Gd8QwdCX0UzyE1XJOda9PPlfIKK-waPQ3v68i-CwA6rfuXq0jAtf6tJSRrhmbuXheovZUWwS5AYd7-UeqitPG_yqaEa5E5m3NLzvYZDIObl9zjHxTLznzryRCMbg__xYoSxWyTA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-az8rndF33xhAnPHlXR5NUWqnFPvxkJPb_FGcsoaDjZ0MOQmoKXUM0dBEVn--xbyJvPLw97ezCJoZepi499qw6C8Itik7ABeGgZ7KYzvlzxzQbBOuwC8gNPgsN5hijS1n6TOoKOz3w8mRzidYR_xeZweb5gXJuByRbypAeBaM0GUMw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/fa7cabb1c69ab05c7d4f793fa8c21c8554ca8ca6d2ac2dc55cc1b86c72b5a5df.jpg",
+        "pool2": "data/images/93ed033e74223360936939073cc22431d1f7ec1374a2cce7c1ed62dacbdf39aa.jpg",
+        "freeCharacter": "data/images/7fb7a7a75539465f8253062ebfbba173456fa65b951d162353268791211d293f.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-91",
+      "id": "專屬時刻-伊斯雷爾[煙花夜遊]_2025-12-31",
+      "cnStartDate": "2025-12-31",
       "startDate": "2027/09/22",
       "endDate": "2027/09/29",
       "dateText": "2027/09/22~2027/09/29",
@@ -1328,13 +1416,14 @@
       "name": "專屬時刻\n伊斯雷爾[煙花夜遊]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayq3QdMs5DEGBRWvF8iBDJDxXlJiCVV06GrojtsRU3Vk7SkZ6p2O6-gJAMtBA3xGA0ViEf_gtMVu7EfNMUZSUjYYf_ClEAv9F136IScOZJkCCVDNSojkWgdVv8ipc10FJGkqOlIO3GH7tQwdBd_hXnA-RAlFHt6wa8uwkNDk54DK9lA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f9065252ed8f3b6978bf88d2b11f687a0d06dff6acba3c4684b81ec1c81be673.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-92",
+      "id": "霧色中的暖楓泉_2026-01-07",
+      "cnStartDate": "2026-01-07",
       "startDate": "2027/09/29",
       "endDate": "2027/10/13",
       "dateText": "2027/09/29~2027/10/13",
@@ -1342,15 +1431,16 @@
       "name": "霧色中的暖楓泉",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayuKNTzS_5om2P11DKaZeqe8gEkN0BZm4f8VfQTVlt3vNZXfDvqIl4MLBW6Gpnix61L6oIXZUDs2sd6x8g548JNhjXymYH4UDpsVl670HVvNkFNfukTON_acVo1qxeSrF0aWfhNv791fxNTwMx0egELH6j_DTQPDWu8CYrx9LSCRqoL=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azewalVnQ9MSwWR4nzwOFmPKZNoXppWz2Q6DDfDzXqtnKwGEmPQ4UCn3KrrBRBRPnNBZSeMT6pW1vKuafxfoe4dqlPp1zEtlaAhDysJaI2GIqHcT-BAZgmaP304QKKQh2B7hqHN-h6T048TGS2mpP3q9D44krS-_xoOhVRqslLqXUpf=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awpFb3TNQ169Hop9zLX8h_RxaR2Gvr93Uq6bQjX5q4DcPUP0FR0cHuDgpdyheEv47H3IVw5Vuqg7oF_z75lL5FE5VIa-ebJ6tzr9umFRG5AKtX_za1x_asnlIrhLEc2AaK3Lpns06s20m__dJtioFhV2i7tJIF73CGncCxG8cuUD2n0=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f00502fbf28d2e9c2c616080212e49f587553bc42288f0db31419b5603e0b928.jpg",
+        "pool2": "data/images/eab74b9b236b3ab572ecd1557c1310bccea612fa7930481032bba7cff13a7191.jpg",
+        "freeCharacter": "data/images/3233895806aee78dc7dd368ad1a1cb5eb5eef3444373088cf45f6472f5209c75.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-93",
+      "id": "專屬時刻-修伊[碧浪海岸]_2026-01-21",
+      "cnStartDate": "2026-01-21",
       "startDate": "2027/10/13",
       "endDate": "2027/10/20",
       "dateText": "2027/10/13~2027/10/20",
@@ -1358,13 +1448,14 @@
       "name": "專屬時刻\n修伊[碧浪海岸]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az5hUN2asIyQnm4iQACQ7F-C-PrVbM4AOpe0w56ADI_OSjtZxgluobBqPPn14a4Tqfsv7vnNboMPrJxDPgMuyESrm69B1B7QwS31ATavv6l5Z2E-TMKJO6RudEQPBQp56jEyg1THL214jX6pbny3L3haS0b8hX161Slo6fBoeDQt8pg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/54b47fe8e7c72eaccb569a7269fd73a87ad3eb167a692d451b572dbda87d8bdb.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-94",
+      "id": "罪惡山莊的鑰匙_2026-01-28",
+      "cnStartDate": "2026-01-28",
       "startDate": "2027/10/20",
       "endDate": "2027/10/27",
       "dateText": "2027/10/20~2027/10/27",
@@ -1372,16 +1463,17 @@
       "name": "罪惡山莊的鑰匙",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awlAy1xw1J0dw_OjcovgbkntYXqze4pcwPAKw07RGz90tPNxkKkBUg4C3pZV0j_kMw3FtcRqqZ6egPCxvC03Qz8l8phiK9PCWb9GRjbfQabhog8rYZZyjcw6o3q0G799YnzeyXHTUP7ciL1ia6CYzJEco3feH2Zmlq0HRAm36EFMXzh=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azZXQU9BwAKWCA9U_x3kL0BPQEi3eFv9LS3vGcgZ_7HEPY7GE1IMupmJUYNsNIjs9JHhvcDnEYW8yE0ivVfchdfOmo1kHvvDOZ1fqytGKBASbXXZ7M6f8-ZMmvUnKb4w_eM6zC0mdj9zqajLew4r20QFq6x1gmbPXDmByX3e297Zl-O=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool3": "https://docs.google.com/sheets-images-rt/ADdU-az-oWdRGftPeZQeU-2TWT6SKgUXDGhEAX6y9buTtQjqLwXVfCuMHz-u-961CDqz7HnQWV2_0aYAU_rizoOERGH4O6S9rtyt9_TGEJoksBEU50__E-eZmYTmzFS2NAHMOVvjUfdyDxpXaQOqExYSR_IpSQnbMvmpyLl8jFTK5wDwLvqc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axvrMyOh7lyn0goHX48kZpMd2Q103m0KPFNp34t5GScietaQLJtKRzqcmZGxd7cFZuaW6M9X_buPkQGbZSIjejVCOW-uRbTkrJsswEw3q5KvINrOht8GMvK5xIr09TbsUTcmlylvSndw4tRdqLoEmli6EjiZqfmNUSxoT8KXIJBJ0da=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/58ffbfad79387770afe4321373319eb61c7ac2ab3d18f05343f1bf37526b5c21.jpg",
+        "pool2": "data/images/15b2f631b6476cd1ece6f9f91d794ffedd9280317e0298242af68d0fffb06d86.jpg",
+        "pool3": "data/images/9551d38a767f6616a47f183e49adebf6a61f46255cf70a7ab2d70a3ee100762f.png",
+        "freeCharacter": "data/images/200dc8e3c262c693a04cc32a2aa534e5e13ccea7da77b6c7de7b0aa4b19c01c3.jpg"
       },
       "note": "新增常駐UR",
       "link": ""
     },
     {
-      "id": "row-95",
+      "id": "專屬時刻-獠夜[妖魎驚魂]_2026-02-04",
+      "cnStartDate": "2026-02-04",
       "startDate": "2027/10/27",
       "endDate": "2027/11/03",
       "dateText": "2027/10/27~2027/11/03",
@@ -1389,13 +1481,14 @@
       "name": "專屬時刻\n獠夜[妖魎驚魂]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aw_llykTbYHOrMwCSrt_L9oCm_gneaQtRm8gP-gGYMlTQdfXsJuH6hI9XL8QTsksfpKIce3ejTFjQI9K55Caj4nUiqMBXNZJWRdR2bvmDRdPiONW0J_N1XVieBLUZLB6KY4BuVze1TM8wynRZMSGBrNC9o5rYuANIqdHLwi-QNXpS91=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b3c7698a5524f3834b2bb5a842afb0630e48fb288e65ee2a56560aaef049ecce.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-96",
+      "id": "第三期時光的馬車-（自選池）_2026-02-04",
+      "cnStartDate": "2026-02-04",
       "startDate": "2027/11/03",
       "endDate": "2027/11/24",
       "dateText": "2027/11/03~2027/11/24",
@@ -1403,13 +1496,14 @@
       "name": "第三期時光的馬車\n（自選池）",
       "type": "時光馬車",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azzyAQM7Pvev4eW5_e-eUv6rg3igsNKJS3Y0eYrMx1n_Qx3rwIdVtpcm2CFWKt7smS9GvhYaQJo3YrumEpzffmIi3PiPtNFd5I3mTtuh7IjEoUvAqlb3elUujrZP-owm9rjvWVCfjbP3SEKAl2S9Y1aFePsFjqh1_e1lT0rJOkKA1C3=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/3b3bbdc0ca2f7216f6aeaf8df934116f380c308e5c658bca82c5fdf84e5d4533.jpg"
       },
       "note": "限定角收錄至\n玻利西亞的寶石",
       "link": "https://www.bilibili.com/opus/1164743593225617415?spm_id_from=333.1387.0.0"
     },
     {
-      "id": "row-97",
+      "id": "月蝕的血影聖餐_2026-02-11",
+      "cnStartDate": "2026-02-11",
       "startDate": "2027/11/03",
       "endDate": "2027/11/17",
       "dateText": "2027/11/03~2027/11/17",
@@ -1417,15 +1511,16 @@
       "name": "月蝕的血影聖餐",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azS65euaezDZJfsQGIIFXpblMGXofBbrf2RkXHWO3zuZxfyQS6X4LHCq26-9LnBRXHdKgl6k-3IJCfRYDyTbY3GjJxbDWziPCeQNMAR5xAbC1atCQP58m542rIdOVs-V77MXlqqyCLdTKkKspHJ9nKZg5FlYqVLdez1Tb1-ewJJunVx=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-az2rZj2BQCdgVWBqJwOjlET51EWGqW2EQnNBlop8yFiUCgqYuknUmFaOxEJKxvZhrj6bU0tyyTx93RVIkEQaSAIOMRe9XTEWaB36KMI7rVxXffFnMCc0gBM3dZZ1pSWd7c7n5ezToct6DZe4Ao6_ArGA-d0HsfN42FOM1neMBLnSw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axXKWVeB4RsEpU5XqYiENoR5HFkd0NF3cSLQkgRx2rhAGuIUQ_OFJbjnmYZWMqzQNGzLasiJ5hqROkEAmkmetJDeSfw26UX1LVW4wuEtdilFWJYa8GZc01xQy0JKXeaoEakBrbx68y8UIYAWwIACh6kq4VoKK-avexhieKBAKfLOw9R=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b5bf95bcafd1f713de36fb5706802cd058cc05425c22a07a5a08378999a8074d.jpg",
+        "pool2": "data/images/0533b25304dea029faaa6fa2a6ae58ee19d843459aac9ce0c240555718531633.jpg",
+        "freeCharacter": "data/images/d3e2053746190bf15f89f13dff6363129e86a7fbac5f3e5add53f8725b581523.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-98",
+      "id": "專屬時刻-米迦[禁鎖侍奉]_2026-02-25",
+      "cnStartDate": "2026-02-25",
       "startDate": "2027/11/17",
       "endDate": "2027/11/24",
       "dateText": "2027/11/17~2027/11/24",
@@ -1433,13 +1528,14 @@
       "name": "專屬時刻\n米迦[禁鎖侍奉]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azIlJJb3NNAi8SQxFtYiYW55qvDlCs8ukw7wL_LyGU9Dfljr4gk5abTDW3rnM14ps6yEQgNM1O5Plrn2WGH1kVr1RMQS72Mn_ciGaBF_j2nTdi_z_Ude0VIT-tmOH6heSYfEzWl2VxHVzQcwWUJEB3LchxKdk0RdbFtjLV33IPu7g=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/db8656f708602709899602dff234fb8105befd174afa2a6fcdea8045facbdeca.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-99",
+      "id": "成為偶像_2026-03-04",
+      "cnStartDate": "2026-03-04",
       "startDate": "2027/11/24",
       "endDate": "2027/12/01",
       "dateText": "2027/11/24~2027/12/01",
@@ -1447,15 +1543,16 @@
       "name": "成為偶像",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azbw8BhDrnI8qrcYnEO2ebpk5UNns7zOO0tkP1-R6y8ACDrhIt32qPGgLBvigDjx4OHGHAhaaV-UDkt0pXxuY56gggGIJ72uM6n_zeImCeT1nAY05A1c6_3zxO5A69WVwCU7orGoPgjP042Qok1UXmo-ItxbuJjEP4My2EwrntL67iY=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azNRW07DYBOJk8tj8zLz3aqAg2CtoxC4QgPvMaKYtaJOsYyFK6VGnw3uyL5zYkXwMxo1j10z5PiNRbwQSC7TPvOgtGqz44_tkhjK7UpFBVjPoT3YVbQqKKw2lsp87M7o2stIE8RxGee2xZhJY3nz_EYzkWIN4nBgJQCkp_7aZ7XbLe0=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awRgIK4W7xI0_6pJyvrP5kxECvdm8QMW4j1XsR83jDnSzQQTEzaptxaYUHFOA7Bq3hIYiRb0Jzyew6cW9gKoxIEJY0Pj5l6YgRYT94dxnkgbrSCUkc8-HoZ4lxyAJNLY6f_D7Iiua_rYgsol9KV5LkHseDMaFhY_L35H6X1VvlsWTkA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/c6861deb9c5537156054b7b5c4e7660828d2c7005376010f9b1322d0985eab24.jpg",
+        "pool2": "data/images/14ad37cae34327bd2c161c5d4ca2f01fb1f5b7d76476331c40de62e57247557b.jpg",
+        "freeCharacter": "data/images/3e47e63b91e8e8c090c83ee04d855f228e39ecd0bf2e57f67fc3cda94861f9c1.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-100",
+      "id": "專屬時刻-獠夜[灼紅誓約]_2026-03-11",
+      "cnStartDate": "2026-03-11",
       "startDate": "2027/12/01",
       "endDate": "2027/12/08",
       "dateText": "2027/12/01~2027/12/08",
@@ -1463,14 +1560,15 @@
       "name": "專屬時刻\n獠夜[灼紅誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axkbbag0AubM3bVNIYien4LrnigtDwYrGG1jB9COInC7iv3FeD8uhfy4q22yXXGP4DhnyAcaqJAKb1EFkxpR1fkn3Ur0liEORUsDPx-Qqs_1OlT5jXfay5oFJOaVTfPl8x3D-ygjLwiI1VAlKRx0JfDX3WvfhlmagFJiSLb9FB92-0a=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-aypmUd6IkEDi3yjXfBERnayD2Bx8By8rI6n_hRek2N5_w24N8cKUDGMMPLIBmJElAmRznA8qCjig2P5_CNZ3PHkaLkSSKtjmJQo75iiFh_G6KHBmWamhA0dHMBbnUv3fWNR4knZELWxK-At3_gO3Y3UeNU9YxpSrcWBVNUw2EoJew=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/3067fee4ed0f1e5acf99f14d034a6189239717c8cb900e6b5a8d0cbbb1d3349e.jpg",
+        "carriage": "data/images/636d24bead882890dd7f8114f1044f0603ae9aa70ace97a3ff68d7dba3ae31ee.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-101",
+      "id": "專屬時刻-恩貝爾[輪盤籌碼]_2026-03-18",
+      "cnStartDate": "2026-03-18",
       "startDate": "2027/12/08",
       "endDate": "2027/12/15",
       "dateText": "2027/12/08~2027/12/15",
@@ -1478,13 +1576,14 @@
       "name": "專屬時刻\n恩貝爾[輪盤籌碼]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayO79r5u-6eEfm_MlVVIyKd13vAxs_7qmV2GoJY8AO5XYkLW0D95oMNpCLtnlSXqEVaX7Mp6VrnLh2ovTdpXU0TLclfi0sTb-KwTXxTz6JRok-Z2gla7qFxLh5FhR-C6IUs_M6g2kKIUyJASREv37kT-MiVqJzq0VwfSvBgox420E0X=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f089111543328fa8f5dab7a9eadc94f4e1dfa08b6c2df492977f2a9ba6cce960.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-102",
+      "id": "專屬時刻-德米安[純白誓約]_2026-03-25",
+      "cnStartDate": "2026-03-25",
       "startDate": "2027/12/15",
       "endDate": "2027/12/22",
       "dateText": "2027/12/15~2027/12/22",
@@ -1492,13 +1591,14 @@
       "name": "專屬時刻\n德米安[純白誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axG-yZkVLI5xdg5e74hIu331ER_1wOdzWkhY3zb5fcZhTVRiBfOKuRuuCVJeBC6fzU7yL4usg7FBSe-_xx5tLAZktP55TuajkBm8jX5eSvwVH0viorU19pNNhFR3cd6-rzSxm8A1XobOrmkubZROVQy4ZjHftUwIvOaQId6lKOQ7DSV=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/88f833a747f5eb078532cc2d05444cf6473b7a4f0eb9e206da1f2cdd54516290.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-103",
+      "id": "失控分貝_2026-04-01",
+      "cnStartDate": "2026-04-01",
       "startDate": "2027/12/22",
       "endDate": "2028/01/05",
       "dateText": "2027/12/22~2028/01/05",
@@ -1506,15 +1606,16 @@
       "name": "失控分貝",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axTnLO6R7U1dmpf40sYObmvMT-46ZSbVrWkF2dV7YPkF_BPyZdJ1tHvw8_CYlY59npX3uAtlBfGUT9Yq66njv6TF1jt8Z90GzUY2TP0dTiQWd8lMHtxKw7njdOnwdT5HTz1T_tefTqV6IXGqo57bOWEO9gnu88SyJGUz2nZhJ79774g=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azu7XHo2JXL-X3kr8C-B4NAU8omdOQNQJBXHs0Kygm5TZvi0IOEXH0k4pmQUZ9gMg27DwLyk-bOLyDOATRAKA9YmPE0RJuwN23hFkrdpM3XqrVbiXPQKYzIa84gYaydMLJV4t-jhNO0h4HBHsPkQJN8SomXiLmrZ3XDb96HoRpnk5f3=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-az-QOTPoi05yteg2VccjWu2u4FphhjqAxk84QhnjP2g4npTg3SEIFRF96GaYq5dQCr4tUgPCBkOwZc4s8v5-XxdsI01WuNteTIuruaJnw7awZeluB7kWaOM-Q6gl8pZoqZxAkIZ0ov2MqdIV3lghD3IlH6OxCfJx1hxN3feyckPFe38=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/3e3376b34af705fb5891a6d7981b6617426c06b0fbe209cebb200e9e4f18e1e9.jpg",
+        "pool2": "data/images/1518adfc4b0601d44a1b0af1d64e116e9907654d7b7ae42e96e22ef03e0efdae.jpg",
+        "freeCharacter": "data/images/e14f30522ddfa26119c5bc847cfbf010e60e27e91ab9ef03beb97d2964977afa.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-104",
+      "id": "專屬時刻-明影[夜影無刃]_2026-04-15",
+      "cnStartDate": "2026-04-15",
       "startDate": "2028/01/05",
       "endDate": "2028/01/12",
       "dateText": "2028/01/05~2028/01/12",
@@ -1522,13 +1623,14 @@
       "name": "專屬時刻\n明影[夜影無刃]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aypmDveYAGh6RQjH4eQ75dtVOO6PI5HTpYErdgwq6iTKjXhQDX-jfRbzBqGNxY7TkbmeYjLZKAsSTX9d8roR29AOGc_W6UD1B5Cd5FS2uUa95Zgf0GKoK-IZqsEEv_J7mQ5HBzYoTqe81zpDy9o8WCG2NSPwA1SVdu0yg3g1DmBXg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/22886817eec35dc7c182a4ad6ce7bfba8db2f2cc2905b98dca537f80c4aa7bf0.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-105",
+      "id": "夜鶯邀約-暗夜的心跳迷夢_2026-04-22",
+      "cnStartDate": "2026-04-22",
       "startDate": "2028/01/12",
       "endDate": "2028/01/19",
       "dateText": "2028/01/12~2028/01/19",
@@ -1536,15 +1638,17 @@
       "name": "夜鶯邀約\n暗夜的心跳迷夢",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awgmtfq1oLcd1Bzvs7LGLXRX499wqb1ud5kx0EyUeR0yH9iSQjERy8PE6Vydp_7gjAA5GQJ0ifzMUZifmyyzgBX51XT3cB_yO6FdNMIHHeNUImxVc4kyZTKW5y-AHWjNgOyUGRKLMai-lUSdQQs19U-KdJ7doSnSg5ijF1QgiLC0x8c=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axipCUTo_2aBg7OW3qTpxgXYud--OMW9IeRjEfaxv1T3lj7chhu2gE1VdgrDDlUG4gf_kLew33ZM8pwQwNaCHKsKvfWgtP3JzYWS-FVf_gxt7MtdGT0aWdlPYGZE465avn7Rhm0eLXgdNqW9dL2zqlOf6VCQrAhnTuVe_gGxdrGSQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-azNfhyvVFCVaQQ0lrj_Bcz-zrcR4Hdb5YKCM7_1xg_4-_lhUeYUgb-NgaJkUjrwYSKzwjYKod1bR1AC65-dTeBnhgh6F5WN1BRXiGbCk3n3Oaw_lbhQYZPoMg15qFi2J0h6fJtgVJ32wbfI2malmq370-dsq7Eaf9w9ji9KDZk5HDwL=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/af802bc7a5efa3217ecd5badbe8ab9a74623bdfb8fef497074003a52ad01729e.jpg",
+        "pool2": "data/images/666fdfba532dbd976051cdfac7d0df2024e3f009742d3892cd69a047b709bea9.jpg",
+        "freeCharacter": "data/images/9abc90cf0c6a4df096eb8dd8247fcbd16c3baa52566eaebd8149bcd3f4c52169.jpg",
+        "carriage": "data/images/6ee9a92b0187e2ba11fcfbabd30b8e24a5b9a1c48c51b8bfb84ae9fdb59d7cb2.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-106",
+      "id": "專屬時刻-德米安[拂曉兔耳]_2026-04-29",
+      "cnStartDate": "2026-04-29",
       "startDate": "2028/01/19",
       "endDate": "2028/01/26",
       "dateText": "2028/01/19~2028/01/26",
@@ -1552,14 +1656,14 @@
       "name": "專屬時刻\n德米安[拂曉兔耳]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-aza1uhO04hKpqK9LIrNdu1wzJA7N9Sk_BNV3YeXkPM9tGBGggD1gz9Q10y68VE0A9Ob51EBVqituCH-O2Ph4KteQiEHqeLsTMB0cwB2IejjV9gzuNtsNKxGALkQnGLFM9C8JUqBRlMvXtplt1kEWMlH764_GUf3sQ2zVwgEJPLaa6AC=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-ay9g0tD1ip5bPTqsN7oJjtc4NjypkKDWi-iJ37QZGDz9Fgr1kszMimwszLTuNYwDCIifgHnMgOlw9N--4LdpaJ8nK_bTG7SYKmGjgiO1jISB_7bDb17h52XuqINsrB6eltNBeSShG9DsKm_MGPXpFUbP-YxWSu6wcq2eZZIcs59e_mV=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/c5996d7d5fdac25f89b3efe725f18d3bad6f63acce8caefa0c2b076fcd21d75b.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-107",
+      "id": "專屬時刻-雪柾[冰雪白影]_2026-05-06",
+      "cnStartDate": "2026-05-06",
       "startDate": "2028/01/26",
       "endDate": "2028/02/02",
       "dateText": "2028/01/26~2028/02/02",
@@ -1567,13 +1671,14 @@
       "name": "專屬時刻\n雪柾[冰雪白影]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayo6sTKfT8zukV2g3HUNq3ZT2l10Qfmvw68DZYsCnn89-pSDpzlQ9w9WvfclUzS8WT6v1_6ic28d_WTN-KgHOHClomnBDYYWZwHN3a0uJ0WsoUhpRxHFi_Ym-OXtE00Deb3aeBL1ALDC8rxjZtHQN_p1NYU064Jt1N5k06R43je_0QD=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8311b23c942d711cff3aabbb929a5abb21398c2bd0ae7e76bbb887ae0d797432.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-108",
+      "id": "萌芽的春日漫遊_2026-05-13",
+      "cnStartDate": "2026-05-13",
       "startDate": "2028/02/02",
       "endDate": "2028/02/16",
       "dateText": "2028/02/02~2028/02/16",
@@ -1581,16 +1686,17 @@
       "name": "萌芽的春日漫遊",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axtfbhEuTLGeVfWnY6O6z-brJnpALK16JjU4yQ1ezuHR0XqjwyRBBQCRbvuA4vJ2jFQDenddfEWmfV1oFkbnLDCFRgjPuGwDdBLFb8ex-qxm0YlVvcHOrmiQZ4nTK8Wnxs5DizfLCYv7-VEq-yxaY72B3NEdxCfQFbV9QXNiEhoHw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-az0OpWAQ_eaMN46wxwA_7AjsO7hY0ivW_vSmw1wV35J2p7PulfhkqXSwF7gA4QNyvgD6CCzwrrgSURw3yKHi39qA4e8XntgevSwtorN0cqeibh8JlyclGtFE5v796y3ySPG6yCw1RnmI-IJDYTvaRigZT0UwjetSlW14KJNvMGRQIPe=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayE5uWMtU6lUT-kPtwrEZytLABGNXTY5jkLIWqdJY8EkbwbRj6Wc11KQWd3VfLEFuSJ9ZxEVVxknoenQWbEFPWwa-VjAkxfggtzBVPwZNpp0X99g44mvGE858poGVWBZPcfy9NabPS0FZcUDazpKzxdh5wzAra3JQ_KHBd-tjsXPtok=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-az8xx_O6Lkssfl_NAn2yfDCF8GBxR7n-U8ovYdAXseTdsuytonLyt22iKZlRq1xbjZd3Sxq0so8_5DST4pmWhaLtiED78X4DuANsGbO_VaHwOUJY5kl0DoLdebtWVggjLeRo4EW-qehKbj9kiRSUcvqxfi7ZgUwNSMm8uT-TDS-Cw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/9ab5085997ea225786674edee81d2905aaa55c9e2edc82d9cc34d35956e4d7b8.jpg",
+        "pool2": "data/images/5fdbf21a2a22b8923448745607eabbea425273edb79296a5498bbcaf8b6dd64d.jpg",
+        "freeCharacter": "data/images/b2e19b599eb51d99f7c4a58459acdcdf4e49cbcfe523834be09cec52f3069c16.jpg",
+        "carriage": "data/images/0a054ccf977392f62b84344f40e65bdf054dcfa6e6e03afb5e6b98fe1077eef6.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-109",
+      "id": "專屬時刻-瑟琉[青緲仙逸]_2026-05-27",
+      "cnStartDate": "2026-05-27",
       "startDate": "2028/02/16",
       "endDate": "2028/02/23",
       "dateText": "2028/02/16~2028/02/23",
@@ -1598,13 +1704,14 @@
       "name": "專屬時刻\n瑟琉[青緲仙逸]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ax_b4ZkFbI8R7DGSGh_MuORICJH0g__ds-15_A8xGCbaAK-OlryqJmlz4lnmDACY7al0f9LbcecjRmfjIQ52d6_0XPQqjLdzAbNKpm1M-zp6MIwLPjDXBkbZUvTZUDM5UAoYsmnG3gN0uZQ_-np4zaTiF4cRLZ6UNObTxGu-48mKtVX=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/742744e818285a441c8a181c60d67ba782b499afef7162e8455a86357e44b904.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-110",
+      "id": "童話世界的冒險_2026-06-03",
+      "cnStartDate": "2026-06-03",
       "startDate": "2028/02/23",
       "endDate": "2028/03/01",
       "dateText": "2028/02/23~2028/03/01",
@@ -1612,15 +1719,16 @@
       "name": "童話世界的冒險",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azjoJdyzIaEG6qV61GM10mGzp61eZ0ijC5sXIdIS_1S45R_-Je4Cct6JP_xmjsu65kiZ80-Od3mCOh49UUSfeXxLpPLM9IytCyxoo6imXLZBukDo-8UbWAYbIvlNPoLcG2Pp903p6_WPKSXyouD81jQEBxO2Qm-YtYcGIAP1TkxiwD_=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-az0gWAQL9HNCQxvYbolRLcbrJupmJ7ciqOba9_qm7rljGUvAMSRjmgWva_ePPN3jZTyl8FNrFfHWrkVx-xtKyj0fT1zFyi3kCLCIu3HMBixArk7zvp45T8mipc-m5l2UXpMhjzPe_Wot_0RynaqWPypl0vwCSaMD99oT--GmgK81w=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-aya_iMp6uukMJMuEDqQuBjDPhDEAFLjfu7WXfWlPIZyVMhcfJoC7MX0wPtlOSzFIAxmIUWH1-fRAbu-1PjKL_D-WjedbLbznRX1LWOj6s2fskutIaUXinrKobZAtDpzXjO-siDp71L3TwBE_ta5JvTOhBMISX1gbABQ1Dh4w_eOFUlk=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/f689ec8ef01d2934f40e7b9f256b82b759dbc30bb81fa186e645b3013230f152.jpg",
+        "pool2": "data/images/038a57b1c25c69e6ab9e9f060d0d54765571f3768c39164480a748ffa7cb178c.jpg",
+        "freeCharacter": "data/images/373391c77ff26762e9ae20ac52bb02230d2b19d565e44b1e6c7092d6395cd0c9.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-111",
+      "id": "專屬時刻-奧古丁[虐痛執鞭]_2026-06-10",
+      "cnStartDate": "2026-06-10",
       "startDate": "2028/03/01",
       "endDate": "2028/03/08",
       "dateText": "2028/03/01~2028/03/08",
@@ -1628,13 +1736,14 @@
       "name": "專屬時刻\n奧古丁[虐痛執鞭]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay11Pof_GjfCvUlm4ZazHJOPwKViwFX6ue6ezR3nxMDC9cGqHPeaq5xd2DZluOHOl6Ltozle0sh7PEhiidmS0q1UwC5gIBHILVXtC8yoSJ7EKjALg5ce6GIQ3kz7bvCXQMan6D9IicGwAWI77nERn1T0_YMr8P3AT7FDpMLt21ysWZf=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8e97b23e83bf809009684a19c666496e18a85bc9e8ba166cfd900eb61b537391.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-112",
+      "id": "專屬時刻-以剎[風雪散時]_2026-06-17",
+      "cnStartDate": "2026-06-17",
       "startDate": "2028/03/08",
       "endDate": "2028/03/15",
       "dateText": "2028/03/08~2028/03/15",
@@ -1642,13 +1751,14 @@
       "name": "專屬時刻\n以剎[風雪散時]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay6szA7wKAkIUAlQ6nfX4RysEJRIV5ekJpS-6bhejkfyVtg77sW55bksze_XLqnzOa0VcMBMlvbD6PS4mRPA7WhTfUY5OhKVhVP5SzijJmLV5dKGZ5DB6AUA-jpsEfcraa3ANT8yh6VsnA9CNw_0F8C-rq7G2bbg-sLFgR-f65eVyL2=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/224e30f395959b0680e5fd95a04f4c703f589ffe3f061131bb01917e796a58e5.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-113",
+      "id": "學院的畢業魔法_2026-06-24",
+      "cnStartDate": "2026-06-24",
       "startDate": "2028/03/15",
       "endDate": "2028/03/29",
       "dateText": "2028/03/15~2028/03/29",
@@ -1656,15 +1766,16 @@
       "name": "學院的畢業魔法",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axk4ilVvmjcpOwxGsruUPLUIuyBvDp4OjaI8tOeCGFg79DIFhDe5JfFALcBj31qAZsNM3fHKYDMSuHRQ5CDjMyaUZ1fN3wv4JVjFO6Foftxfk3-jBfxS5uvQOlIrkwEWyhMAxI9qIW7Y_v21hZHE30IJGPXMNFuDNyIi9guwun9Mg=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axOU8GlGiiuiOtPWn_cbnngboiOYYfwc-jP--vN4npRLzN4uYyRnzjF3o8lAqXyr6y4zfkoxHFFAYRoO6RU78CZE7fC0Fl7bqoI5sDL45Tfp3xtwmxiNTvWFFecEk98N3Xt0mnaYEj3LKxVuW1ND_aR9T-FIZDIVaTc3RDIR0cUiADP=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayelTGkh3NMxoUAyyetCg-kgsIzJtIX73f5q3y1IWBlkFASHyQ-yOMyQYEcMztlNcMHUv5sXYmq-_DykVKF4nCUF8wfn7xOB-brBcMNc1xZLp91YIztgJdIWlzZgDP5_DuUb_bNwlLoC_5J_aMkg37IjX1-evFT9JBd-SDrFhNvHbXP=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/8b44bd698f297860a30f39cf6fe999524a8bfb39acfa230fe896db5e54165ac5.jpg",
+        "pool2": "data/images/59bdbaa13c884e538c3f7e41fc0af1c7a90f6b0f5b764a071931f3985e3921e9.jpg",
+        "freeCharacter": "data/images/4bc40f19e3232011107814c4c0cd26f225913f8ccb56c5b970a811247c9bceb5.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-114",
+      "id": "專屬時刻-閻秀秀[炸雞魔法]_2026-07-08",
+      "cnStartDate": "2026-07-08",
       "startDate": "2028/03/29",
       "endDate": "2028/04/05",
       "dateText": "2028/03/29~2028/04/05",
@@ -1672,13 +1783,14 @@
       "name": "專屬時刻\n閻秀秀[炸雞魔法]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axUX_VET4dFm7Bu7F7ef_wtcwFvv24TcEznlzmxVDSX0e_SWMDLWJiQPsFpvF17RvgGTs4tAr2xLVmNRI0KfPln_4G4ao_a83tJgVB3H6SroJYDgF7xkJGMWms9ACkp3yj6jrPAH8pQfwhVoPBaNrfl5zZPiz2itx2_S1U5oterD11D=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/5b35c750d21b3b2bddfb38773944cf9b8abf623e6fcae5fdb795e46704c980c3.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-115",
+      "id": "學院的騎士守則_2026-07-15",
+      "cnStartDate": "2026-07-15",
       "startDate": "2028/04/05",
       "endDate": "2028/04/12",
       "dateText": "2028/04/05~2028/04/12",
@@ -1686,15 +1798,16 @@
       "name": "學院的騎士守則",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azOyEE3ko2oAvgieCXNYEZ2ijiypDkFX2VVEQI4QB7UTBtf7hNqBQA1hLSYuD0Wl0IkPt_3N18og0LLUSUsIcKD-kBIKwGWqIRNeXpVdWsDqz98-Pd7hOk8hSg8lDVEEsay9bjQ9KBGvdF-hb4oz61t2ctN0ihmjdsDSJgV4RYUJwUo=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azwPAd0RQ5u-y0_og_iw1lM7VEx-clRJnNbX6A-sF0Pt8QgaqYEoyiKa69kX83qtoea6KCuvqj9VJW9jRxTY8pRMNOIHygd-sH7qfQOaPrRrlMnWJg4tyFJz5tKIkui5g2KbZepZy7zbZHVRgSGZJP8Pj58NeROUSKNx3s68oBvGUE9=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ax8ddbg0hiV0W47qAS2VIhs4XMeKe89-w2cUMjrTzyMuJklB6FNQyAnFNag513lgg71MFH6FQq1e-4F7RiC3V6TMbk0nk8Q0CdfHohRvxi3_6IP0JldHIh1prcD8CDml0Jm6fG-jQlvp7721cTNfvRFuPZ0oIwmeaJDilD6TIgSrfcG=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/5bb4174b63ab809afa009263a8d04bf50a567527258c76434725da70db5927bb.jpg",
+        "pool2": "data/images/d3aa16238223d207eedd3210e8b8012ef2da60cc82632e72865fb23f9ad8b0d9.jpg",
+        "freeCharacter": "data/images/62f2709539a5de3abed9602bf9e32c44fbed509c053a423ea6009f93306fc73a.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-116",
+      "id": "專屬時刻-瑟琉[霧森兔耳]_2026-07-22",
+      "cnStartDate": "2026-07-22",
       "startDate": "2028/04/12",
       "endDate": "2028/04/19",
       "dateText": "2028/04/12~2028/04/19",
@@ -1702,14 +1815,14 @@
       "name": "專屬時刻\n瑟琉[霧森兔耳]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awDMcsLS28Qdee6iociVLGaKhFOOLeB5knCIC88abA2e8JLUntZBVIuVZZd0TG49cm_wHB_QMaKTkFLsERrF-nOoag-qrsiKesxxUAa-zRH-g-GILiPtacb7hZERasyo4epiH8CD4aa384Vuio9NhooaRSb5bYIGILYAPEXsFaejPQm=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-aznnxAjf4TOsR2BzHC9tuoDO-EMKRpPjtg08AvP7S49rltFTs3PiL1ZM9-W6topOru-jfXt8zx84FZGBTZ3c11UENQ6n_Wsq246kB-kz8SXHnr52CZZqXV4pJX1PfTlEZ5JcxKRPrQHZVhGa3mGOnl2XXs08L97XC4dGWivpBBcgW7Q=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/a3f9b4a2fb5f5a89a3bf79d3923eb2252875856380ecd784b5bf3fac10a2fcb7.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-117",
+      "id": "第四期時光的馬車-（自選池）_2026-07-29",
+      "cnStartDate": "2026-07-29",
       "startDate": "2028/04/19",
       "endDate": "2028/05/10",
       "dateText": "2028/04/19~2028/05/10",
@@ -1717,13 +1830,14 @@
       "name": "第四期時光的馬車\n（自選池）",
       "type": "時光馬車",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay2bl7bUlg6gIQ9IyCVQdLVxLQzxhpRd8XfDRZnNZZD3sSiCG2d5jtKyG-tlCMERmEJ-kukxo6xbWLDgCWuVqXaJlb8oZO2EGn-47O-Kq66JoG8gLkp9THhqIJ4TrW3C9e6OjIdYAd3QvjpaihtvRJypBjiquTke2L9Tdbvpw3E_r5X=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/1d891c0c3b6e35af5cdb868418fd779fba913c5ef889cded5ad204df82eeaa1e.jpg"
       },
       "note": "限定角收錄至\n童話世界的冒險\n首次收錄專屬限定",
       "link": "https://www.bilibili.com/opus/1229312413602414616?spm_id_from=333.1387.0.0"
     },
     {
-      "id": "row-118",
+      "id": "深淵的無期囚徒_2026-08-05",
+      "cnStartDate": "2026-08-05",
       "startDate": "2028/04/19",
       "endDate": "2028/05/03",
       "dateText": "2028/04/19~2028/05/03",
@@ -1731,15 +1845,17 @@
       "name": "深淵的無期囚徒",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayFC26y-2G8rTJQ3EsTq7JZtxBY8_Q5LeSE7-BvQ4SbsLi4jl5dMVV6nmloVQ8K3LHBKSWJlLiykIKixP5zaNlWlDCmVOuus_Wo3LdG1uDmptoksuqT67ikhHo3zL8LPeEKEsuHgVpJWcqoX0wO5wyYOHKDeGC9te8V0VxNWFCnFtA3=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ayL5FI5fK5dnfCG-CooK5sv8O7r_6lmWIjgu2QvjiWeQiheQMPpALNocTyB6pviiHF3-UWBy8scuZlucYY-j2ABiAJXsJVY5eHaKITsThhhAsf565jUNPte_RgvH-3qfQ_aeqIhyhW6hPwoqNbJXlXs_mvBQQV1yDGz5UoInyMZcA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awQL7XK4fH9CJdBqRWBi208LBCLA6SFee-9KlfFaNXSEd9SoMI5f65EoMQ_Yxn7SdGPt8nVi3-ePMJmRx9I6iqSYIcORIt7hxdidIO-0XMccUkSs2OrZoEmkhX7tUxRe7HjNZ5IMjrHrFApI9Krd6Vpk7wcohZYG1frlz_NnNPeeHdc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/03a9702acafbd59df1c6926e1c146e9a3ae7fd1e8393da5630d793fb03dcafb0.jpg",
+        "pool2": "data/images/862e2e533a08c6aa3801be74081a851e65584aab6629610a3a7ecb0e3a703bad.jpg",
+        "freeCharacter": "data/images/4692608d120475322198ecfa301ac5afd3af2a5885f3175a69022842f429b3cf.jpg",
+        "carriage": "data/images/3fc86c66765efabf547ee2d66fdcbffe3f280c3c7a324253ec7e83da84cb86b4.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-119",
+      "id": "專屬時刻-枯霧[惡意禱告]_2026-08-19",
+      "cnStartDate": "2026-08-19",
       "startDate": "2028/05/03",
       "endDate": "2028/05/10",
       "dateText": "2028/05/03~2028/05/10",
@@ -1747,13 +1863,14 @@
       "name": "專屬時刻\n枯霧[惡意禱告]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayKDX2-Ja0tkvNTiQmpgtdx1cyHAUIejrKuMH4SUNAWsZswicZpy-nLiFZwjuubHc93hBeurAh2yBBMF569iUqcZ3CGo_Jps5MFDQ0sIFRjBYzKOREZF6SE7CAZlWtCELew6n_qdjfpiOX2MHRxmreFUwWdxIqECIosgrs6G_quzAGv=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/ded6ef12af4e053aff316be5b615c721bcd077a17c248972b6fdf8a0bd8b9ca3.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-120",
+      "id": "病房的心電詭波_2026-08-26",
+      "cnStartDate": "2026-08-26",
       "startDate": "2028/05/10",
       "endDate": "2028/05/17",
       "dateText": "2028/05/10~2028/05/17",
@@ -1761,15 +1878,16 @@
       "name": "病房的心電詭波",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-axwGqIVCt31682hZvkLL1DTxwqv6mQVxXAHDAVBjcn-v5fUOLqTGWH6smHJ9KWZEqqzI9CpJjlqMrZvazmKXp13MLMg3AUooHANdNsTkgdrVnQZxFOdG6llCv5Gg7CbJfKGe7DslUvdUMJDEHdnhwYmwWFOyhCM08x8ZOJJ8AebI121=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-azghivtt4JwmjFEBGb5izgWm3JnHmSKus5p2D-kDFM3EQSqvCX-GU8SITKZlCgeNojy9rnTb49zVudU1nEHruRsJvGtUZYltXesxqD7eZW5cgbkapB54xZV_DAAJttDsMNaoeB2zfIirbIGynt5HmNGcjTszw7GgNTWhRcCu8GE1w=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-axEO0JlxPPGnK6dgiqCWHYvOEHM3nnQlPfOo9jpW5bSY3LCmQLK1bKmbZWfBQHHtc_T8SQeERQTka50Qq9HgrazipQz323YWfJCbpGjX2ffwJo2TiQFuW_vH6marQ1mtKAZDvaup-rA3j-dZ5JG0xHIrgyhM2uHLNHY5s_d7jDNniDt=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/85d53f1904f098393ccd0010c82582836475dc4389b4f40bbfc143d5dbb3ae1a.png",
+        "pool2": "data/images/1f2bce1ddfbe7a0a640f1e5644934a63ac5261050801d6afe43107eab60461ba.png",
+        "freeCharacter": "data/images/029b79f11bda617109319a47a69126e2243a0486c5f30032da0bdf7c8f62f4f6.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-121",
+      "id": "專屬時刻-獠夜[灼炎兔耳]_2026-09-02",
+      "cnStartDate": "2026-09-02",
       "startDate": "2028/05/17",
       "endDate": "2028/05/24",
       "dateText": "2028/05/17~2028/05/24",
@@ -1777,14 +1895,14 @@
       "name": "專屬時刻\n獠夜[灼炎兔耳]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ax-VBsdR6oa1wrfnTMkNW9gJu6J7kZpcohonY-GQy5Pykp6sPk7dIS0NQfVnRSm7q5zdRYC-fsjYqPLJ7xUs0CIRTU8hrX0dwCbtwREI3iTxmVSwvc_KNgu1gxpFhcACtRNiy2I2PZH-qmOSebSC2qobwD5pg6YMAGJhUDhxUTrxA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-axTAJon7kmkiYEQ27nHNlDylxqpLPDMdVhS-4594-yKE6gTpRG7V_wLgLsDdwMmkhf1zDhYUT_R2kcLrrN3qKGFkMLeUTNtjcxqiO9HEQAApUgdh6GABinC80vB864RHB6yTHTQm7r7ZTFLLbLcp8cvofUlocDokJBBdM7twObXrQ=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/cc62c3c5d8aa9b8902d529746a4853de2f22c3f50c5944eb18b3637d36ce2b1e.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-122",
+      "id": "專屬時刻-米迦[暗羽之刻]_2026-09-09",
+      "cnStartDate": "2026-09-09",
       "startDate": "2028/05/24",
       "endDate": "2028/05/31",
       "dateText": "2028/05/24~2028/05/31",
@@ -1792,13 +1910,14 @@
       "name": "專屬時刻\n米迦[暗羽之刻]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay2frDV9btzx4LNhQtqrPsfBod7-rfxclKXyV681e9u6wWfmi9RV5IHQhj1ynNUnh-3sct-AG99E1143PagpkA1Fv2ygjZXPhs0og7-qmfEeP8EU-mJXgNCsIK3oE4Pqmgpw3WzYf7px7bjlCgUzuu_ekuzreOPKTdmIohxpLDeJfi7=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/003b2d79e435d27c8d86494e9da941763efe00bbc4a7cbb79fc5c8ee49a5beec.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-123",
+      "id": "靈魂的熔爐_2026-09-16",
+      "cnStartDate": "2026-09-16",
       "startDate": "2028/05/31",
       "endDate": "2028/06/14",
       "dateText": "2028/05/31~2028/06/14",
@@ -1806,15 +1925,16 @@
       "name": "靈魂的熔爐",
       "type": "主線劇情",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayUM74U4IC9t-do7TZnzQTjdjuZjEIgK5QkgS2Wg_8CGtHjyl74cz0DXg-3bJ44wx1MqivnNg_VRkxnpUJZb0WUBRSFaizm9QBHdFTPd8_bSOQOlhHOgW-5OCaGHN5X6YIamNz65TicrPUXKvHvPecOsieNVPAXxeDux1w2Bw9sYt6l=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-axydgme7JLFTEldVZSToSYxtgWpObiqHNPw8S9MLCyZaglZz7cwv8mGuWYCWCVb3Wg21otU_g41suLy2crbbVjBrC2AgpKg5IZ5Gav4klTC1dc-UiPPxDkfp9M_QVsr5fTzd0CRtGKBBYnpA_A8BYkntlQsR9IyDL6pqaPTW_FKdw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "carriage": "https://docs.google.com/sheets-images-rt/ADdU-azrf9VbynXHB0e--RR9QLc1G-WB8EjwuHm-bo-ScKkpZzm1ZsuV_AfeVxMiy1fxuPB5hogHPje_8NQahRlkBwOH7aka0Gcs_s8gLbaoDpTM16GbsJLO_wsINuA-wc2o4qF3HzKTR0UfdZsgpy6Fr1bvAJ4KymdH-P54eTzoxW7yJfCr=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/2a7fbb244df4343ae92c961823d7f2ee8f27fc636730f77602af05eb8a1e1684.png",
+        "pool2": "data/images/2baa1568b2df293c77a16b2f7fa9d537411403aa8c40e91290614c6b5bc91ae1.png",
+        "carriage": "data/images/3becfc593150e9ce0511ff21f34ac3fdcef846f50468b935d67bfff960e599cf.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-124",
+      "id": "專屬時刻-洛蜜歐[暮夜沉醉]_2026-09-23",
+      "cnStartDate": "2026-09-23",
       "startDate": "2028/06/07",
       "endDate": "2028/06/14",
       "dateText": "2028/06/07~2028/06/14",
@@ -1822,13 +1942,14 @@
       "name": "專屬時刻\n洛蜜歐[暮夜沉醉]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-awJ-Yp4pXIaj1pzGCpE5kbnjm1UTpeLXNHOzCW7E8u0fQ0Rz_3HJNjncJC8QYJpnBMk9mJW28wPV3hf5vJyTxCcYI7eNKZzQ0qqz_a82icdFduXFIozdUxmGpqDtUA2jKZ1uLTcngOXJPkg5HMzk4uNwhQuICb3ljJCm3VWNMgo5Q=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/cbc5f8ade3ed2862ea66de7f3208b1f2ba70d75116c91d1a288d99acd0097310.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-125",
+      "id": "專屬時刻-修伊[隱密束縛]_2026-09-30",
+      "cnStartDate": "2026-09-30",
       "startDate": "2028/06/14",
       "endDate": "2028/06/21",
       "dateText": "2028/06/14~2028/06/21",
@@ -1836,13 +1957,14 @@
       "name": "專屬時刻\n修伊[隱密束縛]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ax_jFcNcz5sRZSVLiPT3oRPejftGL80QrRafOyED77GeKjXVjTIkJZsTwxD6aAzGjUlWM1Fn1mepccYhBpYMeGH9yH7yns41zo3HaMVKIuY9AGsbWckjwsqA4CNtliUmdqApmLgKKopDOtcbPQl3QGKvRM6Wz3hr7Wjf11SLg4aqw=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/5cd989e258f74bc881c4ca3e2498cf49695d72f2bbb0008c1d49b1ce70166736.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-126",
+      "id": "綠洲的金砂旋律_2026-10-07",
+      "cnStartDate": "2026-10-07",
       "startDate": "2028/06/21",
       "endDate": "2028/06/28",
       "dateText": "2028/06/21~2028/06/28",
@@ -1850,15 +1972,17 @@
       "name": "綠洲的金砂旋律",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-azOVCFu_94AUZ6jytioGVMgK0Crsgd2q47ZfIUrLxeyzflXM2SG95l5omU59-spMto1bBDb7JDXH4FO4JVkA9LzTI3u7wIBMcrjsf5glLN-Hnui3O45uM3cZBYKmfI33sd2tAoOQxIVg5IrtSY4uUeQRE8yn9gz-z0yqZO28Jib-YyD=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-ax3UKTW3uB6V3AQCbe19s6g1DrJiHWI06fyrjBL-aImdshmw_hsp2Z2lJzRnWE6efHkJWRu4dsfambM2AtPMnmr9pucebw6jbuH6fm3uZkX3EcF04jzjLwCGMjIc6y33QY7oXXThF9jHB8MuPodL100QdxgmmWagAMk4SguBg43M3Ow=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awZa17iN2wk9lq1XRZ5kprF4ac7tqNXh4aV5So3t7xvKqmHGpttNZgDOFEIfpLxCBVG-cYGmIUukgDbqO4TsH5CgFqK36HToeZ3guhxdE7d2Em0zdIllb4fhbBZB06_OrwvsQyh3NuFlFmOgSoO_rRbovYifopedtdi9gt9qFiaIbkc=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/b8c925be3f0abf21c0d8c81a23e0252154a8830087db0a379d2c8810449940b8.png",
+        "pool2": "data/images/bd16b0268b5e4dec6b989ec9f0fff7507d1407baab080047a0b2c18001f304d7.png",
+        "freeCharacter": "data/images/d84e12281d4a15a9d67c4e12de6433739b9db460123248e965c19b969e8f4023.jpg",
+        "carriage": "data/images/969d6aaffef707776b8d3535245c07b3b031b3d0fd24a0b95f0f0ca0518cdb3b.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-127",
+      "id": "專屬時刻-吉露安[揚帆啟航]_2026-10-14",
+      "cnStartDate": "2026-10-14",
       "startDate": "2028/06/28",
       "endDate": "2028/07/05",
       "dateText": "2028/06/28~2028/07/05",
@@ -1866,13 +1990,14 @@
       "name": "專屬時刻\n吉露安[揚帆啟航]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayF5zbuY0bsmYlQkZM70qL8I2UTY5IDXkdQ5V9vI_J2mhh8uayio6AvxzyOvFSaFIwKtjrdi7vvO1dgX13YwFM2tWfLD-iFv3UF03mjcJysQbapjzXpqutdsRaV4AFtImNRR_UaBy52q8AJj_oKTO7MSEu7nfwm8Qd4btY8gc-gQFIS=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/5ae5d485c40e145cfe5b4fd16305c28e714c262775e8464c9274e163f7e604d6.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-128",
+      "id": "專屬時刻-伊斯雷爾[湛藍誓約]_2026-10-21",
+      "cnStartDate": "2026-10-21",
       "startDate": "2028/07/05",
       "endDate": "2028/07/12",
       "dateText": "2028/07/05~2028/07/12",
@@ -1880,13 +2005,14 @@
       "name": "專屬時刻\n伊斯雷爾[湛藍誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ay788UvaXACSukI1UWgvOMd5VUdETJ4W6Vaal6iqBKaMNSfcbCsFqH5pwhYRDTe2FGvBJL4enthti8tXdR6qkiPw-zZ1RuwBU1Qw5k6pGSTWcjbeuPohhUBONjRl9iOaFWRP2XErF3cEiJ9f-Kp1nDqe6s0JMuUkfWYTtBVEMUrUZDK=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/17bb6eabe930bb71191c035208cb8df68bca1a1a6ed5aa1304506ce00719caaa.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-129",
+      "id": "沙海的幻夢奇譚_2026-10-28",
+      "cnStartDate": "2026-10-28",
       "startDate": "2028/07/12",
       "endDate": "2028/07/26",
       "dateText": "2028/07/12~2028/07/26",
@@ -1894,15 +2020,16 @@
       "name": "沙海的幻夢奇譚",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayftXWyXpsNzCBsrfCcJLQHnVa8zSIvaEJ9-nJjwL9bMBZn3tTeFmPFPGicaQ3mshVNM5j1sAbmY6xhYXCbgQY8pMUFvPLyZ23dpv2Jf1uLWNTecY4IRtaa2FGdW7CW7fTgqazTBCe8B2CI3d3SeweEK0v4QC-8rO5o-rfW-RQbun7V=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awFQtPuQGZaPGtkYBXcqELwv9slzeTFFCvkZvTxuH3jHEFeN2sxH8aheSY_zTplCDK3A6Q1nBvTXfbpqbhVErXOrs7SeqqjFjR3vx3hNfx2ZcpG6FhNQxrqfw7IrFNwtmZHAi6vgmS-x7sM8T36fc2d-b7vjSAJC2MTLdnjNwwz9uUD=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-awEKsA9T2KsIZwv1v3lN29f_y1zQMaj5Yymqk2V7Luhn1-3lfWSWYVIG4uCvzoV1CjtncWiyzj7mOAcMxf5Wb7aH9ZkSOOox15CkkKHPgJLZDA1K5HsBUlFrQSXaXHSx5axDRK4U6wKVHek4L0_eJNyeoAer8qoYf4qDwsUZPcYmdo9=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/4f5fe955bee0357e9dfcd15a64e24cc6f4db3012b67592e47693596d014db950.png",
+        "pool2": "data/images/49a9b1a442741c51688de63eabdf43bbf70cb5970c571dd54a66c6dff47b3551.png",
+        "freeCharacter": "data/images/c08830d4f0cd4960d0ed713fdc56c1deb158127fcc53dfdd3fcc150b3c5d4a0a.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-130",
+      "id": "專屬時刻-奇琪蒂[蝠翼節拍]_2026-11-11",
+      "cnStartDate": "2026-11-11",
       "startDate": "2028/07/26",
       "endDate": "2028/08/02",
       "dateText": "2028/07/26~2028/08/02",
@@ -1910,13 +2037,14 @@
       "name": "專屬時刻\n奇琪蒂[蝠翼節拍]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az3ICTRhgCQj7J_CIP679IRzE0Wjovpdl9kJUTXkZ5ZYLfhDxIlPCS3_fCI6HejtXbLzBK1e9_GSATZHuRgZ2RiqCHKtde_5U7L_myc4a7uRsYWhYB5nTYVgD-zqrEf6sMe7GApf3I0rmW05aiu_PXjyJhtLD7ZuR1cDv0mr8ilbPpl=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/2f7721f6ba680be55892bb3951297205da6eab8ad2c35333738e3a5871799f00.png"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-131",
+      "id": "航海鐘的迴響_2026-11-18",
+      "cnStartDate": "2026-11-18",
       "startDate": "2028/08/02",
       "endDate": "2028/08/09",
       "dateText": "2028/08/02~2028/08/09",
@@ -1924,15 +2052,16 @@
       "name": "航海鐘的迴響",
       "type": "限時活動",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-az0iejJlIcN2Hxw4JapW-cXNpjuK7aTzsT5ZEmMDcm-ehjsZlHoUJXU5Fx7VDSJ6nrpwtFwTXbol7KofaVzKEJDt-2hCzUEmLBxnJtjT_oWsjt0MVcwhhnwgC7weo9gNaVgU5dU7EhrpIPkbA3AHJBdqg0Abz5nf9DE6WxaRumaoaGL=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "pool2": "https://docs.google.com/sheets-images-rt/ADdU-awZmfFPMCYTtT-OvDrDQAqvqnwa-U4dR_Rf3sgGqaC4B7RLjAm-SKGHgyRw4XqU4WefBDfEKqrXOpj4BR2usSH9bTXFJug9XgqJeECqEjmvetiCcLyvWnc2WFHARB_wDZx8srtAhS8rHgaxS7BObD8PO8VJcc8ZQT_tWmIbSJrFyA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ",
-        "freeCharacter": "https://docs.google.com/sheets-images-rt/ADdU-ayWX88U27FfwdkGxAF8CefXDRq07GVk43Z6UmwCVIEXI7_QRdQMme_GL6e7yx60pGI_dpJlq-9lHQN7M7OybCU8lrqZ_rBBjn3Yi4mz-uCTG1tYCl42-8UpSWZbcoRdJlwJXCtt-YtDed48QOQm6tF0Z2MCIDfsNMKZC5J72hkPBA=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/0a794c234ffcdf02458986570f23ce34223fadcab3330e4a6b366633c95ab914.jpg",
+        "pool2": "data/images/43c93b6f6c4829e95b616d7ec9cffeb95b8ea09e8d4c3e6c747664c969c24a9e.jpg",
+        "freeCharacter": "data/images/7f25af46ac3e942e50f32d62cf2c4da0bd33e6f8dee7ba17bef0c317cc78b379.jpg"
       },
       "note": "",
       "link": ""
     },
     {
-      "id": "row-132",
+      "id": "專屬時刻-伽利爾亞[星辰兔耳]_2026-11-25",
+      "cnStartDate": "2026-11-25",
       "startDate": "2028/08/09",
       "endDate": "2028/08/16",
       "dateText": "2028/08/09~2028/08/16",
@@ -1940,7 +2069,7 @@
       "name": "專屬時刻\n伽利爾亞[星辰兔耳]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "https://docs.google.com/sheets-images-rt/ADdU-ayXala2n_yPulCR_OZhzApRmRZzXF2XHRW1G7OybJLmpJp8bAqcevHVUxsziA1yaLePsrHQVaPixb5bJ23f8Jx1FplbzEBnOfw254VZtL8wFco82vV34A72dVqFzPqKPlbiEXp0ACGT4A8_Hj9SVUe2BgIs8S8SSiqHnhMwi9IGO2db=s2048?key=NW76gNbMmDf7Psoe2P-FdQ"
+        "pool1": "data/images/594fcc1116d62dea68b6000ef987ee75dfd943e38bf54349be4fc34f351330fb.png"
       },
       "note": "",
       "link": ""
