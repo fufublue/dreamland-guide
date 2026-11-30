@@ -402,16 +402,9 @@ export function calculateSkillDamage(
     ? input.attributeDamageBonusPercent
     : 0;
 
-  // 天賦提供的屬性傷害加成（例如屬性強化 +5%）
-  const talentAttributeDamageBonus = isValidNumber(stats.attributeBoost)
-    ? stats.attributeBoost
-    : 0;
-
-  // 合併屬性傷害加成
-  const attributeDamageBonus =
-    environmentAttributeDamageBonus + talentAttributeDamageBonus;
-
-  const attributeDamageMultiplier = 1 + attributeDamageBonus / 100;
+  // 戰鬥中的屬性傷害增減益使用獨立乘數。
+  // 永久天賦 attributeBoost 已由上游併入面板傷害加成，不可在此重複計算。
+  const attributeDamageMultiplier = 1 + environmentAttributeDamageBonus / 100;
 
   // --------------------------------------------------
   // 屬性克制

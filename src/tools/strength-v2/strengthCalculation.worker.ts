@@ -34,6 +34,7 @@ type CalculationSnapshot = {
   ultimateUses: number | null;
   environmentEffects: MaximumModeEnvironment;
   enemySelections: EnemySelectionItem[];
+  preferredSequencesByCharacter?: Record<string, import("./calculations/skillSchedule").ScheduledSkillKey[][]>;
 };
 
 type CalculationRequest = {
@@ -51,6 +52,26 @@ type CalculatedCharacterItem = {
 type WorkerResponse =
   | { type: "results"; results: CalculatedCharacterItem[] }
   | { type: "progress"; completed: number; total: number }
+  | { type: "character-start"; characterName: string; completed: number; total: number }
+  | {
+      type: "schedule-progress";
+      characterName: string;
+      searchCalls: number;
+      memoHits: number;
+      memoEntries: number;
+      transitionCount: number;
+      elapsedMs: number;
+      keyBuildMs: number;
+      damageCalculationMs: number;
+      effectApplicationMs: number;
+      actionTimeCalculationMs: number;
+      finalAggregationMs: number;
+      branchProcessingMs: number;
+      environmentApplicationMs: number;
+      historyRecordsSeen: number;
+      maxHistoryRecords: number;
+      depthStats: string;
+    }
   | { type: "character-error"; characterName: string; message: string }
   | { type: "complete" };
 
@@ -71,6 +92,13 @@ workerScope.onmessage = (event) => {
   const batch: CalculatedCharacterItem[] = [];
 
   characters.forEach((character, index) => {
+    workerScope.postMessage({
+      type: "character-start",
+      characterName: character.name,
+      completed: index,
+      total: characters.length,
+    });
+
     try {
       // UR 使用目前選擇的天賦節點，SSR 以下固定使用天賦 6。
       const selectedTalentNode: TalentNodeSelection =
@@ -121,6 +149,14 @@ workerScope.onmessage = (event) => {
         scheduleSettings: {
           remainingSeconds: snapshot.remainingSeconds,
           ultimateUses: snapshot.ultimateUses,
+          preferredSequences: snapshot.preferredSequencesByCharacter?.[character.id] ?? [],
+          onSearchProgress: (progress) => {
+            workerScope.postMessage({
+              type: "schedule-progress",
+              characterName: character.name,
+              ...progress,
+            });
+          },
         },
       });
 

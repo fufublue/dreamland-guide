@@ -34,6 +34,8 @@ import {
 import { getBreakthroughUltimateGaugeMultiplier } from "./breakthroughTrait";
 
 import type { EffectTimelineState } from './effectTimeline'
+import type { RawTimedEffectV2 } from './effectTimelineV2'
+import { compactDamageEffectHistoryForDamageV2, toDamageElementV2 } from './effectResolutionV2'
 
 type ElementRelation =
     Parameters<typeof calculateCharacterSkillDamage>[0]['elementRelation']
@@ -62,6 +64,8 @@ export interface CharacterSkillScheduleInput {
     speed: number | null
     remainingSeconds: number
     ultimateUses: number | null
+    /** 已知策略路線只用來調整搜尋順序，不會刪除合法分支。 */
+    preferredSequences?: ScheduledSkillKey[][]
     initialSkill1CooldownElapsedSeconds?: number | null
     initialSkill2CooldownElapsedSeconds?: number | null
 
@@ -76,6 +80,23 @@ export interface CharacterSkillScheduleInput {
     treatSelfHpConditionAsMet?: boolean
 
     initialEffectState?: EffectTimelineState[]
+    onSearchProgress?: (progress: {
+        searchCalls: number;
+        memoHits: number;
+        memoEntries: number;
+        transitionCount: number;
+        elapsedMs: number;
+        keyBuildMs: number;
+        damageCalculationMs: number;
+        effectApplicationMs: number;
+        actionTimeCalculationMs: number;
+        finalAggregationMs: number;
+        branchProcessingMs: number;
+        environmentApplicationMs: number;
+        historyRecordsSeen: number;
+        maxHistoryRecords: number;
+        depthStats: string;
+    }) => void
 
     // 角色突破治療特性
     breakthroughTraitHealingBonus?: number | null
@@ -163,18 +184,20 @@ export function createCharacterSkillSchedule(
   const priorityEnemy = enemies[0] ?? null;
 
   const skillEffectsCache = new Map<SkillSlot, EngineEffect[]>();
+  const skillEffectsResultCache = new Map<
+    SkillSlot,
+    ReturnType<typeof getSkillEffectsWithTalent>
+  >();
 
   /**
    * 取得套用天賦後的技能效果。
    *
-   * 使用快取，避免重複解析同一技能。
+   * 同時快取完整解析結果，讓排程中的每次傷害計算都能重用，
+   * 不必反覆解析相同角色、技能等級與天賦節點。
    */
-  function getSkillEffects(skillSlot: SkillSlot): EngineEffect[] {
-    const cached = skillEffectsCache.get(skillSlot);
-
-    if (cached) {
-      return cached;
-    }
+  function getSkillEffectsResult(skillSlot: SkillSlot) {
+    const cached = skillEffectsResultCache.get(skillSlot);
+    if (cached) return cached;
 
     const result = getSkillEffectsWithTalent(
       character,
@@ -182,12 +205,14 @@ export function createCharacterSkillSchedule(
       skillLevel,
       selectedNode,
     );
-
-    warnings.push(...result.warnings);
-
+    skillEffectsResultCache.set(skillSlot, result);
     skillEffectsCache.set(skillSlot, result.effects);
+    warnings.push(...result.warnings);
+    return result;
+  }
 
-    return result.effects;
+  function getSkillEffects(skillSlot: SkillSlot): EngineEffect[] {
+    return skillEffectsCache.get(skillSlot) ?? getSkillEffectsResult(skillSlot).effects;
   }
 
   /**
@@ -198,6 +223,8 @@ export function createCharacterSkillSchedule(
       typeof calculateCharacterNormalAttackDamage
     >[0]["activeEffects"],
     activeEnvironment: MaximumModeEnvironment = environment,
+    damageEffectHistory: RawTimedEffectV2[] = [],
+    actionTime = 0,
   ): number | null {
     const result = calculateCharacterNormalAttackDamage({
       character,
@@ -209,6 +236,8 @@ export function createCharacterSkillSchedule(
       mode,
       environment: activeEnvironment,
       activeEffects,
+      damageEffectHistory,
+      actionTime,
       weaponDamageBonus,
       hangingTraitDamageBonus,
       breakthroughTraitDamageBonus: input.breakthroughTraitDamageBonus,
@@ -228,6 +257,8 @@ export function createCharacterSkillSchedule(
       typeof calculateCharacterSkillDamage
     >[0]["activeEffects"],
     activeEnvironment: MaximumModeEnvironment = environment,
+    damageEffectHistory?: RawTimedEffectV2[],
+    actionTime = 0,
   ) {
     const result = calculateCharacterSkillDamage({
       character,
@@ -240,6 +271,8 @@ export function createCharacterSkillSchedule(
       mode,
       environment: activeEnvironment,
       activeEffects,
+      damageEffectHistory,
+      actionTime,
 
       weaponDamageBonus,
       hangingTraitDamageBonus,
@@ -250,6 +283,7 @@ export function createCharacterSkillSchedule(
       hangingTraitHealingBonus: input.hangingTraitHealingBonus,
 
       treatSelfHpConditionAsMet,
+      skillEffectsResult: getSkillEffectsResult(skillSlot),
     });
 
     warnings.push(...result.warnings);
@@ -266,45 +300,47 @@ export function createCharacterSkillSchedule(
       typeof calculateCharacterSkillDamage
     >[0]["activeEffects"],
     activeEnvironment: MaximumModeEnvironment = environment,
+    damageEffectHistory?: RawTimedEffectV2[],
+    actionTime = 0,
   ): number | null {
     const result = calculateSkillResult(
       skillSlot,
       activeEffects,
       activeEnvironment,
+      damageEffectHistory,
+      actionTime,
     );
 
     return getExpectedDamage(result.damage);
   }
 
   // 取得技能冷卻時間。
-  const skill1EffectsResult = getSkillEffectsWithTalent(
-    character,
-    "skill1",
-    skillLevel,
-    selectedNode,
-  );
-
-  const skill2EffectsResult = getSkillEffectsWithTalent(
-    character,
-    "skill2",
-    skillLevel,
-    selectedNode,
-  );
-
-  warnings.push(
-    ...skill1EffectsResult.warnings,
-    ...skill2EffectsResult.warnings,
-  );
-
-  skillEffectsCache.set("skill1", skill1EffectsResult.effects);
-
-  skillEffectsCache.set("skill2", skill2EffectsResult.effects);
-
-  skillEffectsCache.set("ultimate", getSkillEffects("ultimate"));
+  const skill1EffectsResult = getSkillEffectsResult("skill1");
+  const skill2EffectsResult = getSkillEffectsResult("skill2");
+  getSkillEffects("ultimate");
 
   // selfEffects、maximum 模式：動態計算每個行動時間點的傷害與治療。
   if (mode === "selfEffects" || mode === "maximum") {
+    // 排程器會先呼叫 calculateDamage，再呼叫 calculateHealing。
+    // 技能完整計算本身已同時包含傷害與治療，因此在兩個 callback 之間
+    // 暫存上一筆完整結果，避免同一技能、同一狀態被完整計算兩次。
+    // 空的效果歷史在排程器中可能由不同的 [] 表示，故空陣列視為相同。
+    let lastSkillCalculation: {
+      skillKey: ScheduledSkillKey;
+      actionTime: number;
+      activeEffects: NonNullable<Parameters<typeof calculateCharacterSkillDamage>[0]["activeEffects"]>;
+      damageEffectHistory: RawTimedEffectV2[];
+      result: ReturnType<typeof calculateSkillResult>;
+    } | null = null;
+
+    const sameDamageEffectHistory = (
+      left: RawTimedEffectV2[],
+      right: RawTimedEffectV2[],
+    ) => left === right || (left.length === 0 && right.length === 0);
+
     const schedule = createSkillSchedule({
+      onSearchProgress: input.onSearchProgress,
+      preferredSequences: input.preferredSequences,
       speed,
       remainingSeconds,
       environment,
@@ -326,33 +362,74 @@ export function createCharacterSkillSchedule(
 
       initialEffectState,
 
-      calculateDamage: (
-        skillKey,
-        _actionTime,
-        activeEffects,
-        activeEnvironment,
-      ) => {
-        if (skillKey === "normalAttack") {
-          return calculateNormalAttack(activeEffects, activeEnvironment);
-        }
-
-        const skillSlot = getSkillSlot(skillKey);
-
-        if (!skillSlot) {
-          return null;
-        }
-
-        return calculateSkill(skillSlot, activeEffects, activeEnvironment);
+      compactDamageEffectHistory: (history, actionTime) => {
+        const characterElement = toDamageElementV2(character.element);
+        if (!characterElement) return history;
+        return compactDamageEffectHistoryForDamageV2(history, {
+          time: actionTime,
+          characterId: character.id,
+          characterElement,
+          enemyIds: enemies.map(enemy => enemy.id),
+        });
       },
 
-      calculateHealing: (skillKey, _actionTime, activeEffects) => {
+      calculateDamage: (
+        skillKey,
+        actionTime,
+        activeEffects,
+        activeEnvironment,
+        damageEffectHistory,
+      ) => {
+        if (skillKey === "normalAttack") {
+          return calculateNormalAttack(activeEffects, activeEnvironment, damageEffectHistory, actionTime);
+        }
+
+        const skillSlot = getSkillSlot(skillKey);
+
+        if (!skillSlot) {
+          lastSkillCalculation = null;
+          return null;
+        }
+
+        const result = calculateSkillResult(
+          skillSlot,
+          activeEffects,
+          activeEnvironment,
+          damageEffectHistory,
+          actionTime,
+        );
+        lastSkillCalculation = {
+          skillKey,
+          actionTime,
+          activeEffects,
+          damageEffectHistory,
+          result,
+        };
+        return getExpectedDamage(result.damage);
+      },
+
+      calculateHealing: (skillKey, actionTime, activeEffects, damageEffectHistory) => {
         const skillSlot = getSkillSlot(skillKey);
 
         if (!skillSlot) {
           return null;
         }
 
-        const result = calculateSkillResult(skillSlot, activeEffects);
+        const cached = lastSkillCalculation;
+        const result =
+          cached &&
+          cached.skillKey === skillKey &&
+          cached.actionTime === actionTime &&
+          cached.activeEffects === activeEffects &&
+          sameDamageEffectHistory(cached.damageEffectHistory, damageEffectHistory)
+            ? cached.result
+            : calculateSkillResult(
+                skillSlot,
+                activeEffects,
+                environment,
+                damageEffectHistory,
+                actionTime,
+              );
 
         return result.healing?.healing ?? null;
       },
@@ -398,6 +475,8 @@ export function createCharacterSkillSchedule(
   };
 
   const schedule = createSkillSchedule({
+    onSearchProgress: input.onSearchProgress,
+    preferredSequences: input.preferredSequences,
     speed,
     remainingSeconds,
     environment,

@@ -1,7 +1,7 @@
 /*
 第二種模式需要的「效果時間軸核心」：追蹤效果持續時間、發動機率、同類效果覆蓋，以及機率狀態合併。它不會自行計算傷害，也不會改動另外兩種計算模式
 它會負責：
-1. 效果觸發：每次技能施放時，每個效果獨立建立成功與失敗的機率分支。
+1. 效果觸發：強度計算只套用未標示機率或明確 100% 的效果；有機率的有害狀態不納入。
 2. 效果持續：從技能施放時開始計算持續時間。
 3. 效果覆蓋：同類效果不相加，幅度取較高者，持續時間採後施放效果的時間。
 4. 機率合併：完全相同的效果狀態合併，避免不必要的分支膨脹。
@@ -44,6 +44,9 @@ expiresAt	效果到期時間
 
 
 import type { EngineEffect } from '../../../engine/types/effect';
+import type { RawTimedEffectV2 } from './effectTimelineV2';
+import { getDamageEffectHistoryStateKeyV2 } from './effectTimelineV2';
+import { isDamageEffectV2 } from './effectResolutionV2';
 
 /**
  * 時間軸中的單一效果。
@@ -73,6 +76,8 @@ export type TimedEffect = {
  */
 export type EffectTimelineState = {
     activeEffects: TimedEffect[];
+    /** 新版傷害效果的原始歷史；不因單筆原始到期時間到達而刪除。 */
+    damageEffectHistory?: RawTimedEffectV2[];
     probability: number;
 };
 
@@ -91,6 +96,7 @@ export function createInitialEffectTimelineState(): EffectTimelineState[] {
     return [
         {
             activeEffects: [],
+            damageEffectHistory: [],
             probability: 1,
         },
     ];
@@ -251,11 +257,19 @@ function applySuccessfulStatusDownClear(
     state: EffectTimelineState,
     clearEffect: EngineEffect,
 ): EffectTimelineState {
+    const clearTargetsAlly = clearEffect.targetSide === 'ally';
+    const clearTargetsSelf = clearEffect.targetSide === 'self';
     return {
+        ...state,
         activeEffects: state.activeEffects.filter(
             item => !shouldRemoveByStatusDownClear(item, clearEffect),
         ),
-        probability: state.probability,
+        damageEffectHistory: (state.damageEffectHistory ?? []).filter(record => {
+            const targetMatches = clearTargetsAlly
+                ? record.effect.targetSide === 'ally' || record.effect.targetSide === 'self'
+                : clearTargetsSelf && record.effect.targetSide === 'self';
+            return !(targetMatches && record.effect.action === 'decrease');
+        }),
     };
 }
 
@@ -366,6 +380,7 @@ function applySuccessfulEffect(
     state: EffectTimelineState,
     effect: EngineEffect,
     castTime: number,
+    effectIndex: number,
 ): EffectTimelineState {
     const effectKey = createEffectKey(effect);
     const magnitudeValue = getMagnitudeValue(effect);
@@ -426,10 +441,110 @@ function applySuccessfulEffect(
         });
     }
 
+    const damageEffectHistory = [...(state.damageEffectHistory ?? [])];
+    if (isDamageEffectV2(effect) && expiresAt !== null) {
+        damageEffectHistory.push({
+            applicationId: `${effect.id}@${castTime}#${effectIndex}`,
+            effect,
+            appliedAt: castTime,
+            expiresAt,
+            magnitudeValue,
+        });
+    }
+
     return {
+        ...state,
         activeEffects: nextEffects,
+        damageEffectHistory,
         probability: state.probability,
     };
+}
+
+/**
+ * 已預先解析的確定性效果。相同一次施放中，效果定義對所有狀態都相同，
+ * 因此 effectKey、幅度、持續時間及傷害效果判定不應在每個狀態重複計算。
+ */
+type PreparedCertainEffect = {
+    effect: EngineEffect;
+    effectKey: string;
+    magnitudeValue: number | null;
+    expiresAt: number;
+    applicationId: string;
+    isDamageEffect: boolean;
+};
+
+function prepareCertainEffect(
+    effect: EngineEffect,
+    castTime: number,
+    effectIndex: number,
+): PreparedCertainEffect | null {
+    const durationResult = parseDuration(effect.duration);
+    if (durationResult.invalid || durationResult.seconds === null) return null;
+
+    return {
+        effect,
+        effectKey: createEffectKey(effect),
+        magnitudeValue: getMagnitudeValue(effect),
+        expiresAt: castTime + durationResult.seconds,
+        applicationId: `${effect.id}@${castTime}#${effectIndex}`,
+        isDamageEffect: isDamageEffectV2(effect),
+    };
+}
+
+/**
+ * 將已解析的確定性效果直接套用到本次呼叫建立的私有狀態陣列。
+ * 呼叫端會先複製陣列，因此這裡可安全地原地更新，避免每筆效果都複製
+ * activeEffects 與可能很長的 damageEffectHistory。
+ */
+function applyPreparedCertainEffectInPlace(
+    state: EffectTimelineState,
+    prepared: PreparedCertainEffect,
+    castTime: number,
+): void {
+    const { effect, effectKey, magnitudeValue, expiresAt } = prepared;
+    const previousIndex = state.activeEffects.findIndex(
+        item => item.effectKey === effectKey,
+    );
+
+    if (previousIndex >= 0) {
+        const previous = state.activeEffects[previousIndex];
+        const higherMagnitude = getHigherMagnitude(
+            previous.magnitudeValue,
+            magnitudeValue,
+        );
+        const useIncomingEffect =
+            magnitudeValue !== null &&
+            (
+                previous.magnitudeValue === null ||
+                magnitudeValue >= previous.magnitudeValue
+            );
+
+        state.activeEffects[previousIndex] = {
+            effect: useIncomingEffect ? effect : previous.effect,
+            effectKey,
+            appliedAt: castTime,
+            expiresAt,
+            magnitudeValue: higherMagnitude,
+        };
+    } else {
+        state.activeEffects.push({
+            effect,
+            effectKey,
+            appliedAt: castTime,
+            expiresAt,
+            magnitudeValue,
+        });
+    }
+
+    if (prepared.isDamageEffect) {
+        (state.damageEffectHistory ??= []).push({
+            applicationId: prepared.applicationId,
+            effect,
+            appliedAt: castTime,
+            expiresAt,
+            magnitudeValue,
+        });
+    }
 }
 
 /**
@@ -442,21 +557,18 @@ function createStateKey(
     state: EffectTimelineState,
 ): string {
     return JSON.stringify(
-        state.activeEffects
-            .map(item => ({
-                effectKey: item.effectKey,
-                appliedAt: item.appliedAt,
-                expiresAt: item.expiresAt,
-                magnitudeValue: item.magnitudeValue,
-
-                // 納入完整原始效果資料，避免不同效果被錯誤合併
-                effect: item.effect,
-            }))
-            .sort((a, b) =>
-                JSON.stringify(a).localeCompare(
-                    JSON.stringify(b),
-                ),
-            ),
+        {
+            activeEffects: state.activeEffects
+                .map(item => ({
+                    effectKey: item.effectKey,
+                    appliedAt: item.appliedAt,
+                    expiresAt: item.expiresAt,
+                    magnitudeValue: item.magnitudeValue,
+                    effect: item.effect,
+                }))
+                .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
+            damageEffectHistory: getDamageEffectHistoryStateKeyV2(state.damageEffectHistory ?? []),
+        },
     )
 }
 
@@ -480,6 +592,7 @@ export function mergeEffectTimelineStates(
         } else {
             merged.set(key, {
                 activeEffects: [...state.activeEffects],
+                damageEffectHistory: [...(state.damageEffectHistory ?? [])],
                 probability: state.probability,
             });
         }
@@ -501,6 +614,43 @@ export function mergeEffectTimelineStates(
  * 攻擊提升、暴擊率提升、敵方防禦降低等持續效果，仍會檢查持續時間。
  * 缺少持續時間的持續效果，仍會保留警告並暫不加入時間軸。
  */
+/**
+ * 套用一組已確認為 100% 且屬於持續效果的效果。
+ *
+ * 排程中的環境效果符合這個條件，而且每次只會更新單一確定狀態，
+ * 不需要建立機率分支，也不需要透過 mergeEffectTimelineStates
+ * 對同一個狀態反覆 JSON 序列化、合併。
+ *
+ * 此函式仍沿用 applySuccessfulEffect 的覆蓋、幅度及持續時間規則；
+ * 若遇到非確定、清除或非時間軸效果則略過，避免擴大適用範圍。
+ */
+export function applyCertainTimelineEffectsAtCast(
+    state: EffectTimelineState,
+    effects: EngineEffect[],
+    castTime: number,
+): EffectTimelineState {
+    const currentState: EffectTimelineState = {
+        ...state,
+        activeEffects: state.activeEffects.filter(
+            item => item.expiresAt === null || item.expiresAt >= castTime,
+        ),
+        damageEffectHistory: [...(state.damageEffectHistory ?? [])],
+    };
+
+    for (const [effectIndex, effect] of effects.entries()) {
+        const chance = parseEffectChance(effect.chance);
+        if (chance !== 1 || isClearAllStatusDownEffect(effect) || isNonTimelineEffect(effect)) {
+            continue;
+        }
+
+        const prepared = prepareCertainEffect(effect, castTime, effectIndex);
+        if (!prepared) continue;
+        applyPreparedCertainEffectInPlace(currentState, prepared, castTime);
+    }
+
+    return currentState;
+}
+
 export function applyEffectsAtCast(
     states: EffectTimelineState[],
     effects: EngineEffect[],
@@ -509,77 +659,48 @@ export function applyEffectsAtCast(
     // 先移除施放時間之前就已經到期的效果。
     // 到期時間剛好等於施放時間的效果仍然保留，
     // 讓它可以參與當次效果判定及傷害計算。
-    let currentStates = states.map(state => ({
+    let currentStates: EffectTimelineState[] = states.map(state => ({
         ...state,
         activeEffects: state.activeEffects.filter(
             item =>
                 item.expiresAt === null ||
                 item.expiresAt >= castTime,
         ),
+        // 每個狀態只複製一次歷史陣列；後續確定性效果直接追加。
+        damageEffectHistory: [...(state.damageEffectHistory ?? [])],
     }))
 
     const warnings: string[] = []
+    // 這個計算模式會略過所有小於 100% 的機率效果，因此本函式內
+    // 的效果套用都是確定性轉換，不會在每一筆效果後產生新分支。
+    // 先記錄是否真的有修改時間軸，最後只合併一次，避免每筆效果都
+    // 對完整 activeEffects／damageEffectHistory 做 JSON 狀態鍵序列化。
+    let timelineWasChanged = false
 
-    const expandedEffects = effects.flatMap((effect) => {
-      if (
-        effect.category === 'attack' &&
-        effect.action === 'increase' &&
-        effect.attribute === '雙攻'
-      ) {
-        return [
-          { ...effect, id: `${effect.id}_physical`, attribute: '物攻' },
-          { ...effect, id: `${effect.id}_magic`, attribute: '魔攻' },
-        ];
+    // 雙攻／雙防保持原始單筆效果；新版解析器會在機率判定後拆分面向，
+    // 避免同一個雙效果被拆成兩次獨立機率判定。
+    for (const [effectIndex, effect] of effects.entries()) {
+      const chance = parseEffectChance(effect.chance);
+
+      // 強度計算與指定比較不模擬任何機率效果。
+      // 依遊戲資料規則，有機率的效果只有有害狀態（例如自身束縛、封印），
+      // 這些狀態不影響本工具計算的傷害，因此直接略過，不建立成功／失敗分支。
+      // 未標示機率或明確 100% 的效果仍正常套用。
+      if (chance === null) {
+        warnings.push(
+          `效果發動機率無法辨識：「${effect.chance}」，此效果暫不加入時間軸。`,
+        );
+        continue;
       }
+      if (chance < 1) continue;
 
-      if (
-        effect.category === 'defense' &&
-        effect.action === 'decrease' &&
-        effect.attribute === '雙防'
-      ) {
-        return [
-          { ...effect, id: `${effect.id}_physical`, attribute: '物防' },
-          { ...effect, id: `${effect.id}_magic`, attribute: '魔防' },
-        ];
-      }
-
-      return [effect];
-    });
-
-    for (const effect of expandedEffects) {
-      // 廣域狀態清除是即時效果，但成功發動時需要實際移除時間軸中的負面效果。
+      // 廣域狀態清除是即時效果；本工具只處理確定會發動的清除效果。
       if (isClearAllStatusDownEffect(effect)) {
-        const chance = parseEffectChance(effect.chance);
-
-        if (chance === null) {
-          warnings.push(
-            `效果發動機率無法辨識：「${effect.chance}」，此清除效果暫不執行。`,
-          );
-          continue;
-        }
-
-        const nextStates: EffectTimelineState[] = [];
-
-        for (const state of currentStates) {
-          // 清除未發動的分支：保留原狀態。
-          if (chance < 1) {
-            nextStates.push({
-              activeEffects: [...state.activeEffects],
-              probability: state.probability * (1 - chance),
-            });
-          }
-
-          // 清除成功的分支：移除我方能力下降及有害狀態。
-          if (chance > 0) {
-            const clearedState = applySuccessfulStatusDownClear(state, effect);
-            nextStates.push({
-              activeEffects: clearedState.activeEffects,
-              probability: state.probability * chance,
-            });
-          }
-        }
-
-        currentStates = mergeEffectTimelineStates(nextStates);
+        // 只有確定發動的清除效果會進入強度計算時間軸。
+        currentStates = currentStates.map(state =>
+          applySuccessfulStatusDownClear(state, effect),
+        );
+        timelineWasChanged = true;
         continue;
       }
 
@@ -587,47 +708,27 @@ export function applyEffectsAtCast(
       if (isNonTimelineEffect(effect)) {
         continue;
       }
-      const durationResult = parseDuration(effect.duration);
+      const prepared = prepareCertainEffect(effect, castTime, effectIndex);
 
-      if (durationResult.invalid) {
+      if (!prepared) {
         warnings.push(
           `效果持續時間未提供或無法辨識：「${effect.duration || "空白"}」，此效果暫不加入時間軸。`,
         );
         continue;
       }
 
-      const chance = parseEffectChance(effect.chance);
-
-      // 有標示機率但無法解析時，跳過此效果並留下警告。
-      if (chance === null) {
-        warnings.push(
-          `效果發動機率無法辨識：「${effect.chance}」，此效果暫不加入時間軸。`,
-        );
-        continue;
-      }
-      const nextStates: EffectTimelineState[] = [];
-
+      // 效果資料只解析一次，再逐一更新每個狀態；不再為每筆效果複製
+      // 完整 activeEffects 與 damageEffectHistory 陣列。
       for (const state of currentStates) {
-        // 未發動分支。
-        if (chance < 1) {
-          nextStates.push({
-            activeEffects: [...state.activeEffects],
-            probability: state.probability * (1 - chance),
-          });
-        }
-
-        // 成功發動分支。
-        if (chance > 0) {
-          const appliedState = applySuccessfulEffect(state, effect, castTime);
-
-          nextStates.push({
-            activeEffects: appliedState.activeEffects,
-            probability: state.probability * chance,
-          });
-        }
+        applyPreparedCertainEffectInPlace(state, prepared, castTime);
       }
+      timelineWasChanged = true;
+    }
 
-      currentStates = mergeEffectTimelineStates(nextStates);
+    // 效果套用期間不會建立機率分支；延後到全部效果處理完再合併，
+    // 與逐筆合併的最終狀態及機率總和相同，但只需建立一次狀態鍵。
+    if (timelineWasChanged && (currentStates.length > 1 || currentStates[0]?.probability <= 0)) {
+      currentStates = mergeEffectTimelineStates(currentStates);
     }
 
     return {
@@ -666,11 +767,12 @@ export function expireEffectsAfterDamage(
     actionTime: number,
 ): EffectTimelineState {
     return {
+        ...state,
         activeEffects: state.activeEffects.filter(
             (item) =>
                 item.expiresAt === null ||
                 item.expiresAt > actionTime,
         ),
-        probability: state.probability,
+        damageEffectHistory: [...(state.damageEffectHistory ?? [])],
     };
 }

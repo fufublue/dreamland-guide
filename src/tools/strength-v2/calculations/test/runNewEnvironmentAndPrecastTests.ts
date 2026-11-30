@@ -10,6 +10,7 @@ import {
 } from "../effectModifiers";
 import { createSkillSchedule } from "../skillSchedule";
 import { applyEffectsAtCast, createInitialEffectTimelineState } from "../effectTimeline";
+import { resolveEffectsForDamageV2 } from "../effectResolutionV2";
 import type { EngineEffect } from "../../../../engine/types/effect";
 
 const modifiers: EffectModifier[] = [
@@ -163,7 +164,8 @@ const customDefenseTimeline = applyEffectsAtCast(createInitialEffectTimelineStat
     magnitude: "40%",
   },
 ], 0);
-assert.equal(customDefenseTimeline.states[0].activeEffects.length, 4, "兩列自訂防禦降低應各自保留物防與魔防時間軸，不互相覆蓋");
+assert.equal(customDefenseTimeline.states[0].activeEffects.length, 2, "雙防效果應各自保留一筆原始紀錄，避免拆分後重複判定機率");
+assert.equal(customDefenseTimeline.states[0].damageEffectHistory?.length, 2, "兩列自訂雙防效果都應保留原始傷害效果紀錄");
 
 const schedule = createSkillSchedule({
   speed: 335,
@@ -183,7 +185,10 @@ const schedule = createSkillSchedule({
   getEffectsForSkill: () => [],
 });
 const firstSkill1 = schedule.actions.find((action) => action.skillKey === "skill1");
-assert.ok(firstSkill1, "預先施放的一技能仍應能在冷卻結束後施放");
+if (!firstSkill1) {
+  throw new Error("預先施放的一技能仍應能在冷卻結束後施放");
+}
+
 assert.ok(
   firstSkill1.actionTime >= 2 - 1e-9,
   "第三波開始前 8 秒施放、技能冷卻 10 秒，第三波開始後至少還要等 2 秒",
@@ -245,9 +250,79 @@ createSkillSchedule({
   },
   getEffectsForSkill: () => [],
 });
-assert.ok(capturedEnvironmentTargets.some((item) => item.id === "environment-defense-reduction_physical" && item.targetEnemyId === "enemy-a"));
+assert.ok(capturedEnvironmentTargets.some((item) => item.id === "environment-defense-reduction" && item.targetEnemyId === "enemy-a"));
 assert.ok(capturedEnvironmentTargets.some((item) => item.id === "environment-attribute-resistance-reduction" && item.targetEnemyId === "enemy-b"));
-assert.ok(capturedEnvironmentTargets.some((item) => item.id === "custom-custom-defense-b-defense-reduction_physical" && item.targetEnemyId === "enemy-b"));
+assert.ok(capturedEnvironmentTargets.some((item) => item.id === "custom-custom-defense-b-defense-reduction" && item.targetEnemyId === "enemy-b"));
 assert.ok(capturedEnvironmentTargets.some((item) => item.id === "environment-critical-rate-increase"));
 
 console.log("新增環境效果目標、暴擊增益及預先施放冷卻測試通過。");
+
+
+// 一次行動間隔跨過多個環境觸發時，必須逐次套用，才能保留被中間觸發延長的高幅度效果。
+const longDurationEnvironment = {
+  ...DEFAULT_ENVIRONMENT,
+  attackIncrease: {
+    ...DEFAULT_ENVIRONMENT.attackIncrease,
+    enabled: true,
+    magnitude: "small" as const,
+    durationSeconds: 20 as const,
+    cooldownSeconds: 16,
+  },
+};
+const startingStrongBuff = applyEffectsAtCast(createInitialEffectTimelineState(), [
+  {
+    id: "starting-strong-attack",
+    action: "increase",
+    targetSide: "ally",
+    range: "all",
+    category: "attack",
+    attribute: "雙攻",
+    searchableCategories: ["attack"],
+    magnitude: "40%",
+    value: "40%",
+    duration: "20秒",
+    chance: "",
+    originalText: "雙攻提升40%",
+    source: "skill",
+    calculations: [],
+    reviewRequired: false,
+    reviewIssues: [],
+  },
+], 0).states;
+let attackBuffAt335Seconds: number | undefined;
+createSkillSchedule({
+  speed: 10,
+  remainingSeconds: 34,
+  environment: longDurationEnvironment,
+  environmentEnabled: true,
+  normalAttackDamage: 1,
+  skill1Damage: null,
+  skill2Damage: null,
+  ultimateDamage: null,
+  skill1Cooldown: null,
+  skill2Cooldown: null,
+  ultimateUses: 0,
+  ultimateGaugeMultiplier: 1,
+  ultimateGaugePerAction: 0,
+  initialEffectState: startingStrongBuff,
+  getEffectsForSkill: () => [],
+  calculateDamage: (_skillKey, actionTime, _activeEffects, _activeEnvironment, history) => {
+    if (actionTime > 33) {
+      const resolved = resolveEffectsForDamageV2(history, {
+        time: actionTime,
+        characterId: "hero",
+        characterElement: "fire",
+        enemyIds: ["enemy-a"],
+      });
+      attackBuffAt335Seconds = resolved.effects.find(
+        effect => effect.aspect === "physicalAttack" && effect.action === "increase",
+      )?.value;
+    }
+    return 1;
+  },
+});
+assert.equal(
+  attackBuffAt335Seconds,
+  40,
+  "跨過 16 秒與 32 秒兩次環境觸發時，中間觸發必須延長原本 40% 高幅度效果",
+);

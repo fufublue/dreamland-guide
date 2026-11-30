@@ -24,6 +24,7 @@ import {
 } from './characterSchedule'
 
 import type { TimedEffect } from './effectTimeline'
+import { isDamageEffectV2 } from './effectResolutionV2'
 import {
     calculateBreakthroughTraitDamageBonus,
     calculateBreakthroughTraitHealingBonus,
@@ -73,6 +74,24 @@ export interface CharacterDamageInput {
     scheduleSettings?: {
         remainingSeconds: number
         ultimateUses: number | null
+        preferredSequences?: import("./skillSchedule").ScheduledSkillKey[][]
+        onSearchProgress?: (progress: {
+            searchCalls: number;
+            memoHits: number;
+            memoEntries: number;
+            transitionCount: number;
+            elapsedMs: number;
+            keyBuildMs: number;
+            damageCalculationMs: number;
+            effectApplicationMs: number;
+            actionTimeCalculationMs: number;
+            finalAggregationMs: number;
+            branchProcessingMs: number;
+            environmentApplicationMs: number;
+            historyRecordsSeen: number;
+            maxHistoryRecords: number;
+        depthStats: string;
+        }) => void
         initialSkill1CooldownElapsedSeconds?: number | null
         initialSkill2CooldownElapsedSeconds?: number | null
     }
@@ -172,6 +191,8 @@ export function calculateCharacterDamage(
     // 有傳入排程設定時才建立排程
     if (scheduleSettings) {
         schedule = createCharacterSkillSchedule({
+            onSearchProgress: scheduleSettings.onSearchProgress,
+            preferredSequences: scheduleSettings.preferredSequences,
             character,
 
             normalAttackLevel,
@@ -205,6 +226,17 @@ export function calculateCharacterDamage(
             initialEffectState: [
                 {
                     activeEffects,
+                    damageEffectHistory: activeEffects.flatMap((item, index) =>
+                        isDamageEffectV2(item.effect) && item.expiresAt !== null
+                            ? [{
+                                applicationId: `initial-${item.effect.id}@${item.appliedAt}#${index}`,
+                                effect: item.effect,
+                                appliedAt: item.appliedAt,
+                                expiresAt: item.expiresAt,
+                                magnitudeValue: item.magnitudeValue,
+                            }]
+                            : [],
+                    ),
                     probability: 1,
                 },
             ],

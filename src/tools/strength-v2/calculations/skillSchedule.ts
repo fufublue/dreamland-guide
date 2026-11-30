@@ -4,12 +4,16 @@ import type { EngineEffect } from "../../../engine/types/effect";
 import type { ConfigurableEnvironmentEffect, MaximumModeEnvironment } from "../types";
 
 import {
+  applyCertainTimelineEffectsAtCast,
   applyEffectsAtCast,
   createInitialEffectTimelineState,
   mergeEffectTimelineStates,
   type EffectTimelineState,
   type TimedEffect,
 } from "./effectTimeline";
+import type { RawTimedEffectV2 } from "./effectTimelineV2";
+import { getDamageEffectHistoryStateKeyV2 } from "./effectTimelineV2";
+import { isDamageEffectV2 } from "./effectResolutionV2";
 
 export type ScheduledSkillKey =
   | "normalAttack"
@@ -17,7 +21,28 @@ export type ScheduledSkillKey =
   | "skill2"
   | "ultimate";
 
+export interface SkillScheduleProgress {
+  searchCalls: number;
+  memoHits: number;
+  memoEntries: number;
+  transitionCount: number;
+  elapsedMs: number;
+  keyBuildMs: number;
+  damageCalculationMs: number;
+  effectApplicationMs: number;
+  actionTimeCalculationMs: number;
+  finalAggregationMs: number;
+  branchProcessingMs: number;
+  environmentApplicationMs: number;
+  historyRecordsSeen: number;
+  maxHistoryRecords: number;
+  depthStats: string;
+}
+
 export interface SkillScheduleInput {
+  onSearchProgress?: (progress: SkillScheduleProgress) => void;
+  /** 已知策略僅調整候選技能探索順序，不會刪除合法分支。 */
+  preferredSequences?: ScheduledSkillKey[][];
   speed: number | null;
   remainingSeconds: number;
   environment: MaximumModeEnvironment;
@@ -44,13 +69,21 @@ export interface SkillScheduleInput {
     actionTime: number,
     activeEffects: TimedEffect[],
     activeEnvironment: MaximumModeEnvironment,
+    damageEffectHistory: RawTimedEffectV2[],
   ) => number | null;
 
   calculateHealing?: (
     skillKey: ScheduledSkillKey,
     actionTime: number,
     activeEffects: TimedEffect[],
+    damageEffectHistory: RawTimedEffectV2[],
   ) => number | null;
+
+  /** 依角色及敵人實際目標，將等價傷害效果歷史壓縮成目前有效效果鏈。 */
+  compactDamageEffectHistory?: (
+    history: RawTimedEffectV2[],
+    actionTime: number,
+  ) => RawTimedEffectV2[];
 
   getEffectsForSkill?: (skillKey: ScheduledSkillKey) => EngineEffect[];
 
@@ -124,9 +157,25 @@ interface ProbabilityPlanNode {
 interface SearchResult {
   totalDamage: number;
   totalHealing: number;
+  representativeProbability: number;
+  decision: SearchDecision;
+}
+
+type SearchDecision =
+  | { kind: "end" }
+  | { kind: "wait"; next: SearchResult }
+  | {
+      kind: "action";
+      action: InternalActionProbability;
+      scheduledAction: ScheduledAction;
+      warnings: string[];
+      branches: Array<{ probability: number; next: SearchResult }>;
+      representativeNext: SearchResult | null;
+    };
+
+interface SearchArtifacts {
   actionPath: ActionPathNode | null;
   probabilityPlan: ProbabilityPlanNode | null;
-  representativeProbability: number;
 }
 
 const EPSILON = 1e-9;
@@ -419,54 +468,93 @@ function createEnvironmentEngineEffect(
  * 將兩個行動時間點之間發生的外部環境效果依時間順序寫入效果時間軸。
  * fromTime 不含起點、toTime 包含終點；初始呼叫會特別納入 t=0。
  */
+type PreparedEnvironmentEffect = {
+  cooldownSeconds: number;
+  engineEffect: EngineEffect;
+};
+
+/**
+ * 環境設定在單次排程搜尋期間不會改變，因此預先解析並建立效果物件。
+ * 避免每個搜尋分支都重新建立規格、字串及 EngineEffect。
+ */
+function prepareEnvironmentEffects(
+  environment: MaximumModeEnvironment,
+): PreparedEnvironmentEffect[] {
+  return getEnvironmentEffectSpecs(environment)
+    .filter((spec) => spec.config.enabled && spec.value > 0)
+    .map((spec) => ({
+      cooldownSeconds: spec.config.cooldownSeconds,
+      engineEffect: createEnvironmentEngineEffect(spec),
+    }));
+}
+
 function applyEnvironmentTriggers(
   state: EffectTimelineState,
-  environment: MaximumModeEnvironment,
+  preparedEffects: PreparedEnvironmentEffect[],
   fromTime: number,
   toTime: number,
   includeFrom = false,
 ): EffectTimelineState {
-  if (toTime < 0 || toTime + EPSILON < fromTime) return state;
+  if (preparedEffects.length === 0 || toTime < 0 || toTime + EPSILON < fromTime) {
+    return state;
+  }
 
-  const events = new Map<number, EngineEffect[]>();
+  // 必須保留區間內的每一次環境觸發，不能只套用最後一次。
+  // 同類效果會在「前一次尚未到期」時保留較高幅度並刷新期限；
+  // 若中間觸發被跳過，可能錯誤切斷效果鏈，讓較早的高幅度效果消失。
+  const triggeredEffects: Array<{ time: number; effect: EngineEffect }> = [];
 
-  for (const spec of getEnvironmentEffectSpecs(environment)) {
-    if (!spec.config.enabled || spec.value <= 0) continue;
+  for (const prepared of preparedEffects) {
+    const cooldown = prepared.cooldownSeconds;
 
-    const cooldown = spec.config.cooldownSeconds;
-    let latestTriggerTime: number | null = null;
-
+    // CD 無效或不大於 0 時，只在戰鬥開始的 t=0 觸發一次。
     if (!Number.isFinite(cooldown) || cooldown <= 0) {
-      latestTriggerTime = 0;
-    } else {
-      const lastIndex = Math.floor((toTime + EPSILON) / cooldown);
-      latestTriggerTime = Number((lastIndex * cooldown).toFixed(8));
+      if (includeFrom && fromTime <= EPSILON && toTime >= -EPSILON) {
+        triggeredEffects.push({ time: 0, effect: prepared.engineEffect });
+      }
+      continue;
     }
 
-    if (latestTriggerTime === null) continue;
+    // fromTime 預設不包含起點，toTime 一律包含終點。
+    // includeFrom 只用於初始化，讓 t=0 的首次觸發也能寫入時間軸。
+    const firstIndex = includeFrom
+      ? Math.max(0, Math.ceil((fromTime - EPSILON) / cooldown))
+      : Math.max(0, Math.floor((fromTime + EPSILON) / cooldown) + 1);
+    const lastIndex = Math.floor((toTime + EPSILON) / cooldown);
 
-    const isAfterStart = includeFrom
-      ? latestTriggerTime + EPSILON >= fromTime
-      : latestTriggerTime > fromTime + EPSILON;
-
-    if (!isAfterStart || latestTriggerTime > toTime + EPSILON) continue;
-
-    // 同一效果在兩次角色行動之間可能觸發多次；中間沒有傷害結算，
-    // 依「刷新持續時間、保留較高幅度」規則，只需套用區間內最後一次觸發。
-    const effects = events.get(latestTriggerTime) ?? [];
-    effects.push(createEnvironmentEngineEffect(spec));
-    events.set(latestTriggerTime, effects);
+    for (let triggerIndex = firstIndex; triggerIndex <= lastIndex; triggerIndex += 1) {
+      const triggerTime = Number((triggerIndex * cooldown).toFixed(8));
+      if (triggerTime + EPSILON < fromTime && !includeFrom) continue;
+      if (triggerTime > toTime + EPSILON) break;
+      triggeredEffects.push({ time: triggerTime, effect: prepared.engineEffect });
+    }
   }
+
+  if (triggeredEffects.length === 0) return state;
+  triggeredEffects.sort((a, b) => a.time - b.time);
 
   let currentState = state;
-  const sortedEvents = Array.from(events.entries()).sort((a, b) => a[0] - b[0]);
+  let groupTime = triggeredEffects[0].time;
+  let groupEffects: EngineEffect[] = [];
 
-  for (const [triggerTime, effects] of sortedEvents) {
-    const applied = applyEffectsAtCast([currentState], effects, triggerTime);
-    if (applied.states.length > 0) {
-      currentState = mergeEffectTimelineStates(applied.states)[0] ?? currentState;
+  for (const item of triggeredEffects) {
+    if (item.time !== groupTime) {
+      currentState = applyCertainTimelineEffectsAtCast(
+        currentState,
+        groupEffects,
+        groupTime,
+      );
+      groupTime = item.time;
+      groupEffects = [];
     }
+    groupEffects.push(item.effect);
   }
+
+  currentState = applyCertainTimelineEffectsAtCast(
+    currentState,
+    groupEffects,
+    groupTime,
+  );
 
   return currentState;
 }
@@ -586,17 +674,30 @@ function applyUltimateGaugeEffects(
  * 到期時間等於行動時間時，
  * 效果仍參與當次傷害計算。
  */
+const activeEffectsAtTimeCache = new WeakMap<TimedEffect[], Map<number, TimedEffect[]>>();
+
 function getActiveEffects(
   effects: TimedEffect[],
   actionTime: number,
 ): TimedEffect[] {
-  return effects.filter((effect) => {
+  let timeCache = activeEffectsAtTimeCache.get(effects);
+  if (!timeCache) {
+    timeCache = new Map<number, TimedEffect[]>();
+    activeEffectsAtTimeCache.set(effects, timeCache);
+  }
+
+  const cached = timeCache.get(actionTime);
+  if (cached) return cached;
+
+  const activeEffects = effects.filter((effect) => {
     if (effect.appliedAt > actionTime) {
       return false;
     }
 
     return effect.expiresAt === null || effect.expiresAt >= actionTime;
   });
+  timeCache.set(actionTime, activeEffects);
+  return activeEffects;
 }
 
 /**
@@ -767,6 +868,18 @@ function expireEffectsAfterDamage(
   state: EffectTimelineState,
   actionTime: number,
 ): EffectTimelineState {
+  // 大部分行動時間點其實沒有效果到期。若不需要移除任何效果，
+  // 保留原陣列與狀態物件身分，讓下游 WeakMap 快取能跨搜尋節點重用。
+  let hasExpiredEffect = false;
+  for (const effect of state.activeEffects) {
+    if (effect.expiresAt !== null && effect.expiresAt <= actionTime) {
+      hasExpiredEffect = true;
+      break;
+    }
+  }
+
+  if (!hasExpiredEffect) return state;
+
   return {
     ...state,
     activeEffects: state.activeEffects.filter((effect) => {
@@ -776,40 +889,90 @@ function expireEffectsAfterDamage(
 }
 
 /**
- * 建立效果狀態識別字串。
- *
- * 機率不參與狀態識別。
+ * 效果狀態採不可變陣列傳遞。相同 activeEffects／damageEffectHistory 陣列
+ * 會在大量搜尋節點中重複出現，因此依陣列身分及行動時間快取完整狀態鍵。
+ * WeakMap 不會延長舊分支的生命週期；內層 Map 只保存該陣列實際用過的時間點。
  */
-function createEffectStateKey(state: EffectTimelineState): string {
-  return JSON.stringify(
-    state.activeEffects
-      .map((effect) => ({
-        effectKey: effect.effectKey,
-        appliedAt: effect.appliedAt,
-        expiresAt: effect.expiresAt,
-        magnitudeValue: effect.magnitudeValue,
-      }))
-      .sort((a, b) => a.effectKey.localeCompare(b.effectKey)),
-  );
+const EMPTY_DAMAGE_EFFECT_HISTORY: RawTimedEffectV2[] = [];
+const effectStateKeyCache = new WeakMap<
+  TimedEffect[],
+  WeakMap<RawTimedEffectV2[], Map<number, string>>
+>();
+
+// 單筆 TimedEffect 在建立後不會原地修改（刷新時會建立新物件），
+// 因此可快取它對狀態鍵的貢獻，避免每個不同時間點都重新建立物件、
+// 執行 isDamageEffectV2、排序物件陣列及 JSON.stringify。
+const nonDamageTimedEffectKeyCache = new WeakMap<TimedEffect, string>();
+
+function getNonDamageTimedEffectKey(effect: TimedEffect): string {
+  const cached = nonDamageTimedEffectKeyCache.get(effect);
+  if (cached !== undefined) return cached;
+
+  // 呼叫端已先排除新版傷害效果，這裡只負責快取其餘效果的固定欄位。
+  const key = JSON.stringify([
+    effect.effectKey,
+    effect.appliedAt,
+    effect.expiresAt,
+    effect.magnitudeValue,
+  ]);
+  nonDamageTimedEffectKeyCache.set(effect, key);
+  return key;
 }
 
 /**
- * 只以目前時間點仍有效的效果作為搜尋狀態識別。
- * 已到期效果之後會在 applyEffectsAtCast 中被移除，不影響未來結果；
- * 不把它們放進 memo key，可合併更多等價狀態。
+ * 新版 damageEffectHistory 會先依實際承受者及效果面向整理成目前有效的效果鏈，
+ * 因此它是傷害效果的唯一 memo key 來源。舊版 activeEffects 中重複的傷害效果
+ * 不再參與識別；速度、通用抗性等仍由舊版時間軸處理的效果則完整保留。
+ * 機率不參與狀態識別。
  */
 function createEffectStateKeyAtTime(
   state: EffectTimelineState,
   actionTime: number,
 ): string {
-  return createEffectStateKey({
-    ...state,
-    activeEffects: state.activeEffects.filter(
-      (effect) =>
-        effect.appliedAt <= actionTime &&
-        (effect.expiresAt === null || effect.expiresAt >= actionTime),
-    ),
-  });
+  const activeEffects = state.activeEffects;
+  const damageEffectHistory =
+    state.damageEffectHistory ?? EMPTY_DAMAGE_EFFECT_HISTORY;
+
+  let historyCache = effectStateKeyCache.get(activeEffects);
+  if (!historyCache) {
+    historyCache = new WeakMap<RawTimedEffectV2[], Map<number, string>>();
+    effectStateKeyCache.set(activeEffects, historyCache);
+  }
+
+  let timeCache = historyCache.get(damageEffectHistory);
+  if (!timeCache) {
+    timeCache = new Map<number, string>();
+    historyCache.set(damageEffectHistory, timeCache);
+  }
+
+  const cached = timeCache.get(actionTime);
+  if (cached !== undefined) return cached;
+
+  const nonDamageTimedEffects: TimedEffect[] = [];
+  for (const effect of activeEffects) {
+    // 新版傷害效果已由 damageEffectHistory 的標準化狀態完整表示；
+    // 舊版 activeEffects 中的同一批效果不再重複參與 memo key。
+    // 速度、通用抗性等未納入新版傷害解析的效果仍完整保留。
+    if (
+      effect.appliedAt > actionTime ||
+      (effect.expiresAt !== null && effect.expiresAt < actionTime) ||
+      isDamageEffectV2(effect.effect)
+    ) {
+      continue;
+    }
+    nonDamageTimedEffects.push(effect);
+  }
+  // 維持原本只依 effectKey 排序的規則，避免改變重複 effectKey 紀錄的鍵順序。
+  nonDamageTimedEffects.sort((a, b) => a.effectKey.localeCompare(b.effectKey));
+  const nonDamageEffectKeys = nonDamageTimedEffects.map(getNonDamageTimedEffectKey);
+
+  const key = JSON.stringify([
+    nonDamageEffectKeys,
+    getDamageEffectHistoryStateKeyV2(damageEffectHistory),
+  ]);
+
+  timeCache.set(actionTime, key);
+  return key;
 }
 
 
@@ -948,32 +1111,210 @@ export function createSkillSchedule(
     };
   }
 
+  // 環境設定在本次排程中固定，預先解析一次即可供所有搜尋分支重用。
+  const preparedEnvironmentEffects = prepareEnvironmentEffects(input.environment);
+
+  // 同一個不可變效果狀態在相同時間區間可能由多個搜尋分支重複抵達，
+  // 使用 WeakMap 快取環境效果套用結果，避免重複執行時間軸更新。
+  const environmentApplicationCache = new WeakMap<
+    EffectTimelineState,
+    Map<string, EffectTimelineState>
+  >();
+  const applyEnvironmentTriggersCached = (
+    state: EffectTimelineState,
+    fromTime: number,
+    toTime: number,
+    includeFrom = false,
+  ): EffectTimelineState => {
+    let stateCache = environmentApplicationCache.get(state);
+    if (!stateCache) {
+      stateCache = new Map<string, EffectTimelineState>();
+      environmentApplicationCache.set(state, stateCache);
+    }
+    const cacheKey = `${fromTime}|${toTime}|${includeFrom ? 1 : 0}`;
+    const cached = stateCache.get(cacheKey);
+    if (cached) return cached;
+
+    const result = applyEnvironmentTriggers(
+      state,
+      preparedEnvironmentEffects,
+      fromTime,
+      toTime,
+      includeFrom,
+    );
+    stateCache.set(cacheKey, result);
+    return result;
+  };
+
   // 每個效果狀態分支獨立搜尋。
   const memo = new Map<string, SearchResult>();
 
+  // 策略路線在本次搜尋期間不會改變；先依行動深度整理優先技能，
+  // 避免每個搜尋狀態都重新 map 所有策略序列。
+  // 同一深度保留策略庫排序，且去除重複技能；實際是否合法仍在各狀態檢查。
+  const preferredSkillsByDepth = new Map<number, ScheduledSkillKey[]>();
+  for (const sequence of input.preferredSequences ?? []) {
+    sequence.forEach((skill, depth) => {
+      const skillsAtDepth = preferredSkillsByDepth.get(depth) ?? [];
+      if (!skillsAtDepth.includes(skill)) {
+        skillsAtDepth.push(skill);
+        preferredSkillsByDepth.set(depth, skillsAtDepth);
+      }
+    });
+  }
+
+  const searchStartedAt = performance.now();
+  let searchCalls = 0;
+  let memoHits = 0;
+  let transitionCount = 0;
+  let keyBuildMs = 0;
+  let damageCalculationMs = 0;
+  let effectApplicationMs = 0;
+  let actionTimeCalculationMs = 0;
+  let finalAggregationMs = 0;
+  let branchProcessingMs = 0;
+  let environmentApplicationMs = 0;
+  let historyRecordsSeen = 0;
+  let maxHistoryRecords = 0;
+  const depthCounters = new Map<number, {
+    searchCalls: number;
+    memoHits: number;
+    skillCandidates: number;
+    effectOutcomes: number;
+    gaugeOutcomes: number;
+    transitions: number;
+  }>();
+  const getDepthCounter = (depth: number) => {
+    let counter = depthCounters.get(depth);
+    if (!counter) {
+      counter = {
+        searchCalls: 0,
+        memoHits: 0,
+        skillCandidates: 0,
+        effectOutcomes: 0,
+        gaugeOutcomes: 0,
+        transitions: 0,
+      };
+      depthCounters.set(depth, counter);
+    }
+    return counter;
+  };
+
+  const reportSearchProgress = () => {
+    input.onSearchProgress?.({
+      searchCalls,
+      memoHits,
+      memoEntries: memo.size,
+      transitionCount,
+      elapsedMs: performance.now() - searchStartedAt,
+      keyBuildMs,
+      damageCalculationMs,
+      effectApplicationMs,
+      actionTimeCalculationMs,
+      finalAggregationMs,
+      branchProcessingMs,
+      environmentApplicationMs,
+      historyRecordsSeen,
+      maxHistoryRecords,
+      depthStats: Array.from(depthCounters.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([depth, item]) =>
+          `${depth}次行動：搜尋 ${item.searchCalls.toLocaleString()}、快取 ${item.memoHits.toLocaleString()}、技能候選 ${item.skillCandidates.toLocaleString()}、效果結果 ${item.effectOutcomes.toLocaleString()}、必殺結果 ${item.gaugeOutcomes.toLocaleString()}、轉移 ${item.transitions.toLocaleString()}`,
+        )
+        .join('；'),
+    });
+  };
+
   // 相同技能、時間點及有效效果狀態的傷害／治療結果可直接重用。
-  const damageCache = new Map<string, number | null>();
-  const healingCache = new Map<string, number | null>();
+  const damageCache = new Map<string, Map<string, number | null>>();
+  const healingCache = new Map<string, Map<string, number | null>>();
   const effectApplicationCache = new Map<
     string,
-    { states: EffectTimelineState[]; warnings: string[] }
+    Map<string, { states: EffectTimelineState[]; warnings: string[] }>
   >();
   const ultimateGaugeEffectCache = new Map<
     string,
     ReturnType<typeof applyUltimateGaugeEffects>
   >();
 
-  function search(actionTime: number, state: SearchState): SearchResult {
+  // 同一個效果陣列在相同時間點的下一次行動時間完全相同；
+  // 搜尋分支常會重複抵達這種狀態，使用 WeakMap 避免重跑速度時間軸。
+  const nextActionTimeCache = new WeakMap<TimedEffect[], Map<number, number | null>>();
+  const measureNextActionTime = (
+    actionTime: number,
+    effectState: EffectTimelineState,
+  ): number | null => {
+    const effects = effectState.activeEffects;
+    let timeCache = nextActionTimeCache.get(effects);
+    if (!timeCache) {
+      timeCache = new Map<number, number | null>();
+      nextActionTimeCache.set(effects, timeCache);
+    }
+
+    if (timeCache.has(actionTime)) return timeCache.get(actionTime) ?? null;
+
+    const startedAt = performance.now();
+    const result = calculateNextActionTime(
+      actionTime,
+      effectState,
+      input.speed,
+      input.environment,
+      input.environmentEnabled !== false,
+    );
+    actionTimeCalculationMs += performance.now() - startedAt;
+    timeCache.set(actionTime, result);
+    return result;
+  };
+
+  // 環境設定在一次角色排程中不會改變，只需按行動時間建立一次有效環境。
+  const activeEnvironmentCache = new Map<number, MaximumModeEnvironment>();
+  const getCachedActiveEnvironment = (actionTime: number) => {
+    const cached = activeEnvironmentCache.get(actionTime);
+    if (cached) return cached;
+    const activeEnvironment = getActiveEnvironmentAtTime(input.environment, actionTime);
+    activeEnvironmentCache.set(actionTime, activeEnvironment);
+    return activeEnvironment;
+  };
+
+  function search(actionTime: number, state: SearchState, actionDepth = 0): SearchResult {
+    searchCalls += 1;
+    const depthCounter = getDepthCounter(actionDepth);
+    depthCounter.searchCalls += 1;
+    if (searchCalls % 500 === 0) reportSearchProgress();
+
     if (state.hasExited || actionTime > input.remainingSeconds + EPSILON) {
       return {
         totalDamage: 0,
         totalHealing: 0,
-        actionPath: null,
-        probabilityPlan: null,
         representativeProbability: 1,
+        decision: { kind: "end" },
       };
     }
 
+    // 將每次施放的原始歷史標準化為目前仍有效的效果鏈，
+    // 讓等價效果狀態能共用 memo 與傷害計算快取。
+    const originalDamageHistory = state.effectState.damageEffectHistory ?? EMPTY_DAMAGE_EFFECT_HISTORY;
+    const compactedDamageHistory = input.compactDamageEffectHistory
+      ? input.compactDamageEffectHistory(originalDamageHistory, actionTime)
+      : originalDamageHistory;
+    if (compactedDamageHistory !== originalDamageHistory) {
+      state = {
+        ...state,
+        effectState: {
+          ...state.effectState,
+          damageEffectHistory: compactedDamageHistory,
+        },
+      };
+    }
+
+    const keyStartedAt = performance.now();
+    const historyRecordCount = state.effectState.damageEffectHistory?.length ?? 0;
+    historyRecordsSeen += historyRecordCount;
+    maxHistoryRecords = Math.max(maxHistoryRecords, historyRecordCount);
+    const effectStateKey = createEffectStateKeyAtTime(
+      state.effectState,
+      actionTime,
+    );
     const memoKey = [
       actionTime.toFixed(6),
       state.actionPoints,
@@ -987,22 +1328,19 @@ export function createSkillSchedule(
       state.ultimateUses,
       state.ultimateGauge,
       state.hasExited,
-      createEffectStateKeyAtTime(state.effectState, actionTime),
+      effectStateKey,
     ].join("|");
+    keyBuildMs += performance.now() - keyStartedAt;
 
     const cached = memo.get(memoKey);
 
     if (cached) {
+      memoHits += 1;
+      depthCounter.memoHits += 1;
       return cached;
     }
 
-    const nextGaugeTime = calculateNextActionTime(
-      actionTime,
-      state.effectState,
-      input.speed,
-      input.environment,
-      input.environmentEnabled !== false,
-    );
+    const nextGaugeTime = measureNextActionTime(actionTime, state.effectState);
     const isFinalAction =
       nextGaugeTime === null ||
       nextGaugeTime > input.remainingSeconds + EPSILON;
@@ -1043,52 +1381,79 @@ export function createSkillSchedule(
       candidates.push("ultimate");
     }
 
+    // 已知路線只影響候選探索順序；所有合法候選技能仍會完整搜尋。
+    const preferredSkill = preferredSkillsByDepth
+      .get(actionDepth)
+      ?.find((skill) => candidates.includes(skill));
+    if (preferredSkill) {
+      // 只將第一個合法的策略技能移到最前面，其餘候選順序完全不變。
+      // 不刪除候選技能，也不限制後續搜尋分支。
+      const preferredIndex = candidates.indexOf(preferredSkill);
+      if (preferredIndex > 0) {
+        candidates.splice(preferredIndex, 1);
+        candidates.unshift(preferredSkill);
+      }
+    }
+
     let bestResult: SearchResult | null = null;
 
     const activeEffects = getActiveEffects(
       state.effectState.activeEffects,
       actionTime,
     );
-    const activeEffectsKey = createEffectStateKey({
-      activeEffects,
-      probability: 1,
-    });
-    const activeEnvironment = getActiveEnvironmentAtTime(
-      input.environment,
-      actionTime,
-    );
+    // getActiveEffects 與 createEffectStateKeyAtTime 使用相同的生效邊界；
+    // 直接重用剛建立的鍵，避免每個搜尋節點再次 map／sort／JSON.stringify。
+    const activeEffectsKey = effectStateKey;
+    const activeEnvironment = getCachedActiveEnvironment(actionTime);
 
     for (const skillKey of candidates) {
-      const callbackCacheKey = `${skillKey}|${actionTime.toFixed(6)}|${activeEffectsKey}`;
+      depthCounter.skillCandidates += 1;
+      const callbackTimeKey = `${skillKey}|${actionTime.toFixed(6)}`;
+      let damageTimeCache = damageCache.get(callbackTimeKey);
+      if (!damageTimeCache) {
+        damageTimeCache = new Map<string, number | null>();
+        damageCache.set(callbackTimeKey, damageTimeCache);
+      }
+      let healingTimeCache = healingCache.get(callbackTimeKey);
+      if (!healingTimeCache) {
+        healingTimeCache = new Map<string, number | null>();
+        healingCache.set(callbackTimeKey, healingTimeCache);
+      }
 
       // 計算當次傷害；相同狀態不重複呼叫完整傷害計算。
       let damageResult = damageValues[skillKey];
       if (input.calculateDamage) {
-        if (damageCache.has(callbackCacheKey)) {
-          damageResult = damageCache.get(callbackCacheKey) ?? null;
+        if (damageTimeCache.has(activeEffectsKey)) {
+          damageResult = damageTimeCache.get(activeEffectsKey) ?? null;
         } else {
+          const damageStartedAt = performance.now();
           damageResult = input.calculateDamage(
             skillKey,
             actionTime,
             activeEffects,
             activeEnvironment,
+            state.effectState.damageEffectHistory ?? [],
           );
-          damageCache.set(callbackCacheKey, damageResult);
+          damageCalculationMs += performance.now() - damageStartedAt;
+          damageTimeCache.set(activeEffectsKey, damageResult);
         }
       }
 
       // 計算當次治療量；相同狀態直接使用快取。
       let healingResult: number | null = null;
       if (input.calculateHealing) {
-        if (healingCache.has(callbackCacheKey)) {
-          healingResult = healingCache.get(callbackCacheKey) ?? null;
+        if (healingTimeCache.has(activeEffectsKey)) {
+          healingResult = healingTimeCache.get(activeEffectsKey) ?? null;
         } else {
+          const healingStartedAt = performance.now();
           healingResult = input.calculateHealing(
             skillKey,
             actionTime,
             activeEffects,
+            state.effectState.damageEffectHistory ?? [],
           );
-          healingCache.set(callbackCacheKey, healingResult);
+          damageCalculationMs += performance.now() - healingStartedAt;
+          healingTimeCache.set(activeEffectsKey, healingResult);
         }
       }
 
@@ -1176,11 +1541,14 @@ export function createSkillSchedule(
       let nextEffectStates: EffectTimelineState[];
 
       if (skillEffects.length > 0) {
-        const effectCacheKey = `${skillKey}|${actionTime.toFixed(6)}|${createEffectStateKeyAtTime(
-          state.effectState,
-          actionTime,
-        )}`;
-        let cachedApplication = effectApplicationCache.get(effectCacheKey);
+        const effectCacheTimeKey = `${skillKey}|${actionTime.toFixed(6)}`;
+        let effectTimeCache = effectApplicationCache.get(effectCacheTimeKey);
+        if (!effectTimeCache) {
+          effectTimeCache = new Map<string, { states: EffectTimelineState[]; warnings: string[] }>();
+          effectApplicationCache.set(effectCacheTimeKey, effectTimeCache);
+        }
+        const effectStartedAt = performance.now();
+        let cachedApplication = effectTimeCache.get(effectStateKey);
 
         if (!cachedApplication) {
           // 以機率 1 計算一次，再於取用時乘回目前狀態機率，
@@ -1195,17 +1563,22 @@ export function createSkillSchedule(
             actionTime,
           );
 
-          const normalizedStates = mergeEffectTimelineStates(
-            applied.states.map((nextState) =>
-              expireEffectsAfterDamage(nextState, actionTime),
-            ),
-          );
+          const expiredStates = applied.states.length === 1
+            ? [expireEffectsAfterDamage(applied.states[0], actionTime)]
+            : applied.states.map((nextState) =>
+                expireEffectsAfterDamage(nextState, actionTime),
+              );
+          // 強度計算只保留確定性效果，從單一正規化狀態出發時不會產生機率分支；
+          // 只有真的有多個狀態時才需要做合併，避免每個快取未命中都建立大型狀態鍵。
+          const normalizedStates = expiredStates.length > 1
+            ? mergeEffectTimelineStates(expiredStates)
+            : expiredStates;
 
           cachedApplication = {
             states: normalizedStates,
             warnings: applied.warnings,
           };
-          effectApplicationCache.set(effectCacheKey, cachedApplication);
+          effectTimeCache.set(effectStateKey, cachedApplication);
         }
 
         candidateWarnings.push(...cachedApplication.warnings);
@@ -1214,11 +1587,14 @@ export function createSkillSchedule(
           probability:
             nextState.probability * state.effectState.probability,
         }));
+        effectApplicationMs += performance.now() - effectStartedAt;
       } else {
         // 沒有技能效果時仍需在當次傷害後清除到期效果。
+        const effectStartedAt = performance.now();
         nextEffectStates = [
           expireEffectsAfterDamage(state.effectState, actionTime),
         ];
+        effectApplicationMs += performance.now() - effectStartedAt;
       }
 
       const nextStateBase = {
@@ -1236,28 +1612,28 @@ export function createSkillSchedule(
       };
 
       // 計算每個效果分支相對於目前狀態的機率。
+      // 不先建立 effectTransitions／transitions 兩層暫存陣列：
+      // 搜尋節點很多時，這些短命物件會造成大量配置與垃圾回收。
       const currentProbability = state.effectState.probability;
+      const effectTransitionCount = nextEffectStates.length;
+      const gaugeBranchCount = ultimateGaugeResult.branches.length;
+      transitionCount += effectTransitionCount * gaugeBranchCount;
+      depthCounter.effectOutcomes += effectTransitionCount;
+      depthCounter.gaugeOutcomes += gaugeBranchCount;
+      depthCounter.transitions += effectTransitionCount * gaugeBranchCount;
 
-      const effectTransitions = nextEffectStates.map((nextState) => ({
-        state: nextState,
-        probability:
+      let totalTransitionProbability = 0;
+      for (const nextEffectState of nextEffectStates) {
+        const effectProbability =
           currentProbability > 0
-            ? nextState.probability / currentProbability
-            : 0,
-      }));
-
-      const transitions = effectTransitions.flatMap((effectTransition) =>
-        ultimateGaugeResult.branches.map((gaugeBranch) => ({
-          state: effectTransition.state,
-          ultimateGauge: gaugeBranch.gauge,
-          probability: effectTransition.probability * gaugeBranch.probability,
-        })),
-      );
-
-      const totalTransitionProbability = transitions.reduce(
-        (sum, transition) => sum + transition.probability,
-        0,
-      );
+            ? nextEffectState.probability / currentProbability
+            : 0;
+        if (effectProbability <= 0) continue;
+        for (const gaugeBranch of ultimateGaugeResult.branches) {
+          totalTransitionProbability +=
+            effectProbability * gaugeBranch.probability;
+        }
+      }
 
       if (totalTransitionProbability <= 0) {
         continue;
@@ -1266,34 +1642,39 @@ export function createSkillSchedule(
       let expectedFutureDamage = 0;
       let expectedFutureHealing = 0;
 
-      let representativePath: ActionPathNode | null = null;
+      let representativeNext: SearchResult | null = null;
 
       let representativeProbability = 0;
+      const branchProcessingStartedAt = performance.now();
+      let nestedSearchMs = 0;
+      let branchActionTimeMs = 0;
+      let branchEnvironmentTimeMs = 0;
 
-      const probabilityBranches: ProbabilityPlanBranch[] = [];
+      // 搜尋階段只保留勝出候選所需的結果節點；
+      // 完整機率計畫與代表性路徑延後到根節點選定後才建立。
+      const selectedBranches: Array<{ probability: number; next: SearchResult }> = [];
 
-      for (const transition of transitions) {
-        const transitionProbability =
-          transition.probability / totalTransitionProbability;
+      for (const nextEffectStateValue of nextEffectStates) {
+        const effectTransitionProbability =
+          currentProbability > 0
+            ? nextEffectStateValue.probability / currentProbability
+            : 0;
+        if (effectTransitionProbability <= 0) continue;
 
-        if (transitionProbability <= 0) {
-          continue;
-        }
-
-        // 消耗一次行動後：保留已累積次數；若歸零，才等待下一次行動值完成。
+        // 下一次行動時間只取決於效果狀態，與必殺值分支無關；
+        // 將這些工作移到 gauge 分支迴圈外，避免相同狀態重複計算。
         const remainingActionPoints = state.actionPoints - 1;
-        const nextGaugeTimeForBranch = calculateNextActionTime(
+        const nextGaugeTimeStartedAt = performance.now();
+        const nextGaugeTimeForBranch = measureNextActionTime(
           actionTime,
-          transition.state,
-          input.speed,
-          input.environment,
-          input.environmentEnabled !== false,
+          nextEffectStateValue,
         );
+        branchActionTimeMs += performance.now() - nextGaugeTimeStartedAt;
 
         let nextActionTime = actionTime;
         let nextActionPoints: 1 | 2;
         let nextGaugeTime: number | null;
-        let nextEffectState = transition.state;
+        let nextEffectState = nextEffectStateValue;
 
         if (remainingActionPoints > 0) {
           nextActionPoints = remainingActionPoints as 1 | 2;
@@ -1305,93 +1686,106 @@ export function createSkillSchedule(
           nextActionTime = nextGaugeTimeForBranch;
           nextActionPoints = 1;
           if (input.environmentEnabled !== false) {
-            nextEffectState = applyEnvironmentTriggers(
+            const environmentStartedAt = performance.now();
+            nextEffectState = applyEnvironmentTriggersCached(
               nextEffectState,
-              input.environment,
               actionTime,
               nextActionTime,
             );
+            const environmentElapsed = performance.now() - environmentStartedAt;
+            environmentApplicationMs += environmentElapsed;
+            branchEnvironmentTimeMs += environmentElapsed;
           }
-          nextGaugeTime = calculateNextActionTime(
+          const nextActionGaugeStartedAt = performance.now();
+          nextGaugeTime = measureNextActionTime(
             nextActionTime,
             nextEffectState,
-            input.speed,
-            input.environment,
-            input.environmentEnabled !== false,
           );
+          branchActionTimeMs += performance.now() - nextActionGaugeStartedAt;
         } else {
           nextActionPoints = 1;
           nextGaugeTime = null;
         }
 
-        // 每個機率分支各自重新最佳化後續技能順序。
-        const gaugeAtNextAction = tracksUltimateGauge && input.environmentEnabled !== false
-          ? applyUltimateGaugeEnvironmentTriggers(
-              transition.ultimateGauge,
-              input.environment,
-              actionTime,
-              nextActionTime,
-              input.ultimateGaugeMultiplier,
-            )
-          : tracksUltimateGauge ? transition.ultimateGauge : 0;
+        for (const gaugeBranch of ultimateGaugeResult.branches) {
+          const transitionProbability =
+            (effectTransitionProbability * gaugeBranch.probability) /
+            totalTransitionProbability;
+          if (transitionProbability <= 0) continue;
 
-        const futureResult =
-          remainingActionPoints === 0 &&
-          (nextGaugeTimeForBranch === null ||
-            nextGaugeTimeForBranch > input.remainingSeconds + EPSILON)
-            ? {
-                totalDamage: 0,
-                totalHealing: 0,
-                actionPath: null,
-                probabilityPlan: null,
-                representativeProbability: 1,
-              }
-            : search(nextActionTime, {
-                ...nextStateBase,
-                actionPoints: nextActionPoints,
-                nextActionTime: nextGaugeTime,
-                ultimateGauge: gaugeAtNextAction,
-                effectState: nextEffectState,
-              });
+          const gaugeAtNextAction =
+            tracksUltimateGauge && input.environmentEnabled !== false
+              ? applyUltimateGaugeEnvironmentTriggers(
+                  gaugeBranch.gauge,
+                  input.environment,
+                  actionTime,
+                  nextActionTime,
+                  input.ultimateGaugeMultiplier,
+                )
+              : tracksUltimateGauge
+                ? gaugeBranch.gauge
+                : 0;
 
-        expectedFutureDamage +=
-          futureResult.totalDamage * transitionProbability;
+          // 每個機率分支仍各自重新最佳化後續技能順序。
+          const futureResult =
+            remainingActionPoints === 0 &&
+            (nextGaugeTimeForBranch === null ||
+              nextGaugeTimeForBranch > input.remainingSeconds + EPSILON)
+              ? {
+                  totalDamage: 0,
+                  totalHealing: 0,
+                  representativeProbability: 1,
+                  decision: { kind: "end" } as SearchDecision,
+                }
+              : (() => {
+                  const nestedSearchStartedAt = performance.now();
+                  const result = search(nextActionTime, {
+                    ...nextStateBase,
+                    actionPoints: nextActionPoints,
+                    nextActionTime: nextGaugeTime,
+                    ultimateGauge: gaugeAtNextAction,
+                    effectState: nextEffectState,
+                  }, actionDepth + 1);
+                  nestedSearchMs += performance.now() - nestedSearchStartedAt;
+                  return result;
+                })();
 
-        expectedFutureHealing +=
-          futureResult.totalHealing * transitionProbability;
+          expectedFutureDamage +=
+            futureResult.totalDamage * transitionProbability;
 
-        probabilityBranches.push({
-          probability: transitionProbability,
-          next: futureResult.probabilityPlan,
-        });
+          expectedFutureHealing +=
+            futureResult.totalHealing * transitionProbability;
 
-        // 找出機率最高的完整排程分支。
-        const branchProbability =
-          transitionProbability * futureResult.representativeProbability;
+          selectedBranches.push({
+            probability: transitionProbability,
+            next: futureResult,
+          });
 
-        if (branchProbability > representativeProbability) {
-          representativeProbability = branchProbability;
+          // 找出機率最高的完整排程分支；路徑本身延後建立。
+          const branchProbability =
+            transitionProbability * futureResult.representativeProbability;
 
-          representativePath = futureResult.actionPath;
+          if (branchProbability > representativeProbability) {
+            representativeProbability = branchProbability;
+            representativeNext = futureResult;
+          }
         }
       }
 
+      branchProcessingMs += Math.max(
+        0,
+        performance.now() - branchProcessingStartedAt -
+          nestedSearchMs -
+          branchActionTimeMs -
+          branchEnvironmentTimeMs,
+      );
+
       const candidateResult: SearchResult = {
         totalDamage: damageValue + expectedFutureDamage,
-
         totalHealing: healing + expectedFutureHealing,
-
-        actionPath: {
-          action: {
-            skillKey,
-            actionTime,
-            damage,
-            healing,
-          },
-          next: representativePath,
-        },
-
-        probabilityPlan: {
+        representativeProbability,
+        decision: {
+          kind: "action",
           action: {
             skillKey,
             actionTime,
@@ -1399,11 +1793,11 @@ export function createSkillSchedule(
             damageContribution: damageValue,
             healingContribution: healing,
           },
-          branches: probabilityBranches,
+          scheduledAction: { skillKey, actionTime, damage, healing },
+          branches: selectedBranches,
+          representativeNext,
           warnings: [...new Set(candidateWarnings)],
         },
-
-        representativeProbability,
       };
 
       if (
@@ -1423,12 +1817,16 @@ export function createSkillSchedule(
       const waitedEffectState =
         input.environmentEnabled === false
           ? state.effectState
-          : applyEnvironmentTriggers(
-              state.effectState,
-              input.environment,
-              actionTime,
-              state.nextActionTime,
-            );
+          : (() => {
+              const environmentStartedAt = performance.now();
+              const result = applyEnvironmentTriggersCached(
+                state.effectState,
+                actionTime,
+                state.nextActionTime,
+              );
+              environmentApplicationMs += performance.now() - environmentStartedAt;
+              return result;
+            })();
 
       const waitedGauge = input.ultimateUses === null && input.environmentEnabled !== false
         ? applyUltimateGaugeEnvironmentTriggers(
@@ -1446,28 +1844,76 @@ export function createSkillSchedule(
         nextActionTime: null,
         ultimateGauge: waitedGauge,
         effectState: waitedEffectState,
-      });
+      }, actionDepth);
 
       if (
         bestResult === null ||
         waitResult.totalDamage > bestResult.totalDamage
       ) {
-        bestResult = waitResult;
+        bestResult = {
+          totalDamage: waitResult.totalDamage,
+          totalHealing: waitResult.totalHealing,
+          representativeProbability: waitResult.representativeProbability,
+          decision: { kind: "wait", next: waitResult },
+        };
       }
     }
 
     const result = bestResult ?? {
       totalDamage: 0,
       totalHealing: 0,
-      actionPath: null,
-      probabilityPlan: null,
       representativeProbability: 1,
+      decision: { kind: "end" } as SearchDecision,
     };
 
     memo.set(memoKey, result);
 
     return result;
   }
+
+  // 第一階段搜尋只計算期望值與最佳決策，不建立完整機率計畫／代表路徑。
+  // 根節點確定最佳決策後，才沿著勝出決策 DAG 建立輸出所需資料。
+  const artifactCache = new WeakMap<SearchResult, SearchArtifacts>();
+  const buildSearchArtifacts = (result: SearchResult): SearchArtifacts => {
+    const cached = artifactCache.get(result);
+    if (cached) return cached;
+
+    let artifacts: SearchArtifacts;
+    const decision = result.decision;
+
+    if (decision.kind === "end") {
+      artifacts = { actionPath: null, probabilityPlan: null };
+    } else if (decision.kind === "wait") {
+      // 等待本身不是技能行動，直接沿用等待後的最佳排程。
+      artifacts = buildSearchArtifacts(decision.next);
+    } else {
+      const branches: ProbabilityPlanBranch[] = decision.branches.map((branch) => ({
+        probability: branch.probability,
+        next: buildSearchArtifacts(branch.next).probabilityPlan,
+      }));
+      const representativePath = decision.representativeNext
+        ? buildSearchArtifacts(decision.representativeNext).actionPath
+        : null;
+
+      artifacts = {
+        actionPath: {
+          action: decision.scheduledAction,
+          next: representativePath,
+        },
+        probabilityPlan: {
+          action: decision.action,
+          branches,
+          warnings: decision.warnings,
+        },
+      };
+    }
+
+    artifactCache.set(result, artifacts);
+    return artifacts;
+  };
+
+  // 第二階段：只沿著根節點勝出的決策分支，建立機率計畫與代表性路徑。
+  const artifactBuildStartedAt = performance.now();
 
   // 將所有初始狀態的計算結果合併。
   let expectedTotalDamage = 0;
@@ -1498,9 +1944,8 @@ export function createSkillSchedule(
     const startingEffectState =
       input.environmentEnabled === false
         ? initialState
-        : applyEnvironmentTriggers(
+        : applyEnvironmentTriggersCached(
             initialState,
-            input.environment,
             0,
             0,
             true,
@@ -1550,8 +1995,9 @@ export function createSkillSchedule(
     expectedTotalDamage += result.totalDamage * initialWeight;
     expectedTotalHealing += result.totalHealing * initialWeight;
 
+    const artifacts = buildSearchArtifacts(result);
     rootProbabilityPlans.push({
-      plan: result.probabilityPlan,
+      plan: artifacts.probabilityPlan,
       weight: initialWeight,
     });
 
@@ -1560,12 +2006,15 @@ export function createSkillSchedule(
     if (branchProbability > representativeProbability) {
       representativeProbability = branchProbability;
 
-      representativePath = result.actionPath;
+      representativePath = artifacts.actionPath;
     }
   }
 
+  finalAggregationMs += performance.now() - artifactBuildStartedAt;
+
   // 從最終選定的搜尋 DAG 一次彙總所有行動機率及提醒，
   // 不在每一個遞迴節點重複複製、合併整份陣列。
+  const aggregationStartedAt = performance.now();
   const aggregatedActions = new Map<string, InternalActionProbability>();
   const planWarnings = new Set<string>();
   const pendingWeights = new Map<ProbabilityPlanNode, number>();
@@ -1639,6 +2088,9 @@ export function createSkillSchedule(
     representativeActions.push(pathNode.action);
     pathNode = pathNode.next;
   }
+
+  finalAggregationMs += performance.now() - aggregationStartedAt;
+  reportSearchProgress();
 
   return {
     actions: representativeActions,

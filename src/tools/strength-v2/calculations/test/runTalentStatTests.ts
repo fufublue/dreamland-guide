@@ -158,12 +158,13 @@ const talentBoostDamage = calculateSkillDamage({
   elementRelation: "neutral",
   mode: "coefficient",
   environment: DEFAULT_ENVIRONMENT,
+  additionalDamageBonusPercent: 5,
 });
 assert(
   typeof baseDamage.normalDamage === "number" &&
     typeof talentBoostDamage.normalDamage === "number" &&
     Math.abs(talentBoostDamage.normalDamage / baseDamage.normalDamage - 1.05) < 1e-9,
-  "屬性強化 +5% 必須實際讓傷害增加 5%",
+  "屬性強化 +5% 必須先併入面板傷害加成，再實際讓傷害增加 5%",
 );
 
 console.log("14 種天賦面板能力值對應與屬性強化傷害公式測試全部通過。");

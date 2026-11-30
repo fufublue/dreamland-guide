@@ -79,22 +79,22 @@ const attributeMap: Record<string, EffectCategory> = {
     '爆傷': 'criticalDamage',
 
     // 七種屬性傷害
-    '火屬性傷害': 'attack',
-    '水屬性傷害': 'attack',
-    '風屬性傷害': 'attack',
-    '地屬性傷害': 'attack',
-    '雷屬性傷害': 'attack',
-    '光屬性傷害': 'attack',
-    '暗屬性傷害': 'attack',
+    '火屬性傷害': 'elementDamage',
+    '水屬性傷害': 'elementDamage',
+    '風屬性傷害': 'elementDamage',
+    '地屬性傷害': 'elementDamage',
+    '雷屬性傷害': 'elementDamage',
+    '光屬性傷害': 'elementDamage',
+    '暗屬性傷害': 'elementDamage',
 
     // 七種屬性傷害簡稱
-    '火傷': 'attack',
-    '水傷': 'attack',
-    '風傷': 'attack',
-    '地傷': 'attack',
-    '雷傷': 'attack',
-    '光傷': 'attack',
-    '暗傷': 'attack',
+    '火傷': 'elementDamage',
+    '水傷': 'elementDamage',
+    '風傷': 'elementDamage',
+    '地傷': 'elementDamage',
+    '雷傷': 'elementDamage',
+    '光傷': 'elementDamage',
+    '暗傷': 'elementDamage',
 
     // 控制效果
     '束縛': 'control',

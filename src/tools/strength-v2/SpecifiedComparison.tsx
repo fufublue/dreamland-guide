@@ -3,7 +3,6 @@ import type { EngineCharacter } from "../../engine/types/character";
 import { loadStrengthData } from "./data/loadStrengthData";
 import { DEFAULT_ENVIRONMENT } from "./settings";
 import type {
-  AccessoryQuality,
   AttackType,
   CharacterClass,
   CharacterElement,
@@ -15,7 +14,6 @@ import type {
   SkillLevelType,
   StrengthCalculationMode,
   StrengthEnemySettings,
-  TalentNodeSelection,
   WeaponQuality,
 } from "./types";
 import { calculateCharacterStats } from "./calculations/characterStats";
@@ -1475,6 +1473,7 @@ export default function SpecifiedComparison() {
     right: SideResult | null;
   }>({ left: null, right: null });
   const [calculationError, setCalculationError] = useState<string | null>(null);
+  const [isCalculating, setIsCalculating] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -1564,88 +1563,50 @@ export default function SpecifiedComparison() {
     setResults({ left: null, right: null });
   };
 
-  const calculateSide = (
-    settings: SideSettings,
-    sideEnemies: StrengthEnemySettings[],
-  ): SideResult => {
-    const character = characters.find(
-      (item) => item.id === settings.characterId,
-    );
-    if (!character || !data) throw new Error("請先為左右兩側選擇角色。");
-    const selectedNode: TalentNodeSelection = (
-      character.rarity === "UR" ? settings.talentNode : 6
-    ) as TalentNodeSelection;
-    const statResult = calculateCharacterStats(
-      character,
-      data.strengthBaseData,
-      settings.weaponQuality,
-      selectedNode,
-      "same",
-      "UR",
-      "rainbow" as AccessoryQuality,
-      settings.hangingTraitDamageBonus,
-      settings.autoApplyWandEffects,
-    );
-    const selectedSkillLevel: SkillLevelType =
-      character.rarity === "UR" ? settings.skillLevel : "max";
-    const damage = calculateCharacterDamage({
-      character,
-      normalAttackLevel: selectedSkillLevel,
-      skillLevel: selectedSkillLevel,
-      selectedNode,
-      stats: {
-        ...statResult.stats,
-        attributeBoost: statResult.additionalStats.attributeBoost ?? null,
-        attributeResistance:
-          statResult.additionalStats.attributeResistance ?? null,
-        abnormalResistance:
-          statResult.additionalStats.abnormalResistance ?? null,
-        criticalDamageResistance:
-          statResult.additionalStats.criticalDamageResistance ?? null,
-        criticalResistance:
-          statResult.additionalStats.criticalResistance ?? null,
-      },
-      enemies: sideEnemies,
-      elementRelation: "advantage",
-      mode: settings.mode,
-      environment: settings.environment,
-      weaponDamageBonus: statResult.weaponDamageBonus,
-      hangingTraitDamageBonus: statResult.hangingTraitDamageBonus,
-      hangingTraitHealingBonus: statResult.hangingTraitHealingBonus,
-      treatSelfHpConditionAsMet: settings.treatSelfHpConditionAsMet,
-      scheduleSettings: {
-        remainingSeconds: settings.remainingSeconds,
-        ultimateUses: settings.ultimateUses,
-        initialSkill1CooldownElapsedSeconds:
-          settings.skill1PreCastSeconds === null
-            ? null
-            : Math.max(0, Math.round(settings.skill1PreCastSeconds - settings.remainingSeconds)),
-        initialSkill2CooldownElapsedSeconds:
-          settings.skill2PreCastSeconds === null
-            ? null
-            : Math.max(0, Math.round(settings.skill2PreCastSeconds - settings.remainingSeconds)),
-      },
-    });
-    return {
-      character,
-      skillLevel: selectedSkillLevel,
-      stats: statResult,
-      damage,
-      remainingSeconds: settings.remainingSeconds,
-    };
-  };
-
   const runComparison = () => {
+    if (!data) return;
+
+    // Worker 會接管完整計算，避免兩側排程搜尋占用瀏覽器主執行緒。
+    setIsCalculating(true);
+    setCalculationError(null);
+    setResults({ left: null, right: null });
+
+    const worker = new Worker(
+      new URL("./specifiedComparison.worker.ts", import.meta.url),
+      { type: "module" },
+    );
+
+    worker.onmessage = (event: MessageEvent<
+      | { type: "result"; results: { left: SideResult; right: SideResult } }
+      | { type: "error"; message: string }
+    >) => {
+      worker.terminate();
+      setIsCalculating(false);
+      if (event.data.type === "result") {
+        setResults(event.data.results);
+      } else {
+        setCalculationError(event.data.message);
+      }
+    };
+
+    worker.onerror = () => {
+      worker.terminate();
+      setIsCalculating(false);
+      setCalculationError("計算工作執行失敗，請重新嘗試。");
+    };
+
     try {
-      setCalculationError(null);
-      setResults({
-        left: calculateSide(left, selectedEnemies),
-        right: calculateSide(right, selectedEnemies),
+      worker.postMessage({
+        characters,
+        strengthBaseData: data.strengthBaseData,
+        enemies: selectedEnemies,
+        sides: { left, right },
       });
     } catch (reason) {
-      setResults({ left: null, right: null });
+      worker.terminate();
+      setIsCalculating(false);
       setCalculationError(
-        reason instanceof Error ? reason.message : "計算失敗",
+        reason instanceof Error ? reason.message : "無法將計算資料傳送至背景工作程序。",
       );
     }
   };
@@ -1912,8 +1873,9 @@ export default function SpecifiedComparison() {
           type="button"
           className="strength-v2-calculate-button specified-start-button"
           onClick={runComparison}
+          disabled={isCalculating}
         >
-          開始比較
+          {isCalculating ? "計算中…" : "開始比較"}
         </button>
       </div>
 

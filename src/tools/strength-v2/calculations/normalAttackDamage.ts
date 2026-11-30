@@ -13,6 +13,9 @@ import type {
 
 import { calculateSkillDamage } from './damage'
 import { getEffectiveTalentNode } from './talent'
+import { calculatePanelDamageBonusPercent } from './damageBonuses'
+import type { RawTimedEffectV2 } from './effectTimelineV2'
+import { getEffectDamageModifiersV2 } from './effectDamageV2'
 import type { TalentNodeSelection } from '../types'
 import {
     calculateAttackBonusPercent,
@@ -48,8 +51,11 @@ export interface CharacterNormalAttackDamageInput {
     mode: StrengthCalculationMode
     environment: MaximumModeEnvironment
     activeEffects?: TimedEffect[]
+    /** 新版傷害效果原始歷史；有提供時優先使用新版解析結果。 */
+    damageEffectHistory?: RawTimedEffectV2[]
+    actionTime?: number
 
-    // 武器與掛件傷害加成，來源資料使用小數格式
+    // 武器傷害加成使用小數格式；掛件傷害特性使用百分點
     weaponDamageBonus?: number | null
     hangingTraitDamageBonus?: number | null
 
@@ -81,31 +87,19 @@ function getCharacterAttack(
     return null
 }
 
-// 將小數格式的傷害加成轉成百分比
+// 彙總面板傷害加成；掛件特性與突破特性已是百分點，只有武器使用小數格式。
 function getAdditionalDamageBonusPercent(
     weaponDamageBonus: number | null | undefined,
     hangingTraitDamageBonus: number | null | undefined,
     breakthroughTraitDamageBonus: number | null | undefined,
+    attributeBoost: number | null | undefined,
 ): number {
-    const weaponBonus =
-        typeof weaponDamageBonus === 'number' &&
-            Number.isFinite(weaponDamageBonus)
-            ? weaponDamageBonus
-            : 0
-
-    const hangingBonus =
-        typeof hangingTraitDamageBonus === 'number' &&
-            Number.isFinite(hangingTraitDamageBonus)
-            ? hangingTraitDamageBonus
-            : 0
-
-    const breakthroughBonus =
-        typeof breakthroughTraitDamageBonus === 'number' &&
-            Number.isFinite(breakthroughTraitDamageBonus)
-            ? breakthroughTraitDamageBonus
-            : 0
-
-    return (weaponBonus + hangingBonus) * 100 + breakthroughBonus
+    return calculatePanelDamageBonusPercent({
+        weaponDamageBonus,
+        hangingTraitDamageBonus,
+        breakthroughTraitDamageBonus,
+        attributeBoost,
+    });
 }
 
 // 建立沒有傷害數值的結果
@@ -138,6 +132,8 @@ export function calculateCharacterNormalAttackDamage(
         mode,
         environment,
         activeEffects = [],
+        damageEffectHistory,
+        actionTime = 0,
         weaponDamageBonus,
         hangingTraitDamageBonus,
         breakthroughTraitDamageBonus,
@@ -197,14 +193,34 @@ export function calculateCharacterNormalAttackDamage(
     }
 
     // 只在角色自帶增減益模式計算角色自身效果
-    const activeModifiers = getModifiersForEnemy(
-        convertTimedEffectsToModifiers(activeEffects),
-        enemy.id,
-    )
+    const useV2DamageEffects = damageEffectHistory !== undefined
+    const activeModifiers = useV2DamageEffects
+        ? []
+        : getModifiersForEnemy(
+            convertTimedEffectsToModifiers(activeEffects),
+            enemy.id,
+        )
 
     // 計算目前優先目標受到的敵方防禦降低倍率
+    // 未指定元素的通用「屬性抗性降低」暫時沿用舊版環境效果語意，避免在未確認前改變既有功能。
+    const genericResistanceModifiers = useV2DamageEffects
+        ? getModifiersForEnemy(
+            convertTimedEffectsToModifiers(activeEffects).filter(item => item.attribute === '屬性抗性'),
+            enemy.id,
+        )
+        : []
+    const genericResistanceHasIncrease = genericResistanceModifiers.some(item => item.action === 'increase')
+    const genericResistanceMultiplier = useV2DamageEffects
+        ? genericResistanceHasIncrease
+            ? null
+            : calculateEnemyAttributeResistanceReductionMultiplier(genericResistanceModifiers)
+        : 1
+    if (genericResistanceMultiplier === null) {
+        warnings.push('通用屬性抗性降低效果倍率尚未建立，暫未套用。')
+    }
+
     const enemyDefenseReductionModifiers =
-        (mode === 'selfEffects' || mode === 'maximum') && character.attackType
+        !useV2DamageEffects && (mode === 'selfEffects' || mode === 'maximum') && character.attackType
             ? getEnemyDefenseReductionModifiers(
                 activeModifiers,
                 character.attackType,
@@ -212,7 +228,7 @@ export function calculateCharacterNormalAttackDamage(
             : []
 
     const enemyDefenseReductionMultiplier =
-        (mode === 'selfEffects' || mode === 'maximum') && character.attackType
+        !useV2DamageEffects && (mode === 'selfEffects' || mode === 'maximum') && character.attackType
             ? calculateEnemyDefenseReductionMultiplier(
                 activeModifiers,
                 character.attackType,
@@ -237,7 +253,7 @@ export function calculateCharacterNormalAttackDamage(
     }
 
     const attackBonusPercent =
-        (mode === 'selfEffects' || mode === 'maximum') && character.attackType
+        !useV2DamageEffects && (mode === 'selfEffects' || mode === 'maximum') && character.attackType
             ? calculateAttackBonusPercent(
                 activeModifiers,
                 character.attackType,
@@ -245,20 +261,35 @@ export function calculateCharacterNormalAttackDamage(
             : 0
 
     const attributeDamageBonusPercent =
-        mode === 'selfEffects' || mode === 'maximum'
+        !useV2DamageEffects && (mode === 'selfEffects' || mode === 'maximum')
             ? calculateAttributeDamageBonusPercent(activeModifiers)
             : 0
 
     // 計算角色自身的暴擊率及暴擊傷害增減益
     const criticalRateBonusPercent =
-        (mode === 'selfEffects' || mode === 'maximum')
+        !useV2DamageEffects && (mode === 'selfEffects' || mode === 'maximum')
             ? calculateCriticalRateBonusPercent(activeModifiers)
             : 0
 
     const criticalDamageBonusPercent =
-        (mode === 'selfEffects' || mode === 'maximum')
+        !useV2DamageEffects && (mode === 'selfEffects' || mode === 'maximum')
             ? calculateCriticalDamageBonusPercent(activeModifiers)
             : 0
+
+    const v2EffectResult = useV2DamageEffects &&
+        (mode === 'selfEffects' || mode === 'maximum') &&
+        character.attackType
+        ? getEffectDamageModifiersV2({
+            history: damageEffectHistory ?? [],
+            time: actionTime,
+            characterId: character.id,
+            characterElement: character.element,
+            enemyIds: [enemy.id],
+            attackType: character.attackType,
+            enemyId: enemy.id,
+        })
+        : null
+    if (v2EffectResult) warnings.push(...v2EffectResult.warnings)
 
     // 彙總武器、掛件及角色滿突破特性傷害加成
     const additionalDamageBonusPercent =
@@ -266,6 +297,7 @@ export function calculateCharacterNormalAttackDamage(
             weaponDamageBonus,
             hangingTraitDamageBonus,
             breakthroughTraitDamageBonus,
+            stats.attributeBoost,
         )
 
     // 普通攻擊固定攻擊第一隻敵人
@@ -279,14 +311,17 @@ export function calculateCharacterNormalAttackDamage(
         elementRelation,
         mode,
         environment,
-        attackBonusPercent,
-        attributeDamageBonusPercent,
+        attackBonusPercent: v2EffectResult?.modifiers?.attackBonusPercent ?? attackBonusPercent,
+        attributeDamageBonusPercent: v2EffectResult?.modifiers?.elementDamageBonusPercent ?? attributeDamageBonusPercent,
         additionalDamageBonusPercent: additionalDamageBonusPercent,
-        criticalRateBonusPercent,
-        criticalDamageBonusPercent,
-        enemyDefenseReductionMultiplier:
-            (enemyDefenseReductionMultiplier ?? 1) *
-            (enemyAttributeResistanceReductionMultiplier ?? 1),
+        criticalRateBonusPercent: v2EffectResult?.modifiers?.criticalRateBonusPercent ?? criticalRateBonusPercent,
+        criticalDamageBonusPercent: v2EffectResult?.modifiers?.criticalDamageBonusPercent ?? criticalDamageBonusPercent,
+        enemyDefenseReductionMultiplier: v2EffectResult
+            ? (v2EffectResult.modifiers?.enemyDefenseReductionMultiplier ?? 1) *
+              (v2EffectResult.modifiers?.enemyElementResistanceReductionMultiplier ?? 1) *
+              (genericResistanceMultiplier ?? 1)
+            : (enemyDefenseReductionMultiplier ?? 1) *
+              (enemyAttributeResistanceReductionMultiplier ?? 1),
     })
 
     warnings.push(...damage.warnings)
