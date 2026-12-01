@@ -49,6 +49,18 @@ export function getCachedMonsterData(): MonsterData[] | null {
             return null;
         }
 
+        // 舊版快取只有單一「防禦類型」，不可拿來渲染新版雙防禦欄位。
+        const hasCurrentDefenseSchema = parsed.data.every(
+            (monster: Partial<MonsterData>) =>
+                monster &&
+                typeof monster.physicalDefenseType === "object" &&
+                typeof monster.magicDefenseType === "object",
+        );
+
+        if (!hasCurrentDefenseSchema) {
+            return null;
+        }
+
         memoryCache = parsed.data as MonsterData[];
         memoryCacheVersion =
             typeof parsed.version === "string" ? parsed.version : null;
@@ -238,10 +250,14 @@ export async function fetchMonsterData(): Promise<MonsterData[]> {
                 id: row["敵人ID"],
                 name,
                 monsterType: (row["敵人類型"] || "") as MonsterType | "",
-                defenseType: createField(
-                    row["防禦類型"],
+                physicalDefenseType: createField(
+                    row["物理防禦類型"],
                     row["防禦可信度"]
-                ) as MonsterData["defenseType"],
+                ) as MonsterData["physicalDefenseType"],
+                magicDefenseType: createField(
+                    row["魔法防禦類型"],
+                    row["防禦可信度"]
+                ) as MonsterData["magicDefenseType"],
                 notes: row["敵人備註"],
                 skills: skillsByMonster.get(name) ?? [],
             };

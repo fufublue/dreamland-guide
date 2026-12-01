@@ -289,49 +289,85 @@ function getCanonicalAspect(aspect: EffectAspect, element: DamageElement | null)
     }
 }
 
+export interface DamageHistoryCompactionDiagnostics {
+    fastPathHits: number;
+    cacheHits: number;
+    cacheMisses: number;
+    cacheKeyBuildMs: number;
+    resolveCalls: number;
+}
+
 export function compactDamageEffectHistoryForDamageV2(
     records: RawTimedEffectV2[],
     options: Omit<ResolveEffectOptionsV2, 'time'> & { time: number },
+    diagnostics?: DamageHistoryCompactionDiagnostics,
 ): RawTimedEffectV2[] {
-    if (records.length === 0 || !Number.isFinite(options.time)) return records;
+    if (records.length === 0 || !Number.isFinite(options.time)) {
+        if (diagnostics) diagnostics.fastPathHits += 1;
+        return records;
+    }
     if (records.length === 1 && records[0].appliedAt <= options.time && records[0].expiresAt >= options.time) {
+        if (diagnostics) diagnostics.fastPathHits += 1;
         return records;
     }
 
+    // 單次掃描完成快速路徑判斷，不建立暫存 filter 陣列，也不先建立 JSON 快取鍵。
+    let hasSelf = false;
+    let hasAlly = false;
+    let hasCurrentRecords = false;
+    let hasFutureRecords = false;
+    let allCurrentRecordsAreCompacted = true;
+    for (const record of records) {
+        if (record.effect.targetSide === 'self') hasSelf = true;
+        if (record.effect.targetSide === 'ally') hasAlly = true;
+        if (record.appliedAt > options.time) {
+            hasFutureRecords = true;
+        } else {
+            hasCurrentRecords = true;
+            if (!record.effect.id.startsWith('compacted-') || record.expiresAt < options.time) {
+                allCurrentRecordsAreCompacted = false;
+            }
+        }
+    }
+    if (hasSelf && hasAlly) {
+        if (diagnostics) diagnostics.fastPathHits += 1;
+        return records;
+    }
+
+    // 已經是本函式產生的目標專屬紀錄，且目前仍有效時，不必建立快取鍵或重複解析。
+    // 全部都是未來紀錄時也不需現在整理；等效果到達後再處理。
+    if (!hasCurrentRecords || allCurrentRecordsAreCompacted) {
+        if (diagnostics) diagnostics.fastPathHits += 1;
+        return records;
+    }
+
+    const cacheKeyStartedAt = diagnostics ? performance.now() : 0;
     const cacheKey = JSON.stringify([
         options.time,
         options.characterId,
         options.characterElement,
         options.enemyIds,
     ]);
+    if (diagnostics) diagnostics.cacheKeyBuildMs += performance.now() - cacheKeyStartedAt;
+
     let historyCache = compactedDamageHistoryCache.get(records);
     if (!historyCache) {
         historyCache = new Map<string, RawTimedEffectV2[]>();
         compactedDamageHistoryCache.set(records, historyCache);
     }
     const cached = historyCache.get(cacheKey);
-    if (cached) return cached;
-
-    const hasSelf = records.some(record => record.effect.targetSide === 'self');
-    const hasAlly = records.some(record => record.effect.targetSide === 'ally');
-    if (hasSelf && hasAlly) {
-        historyCache.set(cacheKey, records);
-        return records;
+    if (cached) {
+        if (diagnostics) diagnostics.cacheHits += 1;
+        return cached;
     }
+    if (diagnostics) diagnostics.cacheMisses += 1;
 
     const futureRecords = records.filter(record => record.appliedAt > options.time);
-    const currentRecords = futureRecords.length > 0
+    const currentRecords = hasFutureRecords
         ? records.filter(record => record.appliedAt <= options.time)
         : records;
 
-    // 已經是本函式產生的目標專屬紀錄，且目前仍有效時，不必重複解析。
-    // 一旦有新原始效果加入或舊紀錄到期，便會回到下方重新整理。
-    if (currentRecords.length === 0 || currentRecords.every(record =>
-        record.effect.id.startsWith('compacted-') && record.expiresAt >= options.time
-    )) {
-        return records;
-    }
-
+    if (diagnostics) diagnostics.resolveCalls += 1;
     const resolved = resolveEffectsForDamageV2(currentRecords, options);
     if (resolved.warnings.length > 0) {
         historyCache.set(cacheKey, records);

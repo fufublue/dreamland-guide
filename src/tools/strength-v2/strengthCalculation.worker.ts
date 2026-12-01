@@ -34,7 +34,6 @@ type CalculationSnapshot = {
   ultimateUses: number | null;
   environmentEffects: MaximumModeEnvironment;
   enemySelections: EnemySelectionItem[];
-  preferredSequencesByCharacter?: Record<string, import("./calculations/skillSchedule").ScheduledSkillKey[][]>;
 };
 
 type CalculationRequest = {
@@ -70,6 +69,25 @@ type WorkerResponse =
       environmentApplicationMs: number;
       historyRecordsSeen: number;
       maxHistoryRecords: number;
+      historyCompactionMs: number;
+      historyCompactionCalls: number;
+      historyCompactionFastPathHits: number;
+      historyCompactionCacheHits: number;
+      historyCompactionCacheMisses: number;
+      historyCompactionCacheKeyBuildMs: number;
+      historyCompactionResolveCalls: number;
+      effectStateKeyBuildMs: number;
+      memoStateKeyBuildMs: number;
+      memoLookupMs: number;
+      candidateGenerationMs: number;
+      scheduledSkillResultCalculations: number;
+      scheduledNormalAttackCalculations: number;
+      healingResultReuses: number;
+      healingFallbackCalculations: number;
+      damageCacheHits: number;
+      damageCacheMisses: number;
+      healingCacheHits: number;
+      healingCacheMisses: number;
       depthStats: string;
     }
   | { type: "character-error"; characterName: string; message: string }
@@ -149,7 +167,6 @@ workerScope.onmessage = (event) => {
         scheduleSettings: {
           remainingSeconds: snapshot.remainingSeconds,
           ultimateUses: snapshot.ultimateUses,
-          preferredSequences: snapshot.preferredSequencesByCharacter?.[character.id] ?? [],
           onSearchProgress: (progress) => {
             workerScope.postMessage({
               type: "schedule-progress",

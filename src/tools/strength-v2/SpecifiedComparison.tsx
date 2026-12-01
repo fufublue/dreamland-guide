@@ -1505,7 +1505,8 @@ export default function SpecifiedComparison() {
         id: monster.id,
         name: monster.name,
         kind: monster.kind,
-        defenseType: monster.defenseType,
+        physicalDefenseType: monster.physicalDefenseType,
+        magicDefenseType: monster.magicDefenseType,
         maxHp: monster.maxHp,
       })),
     [data],
@@ -1813,8 +1814,8 @@ export default function SpecifiedComparison() {
                     <strong>{getEnemyKindLabel(enemy.kind)}</strong>
                   </div>
                   <div className="strength-v2-result-stat">
-                    <span>防禦類型</span>
-                    <strong>{enemy.defenseType}</strong>
+                    <span>物理／魔法防禦</span>
+                    <strong>{enemy.physicalDefenseType}／{enemy.magicDefenseType}</strong>
                   </div>
                   <div className="strength-v2-result-stat">
                     <span>HP 上限</span>

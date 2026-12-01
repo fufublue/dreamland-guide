@@ -1,19 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { loadStrengthData } from "./data/loadStrengthData";
 import { loadTaiwanReleasedCharacterNames } from "./data/taiwanCharacterFilter";
 import { DEFAULT_CHARACTER_FILTERS, DEFAULT_ENVIRONMENT } from "./settings";
 import { calculateCharacterStats } from "./calculations/characterStats";
 import { calculateCharacterDamage } from "./calculations/characterDamage";
-import {
-  deleteStoredStrategy,
-  exportStrategyLibraryJson,
-  importStrategyLibraryJson,
-  getPreferredSequences,
-  learnCharacterStrategy,
-  loadStrategyLibrary,
-  resetStoredStrategyValidation,
-  validateStoredStrategy,
-} from "./calculations/strategyLibrary";
 import type { EngineCharacter } from "../../engine/types/character";
 import type {
   CharacterFilterSettings,
@@ -66,6 +56,25 @@ type CalculationWorkerResponse =
       environmentApplicationMs: number;
       historyRecordsSeen: number;
       maxHistoryRecords: number;
+      historyCompactionMs: number;
+      historyCompactionCalls: number;
+      historyCompactionFastPathHits: number;
+      historyCompactionCacheHits: number;
+      historyCompactionCacheMisses: number;
+      historyCompactionCacheKeyBuildMs: number;
+      historyCompactionResolveCalls: number;
+      effectStateKeyBuildMs: number;
+      memoStateKeyBuildMs: number;
+      memoLookupMs: number;
+      candidateGenerationMs: number;
+      scheduledSkillResultCalculations: number;
+      scheduledNormalAttackCalculations: number;
+      healingResultReuses: number;
+      healingFallbackCalculations: number;
+      damageCacheHits: number;
+      damageCacheMisses: number;
+      healingCacheHits: number;
+      healingCacheMisses: number;
       depthStats: string;
     }
   | { type: "character-error"; characterName: string; message: string }
@@ -223,26 +232,7 @@ type CalculationSnapshot = {
   environmentEffects: MaximumModeEnvironment;
 
   enemySelections: EnemySelectionItem[];
-  preferredSequencesByCharacter?: Record<string, import("./calculations/skillSchedule").ScheduledSkillKey[][]>;
 };
-
-/** 只要會改變戰鬥結果的設定不同，就視為不同策略適用條件。 */
-function createStrategyConditionKey(snapshot: CalculationSnapshot): string {
-  return JSON.stringify({
-    calculationMode: snapshot.calculationMode,
-    skillLevel: snapshot.skillLevel,
-    talentNode: snapshot.talentNode,
-    weaponQuality: snapshot.weaponQuality,
-    accessoryQuality: snapshot.accessoryQuality,
-    hangingTraitDamageBonus: snapshot.hangingTraitDamageBonus,
-    autoApplyWandEffects: snapshot.autoApplyWandEffects,
-    treatSelfHpConditionAsMet: snapshot.treatSelfHpConditionAsMet,
-    remainingSeconds: snapshot.remainingSeconds,
-    ultimateUses: snapshot.ultimateUses,
-    environmentEffects: snapshot.environmentEffects,
-    enemySelections: snapshot.enemySelections,
-  });
-}
 
 const CALCULATION_MODES: {
   value: CalculationMode;
@@ -269,16 +259,6 @@ const CALCULATION_MODES: {
 const TALENT_NODE_OPTIONS = Array.from({ length: 14 }, (_, index) => index + 4);
 
 export default function StrengthCalculatorV2() {
-  const [strategyLibraryRevision, setStrategyLibraryRevision] = useState(0);
-  const [showStrategyLibrary, setShowStrategyLibrary] = useState(false);
-  // A/B 效能測試：關閉時只停用策略排序提示，不刪除策略資料，也不停止策略學習。
-  const [useStrategySearchHints, setUseStrategySearchHints] = useState(true);
-  const strategyBackupInputRef = useRef<HTMLInputElement>(null);
-  const [strategyBackupMessage, setStrategyBackupMessage] = useState<string | null>(null);
-  const strategyLibrary = useMemo(
-    () => loadStrategyLibrary(),
-    [strategyLibraryRevision],
-  );
   const [data, setData] = useState<StrengthData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -400,6 +380,25 @@ export default function StrengthCalculatorV2() {
       environmentApplicationMs: 0,
       historyRecordsSeen: 0,
       maxHistoryRecords: 0,
+      historyCompactionMs: 0,
+      historyCompactionCalls: 0,
+      historyCompactionFastPathHits: 0,
+      historyCompactionCacheHits: 0,
+      historyCompactionCacheMisses: 0,
+      historyCompactionCacheKeyBuildMs: 0,
+      historyCompactionResolveCalls: 0,
+      effectStateKeyBuildMs: 0,
+      memoStateKeyBuildMs: 0,
+      memoLookupMs: 0,
+      candidateGenerationMs: 0,
+      scheduledSkillResultCalculations: 0,
+      scheduledNormalAttackCalculations: 0,
+      healingResultReuses: 0,
+      healingFallbackCalculations: 0,
+      damageCacheHits: 0,
+      damageCacheMisses: 0,
+      healingCacheHits: 0,
+      healingCacheMisses: 0,
     depthStats: "",
   });
   const [calculationWorkerErrors, setCalculationWorkerErrors] = useState<
@@ -561,8 +560,29 @@ export default function StrengthCalculatorV2() {
       effectApplicationMs: 0,
       actionTimeCalculationMs: 0,
       finalAggregationMs: 0,
+      branchProcessingMs: 0,
+      environmentApplicationMs: 0,
       historyRecordsSeen: 0,
       maxHistoryRecords: 0,
+      historyCompactionMs: 0,
+      historyCompactionCalls: 0,
+      historyCompactionFastPathHits: 0,
+      historyCompactionCacheHits: 0,
+      historyCompactionCacheMisses: 0,
+      historyCompactionCacheKeyBuildMs: 0,
+      historyCompactionResolveCalls: 0,
+      effectStateKeyBuildMs: 0,
+      memoStateKeyBuildMs: 0,
+      memoLookupMs: 0,
+      candidateGenerationMs: 0,
+      scheduledSkillResultCalculations: 0,
+      scheduledNormalAttackCalculations: 0,
+      healingResultReuses: 0,
+      healingFallbackCalculations: 0,
+      damageCacheHits: 0,
+      damageCacheMisses: 0,
+      healingCacheHits: 0,
+      healingCacheMisses: 0,
       depthStats: "",
     });
     setIsCalculating(true);
@@ -571,26 +591,6 @@ export default function StrengthCalculatorV2() {
       const message = event.data;
 
       if (message.type === "results") {
-        // 將本批模擬得到的代表排程保存為「已觀察」策略。
-        // 這只是搜尋引導資料，不代表該路線已被證明是最佳解。
-        for (const item of message.results) {
-          const schedule = item.damage.schedule;
-          if (!schedule?.actions?.length) continue;
-          learnCharacterStrategy({
-            characterId: item.character.id,
-            characterName: item.character.name,
-            actionSequence: schedule.actions.map((action) => action.skillKey),
-            damage: schedule.totalDamage,
-            context: {
-              mode: calculationSnapshot.calculationMode,
-              remainingSeconds: calculationSnapshot.remainingSeconds,
-              ultimateUses: calculationSnapshot.ultimateUses,
-              conditionKey: createStrategyConditionKey(calculationSnapshot),
-            },
-          });
-        }
-        setStrategyLibraryRevision((revision) => revision + 1);
-
         setCalculatedCharacters((previous) => [
           ...previous,
           ...message.results,
@@ -615,6 +615,25 @@ export default function StrengthCalculatorV2() {
           environmentApplicationMs: 0,
           historyRecordsSeen: 0,
           maxHistoryRecords: 0,
+          historyCompactionMs: 0,
+          historyCompactionCalls: 0,
+          historyCompactionFastPathHits: 0,
+          historyCompactionCacheHits: 0,
+          historyCompactionCacheMisses: 0,
+          historyCompactionCacheKeyBuildMs: 0,
+          historyCompactionResolveCalls: 0,
+          effectStateKeyBuildMs: 0,
+          memoStateKeyBuildMs: 0,
+          memoLookupMs: 0,
+          candidateGenerationMs: 0,
+          scheduledSkillResultCalculations: 0,
+          scheduledNormalAttackCalculations: 0,
+          healingResultReuses: 0,
+          healingFallbackCalculations: 0,
+          damageCacheHits: 0,
+          damageCacheMisses: 0,
+          healingCacheHits: 0,
+          healingCacheMisses: 0,
           depthStats: "",
         }));
       } else if (message.type === "progress") {
@@ -641,6 +660,25 @@ export default function StrengthCalculatorV2() {
           environmentApplicationMs: message.environmentApplicationMs,
           historyRecordsSeen: message.historyRecordsSeen,
           maxHistoryRecords: message.maxHistoryRecords,
+          historyCompactionMs: message.historyCompactionMs,
+          historyCompactionCalls: message.historyCompactionCalls,
+          historyCompactionFastPathHits: message.historyCompactionFastPathHits,
+          historyCompactionCacheHits: message.historyCompactionCacheHits,
+          historyCompactionCacheMisses: message.historyCompactionCacheMisses,
+          historyCompactionCacheKeyBuildMs: message.historyCompactionCacheKeyBuildMs,
+          historyCompactionResolveCalls: message.historyCompactionResolveCalls,
+          effectStateKeyBuildMs: message.effectStateKeyBuildMs,
+          memoStateKeyBuildMs: message.memoStateKeyBuildMs,
+          memoLookupMs: message.memoLookupMs,
+          candidateGenerationMs: message.candidateGenerationMs,
+          scheduledSkillResultCalculations: message.scheduledSkillResultCalculations,
+          scheduledNormalAttackCalculations: message.scheduledNormalAttackCalculations,
+          healingResultReuses: message.healingResultReuses,
+          healingFallbackCalculations: message.healingFallbackCalculations,
+          damageCacheHits: message.damageCacheHits,
+          damageCacheMisses: message.damageCacheMisses,
+          healingCacheHits: message.healingCacheHits,
+          healingCacheMisses: message.healingCacheMisses,
           depthStats: message.depthStats,
         }));
       } else if (message.type === "character-error") {
@@ -2371,7 +2409,8 @@ export default function StrengthCalculatorV2() {
                                       id: selectedMonster.id,
                                       name: selectedMonster.name,
                                       kind: selectedMonster.kind,
-                                      defenseType: selectedMonster.defenseType,
+                                      physicalDefenseType: selectedMonster.physicalDefenseType,
+                                      magicDefenseType: selectedMonster.magicDefenseType,
                                       maxHp: selectedMonster.maxHp,
                                     }
                                   : null,
@@ -2399,8 +2438,8 @@ export default function StrengthCalculatorV2() {
                     </div>
 
                     <div className="strength-v2-result-stat">
-                      <span>防禦類型</span>
-                      <strong>{item.enemy.defenseType}</strong>
+                      <span>物理／魔法防禦</span>
+                      <strong>{item.enemy.physicalDefenseType}／{item.enemy.magicDefenseType}</strong>
                     </div>
 
                     <div className="strength-v2-result-stat">
@@ -2479,41 +2518,6 @@ export default function StrengthCalculatorV2() {
                       ...item,
                       enemy: item.enemy ? { ...item.enemy } : null,
                     })),
-                    preferredSequencesByCharacter: useStrategySearchHints
-                      ? Object.fromEntries(
-                      filteredCharacters.map((character) => [
-                        character.id,
-                        getPreferredSequences(loadStrategyLibrary(), character.id, {
-                          mode: calculationMode,
-                          remainingSeconds,
-                          ultimateUses,
-                          conditionKey: createStrategyConditionKey({
-                            filters: {
-                              rarity: [...filters.rarity],
-                              element: [...filters.element],
-                              characterClass: [...filters.characterClass],
-                              attackType: [...filters.attackType],
-                            },
-                            calculationMode,
-                            skillLevel,
-                            talentNode,
-                            weaponQuality,
-                            accessoryQuality,
-                            hangingTraitDamageBonus,
-                            autoApplyWandEffects,
-                            treatSelfHpConditionAsMet,
-                            remainingSeconds,
-                            ultimateUses,
-                            environmentEffects: { ...environmentEffects },
-                            enemySelections: enemySelections.map((item) => ({
-                              ...item,
-                              enemy: item.enemy ? { ...item.enemy } : null,
-                            })),
-                          }),
-                        }),
-                      ]),
-                    )
-                      : {},
                   });
 
                   setHasCalculated(true);
@@ -2523,148 +2527,12 @@ export default function StrengthCalculatorV2() {
               </button>
             </div>
 
-            <div className="strength-v2-setting-group" style={{ marginTop: 16 }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                <div>
-                  <h3 style={{ marginBottom: 4 }}>策略庫管理</h3>
-                  <p className="strength-v2-muted" style={{ margin: 0 }}>
-                    已保存 {strategyLibrary.strategies.length} 條路線；「已驗證」代表你已人工確認，不代表已數學證明為最佳解。
-                  </p>
-                  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 8, cursor: "pointer" }}>
-                    <input
-                      type="checkbox"
-                      checked={useStrategySearchHints}
-                      onChange={(event) => setUseStrategySearchHints(event.currentTarget.checked)}
-                    />
-                    使用策略搜尋提示（效能 A/B 測試開關）
-                  </label>
-                  <p className="strength-v2-muted" style={{ margin: "4px 0 0" }}>
-                    關閉只會停用搜尋排序提示，不會刪除策略或停止自動學習；重新計算後才會套用。
-                  </p>
-                </div>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <button type="button" onClick={() => {
-                    const content = exportStrategyLibraryJson();
-                    const blob = new Blob([content], { type: "application/json;charset=utf-8" });
-                    const url = URL.createObjectURL(blob);
-                    const anchor = document.createElement("a");
-                    anchor.href = url;
-                    anchor.download = `夢樂園策略庫備份_${new Date().toISOString().slice(0, 10)}.json`;
-                    document.body.appendChild(anchor);
-                    anchor.click();
-                    anchor.remove();
-                    URL.revokeObjectURL(url);
-                    setStrategyBackupMessage("策略備份已匯出。");
-                  }}>匯出備份</button>
-                  <button type="button" onClick={() => strategyBackupInputRef.current?.click()}>匯入備份</button>
-                  <input
-                    ref={strategyBackupInputRef}
-                    type="file"
-                    accept=".json,application/json"
-                    style={{ display: "none" }}
-                    onChange={async (event) => {
-                      const file = event.currentTarget.files?.[0];
-                      event.currentTarget.value = "";
-                      if (!file) return;
-                      try {
-                        const raw = await file.text();
-                        const mode = window.confirm(`要合併備份與目前策略嗎？
-
-按「確定」＝合併（保留目前策略）
-按「取消」＝取代（以備份內容覆蓋目前策略）`);
-                        if (!mode && !window.confirm("取代會覆蓋目前策略庫，建議先匯出備份。確定要取代嗎？")) return;
-                        const result = importStrategyLibraryJson(raw, mode ? "merge" : "replace");
-                        setStrategyLibraryRevision((revision) => revision + 1);
-                        setStrategyBackupMessage(`匯入完成：新增 ${result.added} 條、更新 ${result.updated} 條，目前共 ${result.total} 條策略。`);
-                      } catch (error) {
-                        setStrategyBackupMessage(error instanceof Error ? `匯入失敗：${error.message}` : "匯入失敗：備份檔無法讀取。");
-                      }
-                    }}
-                  />
-                  <button type="button" onClick={() => setShowStrategyLibrary((value) => !value)}>
-                    {showStrategyLibrary ? "收起策略" : "管理策略"}
-                  </button>
-                </div>
-              </div>
-
-              {strategyBackupMessage && (
-                <p className="strength-v2-muted" role="status" style={{ margin: "8px 0 0" }}>{strategyBackupMessage}</p>
-              )}
-
-              {showStrategyLibrary && (
-                <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-                  {strategyLibrary.strategies.length === 0 && (
-                    <p className="strength-v2-muted">目前尚無保存的角色策略。完成角色模擬後會自動累積觀察路線。</p>
-                  )}
-                  {strategyLibrary.strategies
-                    .slice()
-                    .sort((a, b) => b.updatedAt - a.updatedAt)
-                    .map((strategy) => (
-                      <div key={strategy.id} style={{ border: "1px solid var(--border-color, #ddd)", borderRadius: 8, padding: 12 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
-                          <div style={{ minWidth: 0, flex: "1 1 240px" }}>
-                            <strong>{strategy.label}</strong>
-                            <div className="strength-v2-muted" style={{ marginTop: 4 }}>
-                              {strategy.confidence === "validated" ? "已驗證（人工標記）" : "已觀察"}・樣本 {strategy.sampleCount} 次・最高觀察傷害 {strategy.bestDamage === null ? "—" : Math.round(strategy.bestDamage).toLocaleString()}
-                            </div>
-                            <div className="strength-v2-muted" style={{ marginTop: 4 }}>
-                              路線：{strategy.actionSequence.join(" → ")}
-                            </div>
-                            {strategy.validationNote && (
-                              <div className="strength-v2-muted" style={{ marginTop: 4 }}>驗證備註：{strategy.validationNote}</div>
-                            )}
-                          </div>
-                          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                            {strategy.confidence === "validated" ? (
-                              <button type="button" onClick={() => { resetStoredStrategyValidation(strategy.id); setStrategyLibraryRevision((revision) => revision + 1); }}>退回觀察</button>
-                            ) : (
-                              <button type="button" onClick={() => {
-                                const note = window.prompt("請輸入驗證依據（例如：已在相同條件下重複測試）", "");
-                                if (note === null) return;
-                                validateStoredStrategy(strategy.id, note);
-                                setStrategyLibraryRevision((revision) => revision + 1);
-                              }}>標記已驗證</button>
-                            )}
-                            <button type="button" onClick={() => {
-                              if (!window.confirm("確定刪除此策略？刪除後無法復原。")) return;
-                              deleteStoredStrategy(strategy.id);
-                              setStrategyLibraryRevision((revision) => revision + 1);
-                            }}>刪除</button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                </div>
-              )}
-            </div>
-
             {isCalculating && (
               <p className="strength-v2-calculation-progress" role="status">
-                正在背景計算：{calculationProgress.currentCharacterName || "準備中"}
-                （已完成 {calculationProgress.completed}／{calculationProgress.total}）
-                {calculationProgress.searchCalls > 0 && (
-                  <>
-                    <br />排程搜尋：{calculationProgress.searchCalls.toLocaleString()} 個狀態，
-                    快取命中 {calculationProgress.memoHits.toLocaleString()} 次，
-                    分支轉移 {calculationProgress.transitionCount.toLocaleString()} 次
-                    （{(calculationProgress.elapsedMs / 1000).toFixed(1)} 秒）
-                    <br />耗時拆分：狀態鍵 {calculationProgress.keyBuildMs.toFixed(1)} ms、
-                    傷害／治療回呼 {calculationProgress.damageCalculationMs.toFixed(1)} ms、
-                    效果套用 {calculationProgress.effectApplicationMs.toFixed(1)} ms、
-                    行動時間 {calculationProgress.actionTimeCalculationMs.toFixed(1)} ms、
-                    分支處理 {calculationProgress.branchProcessingMs.toFixed(1)} ms、
-                    環境效果 {calculationProgress.environmentApplicationMs.toFixed(1)} ms、
-                    最終彙總 {calculationProgress.finalAggregationMs.toFixed(1)} ms、
-                    其他流程 {Math.max(0, calculationProgress.elapsedMs - calculationProgress.keyBuildMs - calculationProgress.damageCalculationMs - calculationProgress.effectApplicationMs - calculationProgress.actionTimeCalculationMs - calculationProgress.branchProcessingMs - calculationProgress.environmentApplicationMs - calculationProgress.finalAggregationMs).toFixed(1)} ms
-                    <br />效果歷史紀錄：累計讀取 {calculationProgress.historyRecordsSeen.toLocaleString()} 筆，
-                    單一狀態最多 {calculationProgress.maxHistoryRecords.toLocaleString()} 筆
-                    {calculationProgress.depthStats && (
-                      <>
-                        <br />行動深度拆分：{calculationProgress.depthStats}
-                      </>
-                    )}
-                  </>
-                )}
+                正在背景計算：
+                {calculationProgress.currentCharacterName || "準備中"}
+                （已完成 {calculationProgress.completed}／
+                {calculationProgress.total}）
               </p>
             )}
 

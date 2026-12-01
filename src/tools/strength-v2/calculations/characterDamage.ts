@@ -74,7 +74,6 @@ export interface CharacterDamageInput {
     scheduleSettings?: {
         remainingSeconds: number
         ultimateUses: number | null
-        preferredSequences?: import("./skillSchedule").ScheduledSkillKey[][]
         onSearchProgress?: (progress: {
             searchCalls: number;
             memoHits: number;
@@ -90,6 +89,25 @@ export interface CharacterDamageInput {
             environmentApplicationMs: number;
             historyRecordsSeen: number;
             maxHistoryRecords: number;
+            historyCompactionMs: number;
+            historyCompactionCalls: number;
+            historyCompactionFastPathHits: number;
+            historyCompactionCacheHits: number;
+            historyCompactionCacheMisses: number;
+            historyCompactionCacheKeyBuildMs: number;
+            historyCompactionResolveCalls: number;
+            effectStateKeyBuildMs: number;
+            memoStateKeyBuildMs: number;
+            memoLookupMs: number;
+            candidateGenerationMs: number;
+            scheduledSkillResultCalculations: number;
+            scheduledNormalAttackCalculations: number;
+            healingResultReuses: number;
+            healingFallbackCalculations: number;
+            damageCacheHits: number;
+            damageCacheMisses: number;
+            healingCacheHits: number;
+            healingCacheMisses: number;
         depthStats: string;
         }) => void
         initialSkill1CooldownElapsedSeconds?: number | null
@@ -192,7 +210,6 @@ export function calculateCharacterDamage(
     if (scheduleSettings) {
         schedule = createCharacterSkillSchedule({
             onSearchProgress: scheduleSettings.onSearchProgress,
-            preferredSequences: scheduleSettings.preferredSequences,
             character,
 
             normalAttackLevel,
@@ -213,6 +230,13 @@ export function calculateCharacterDamage(
 
             ultimateUses:
                 scheduleSettings.ultimateUses,
+
+            // 指定比較模式的預先施放冷卻，必須傳入排程器，
+            // 否則第三波開始時會誤把預先施放的技能視為可立即使用。
+            initialSkill1CooldownElapsedSeconds:
+                scheduleSettings.initialSkill1CooldownElapsedSeconds,
+            initialSkill2CooldownElapsedSeconds:
+                scheduleSettings.initialSkill2CooldownElapsedSeconds,
 
             weaponDamageBonus,
             hangingTraitDamageBonus,

@@ -13,11 +13,11 @@ import type {
     MonsterField,
     MonsterSkill,
     MonsterType,
-    DefenseType,
+    DefenseLevel,
 } from "./monsterTypes";
 
 type MonsterTypeFilter = "all" | MonsterType;
-type DefenseFilter = "all" | DefenseType;
+type DefenseFilter = "all" | DefenseLevel;
 
 const confidenceLabels = {
     tested: "實測確認",
@@ -168,9 +168,13 @@ function MonsterDetail({
                         </span>
 
                         <span className="monster-info-tag monster-defense-tag">
-                            {getFieldValue(monster.defenseType)}
-                            {" · "}
-                            {confidenceLabels[monster.defenseType.confidence]}
+                            物理防禦：{getFieldValue(monster.physicalDefenseType)}
+                        </span>
+                        <span className="monster-info-tag monster-defense-tag">
+                            魔法防禦：{getFieldValue(monster.magicDefenseType)}
+                        </span>
+                        <span className="monster-info-tag monster-defense-tag">
+                            {confidenceLabels[monster.physicalDefenseType.confidence]}
                         </span>
                     </div>
                 </div>
@@ -221,7 +225,9 @@ export default function MonsterDatabasePage() {
     const [typeFilter, setTypeFilter] =
         useState<MonsterTypeFilter>("all");
 
-    const [defenseFilter, setDefenseFilter] =
+    const [physicalDefenseFilter, setPhysicalDefenseFilter] =
+        useState<DefenseFilter>("all");
+    const [magicDefenseFilter, setMagicDefenseFilter] =
         useState<DefenseFilter>("all");
 
     const [selectedMonsterId, setSelectedMonsterId] =
@@ -289,13 +295,16 @@ export default function MonsterDatabasePage() {
                 typeFilter === "all" ||
                 monster.monsterType === typeFilter;
 
-            const matchesDefense =
-                defenseFilter === "all" ||
-                monster.defenseType.value === defenseFilter;
+            const matchesPhysicalDefense =
+                physicalDefenseFilter === "all" ||
+                monster.physicalDefenseType.value === physicalDefenseFilter;
+            const matchesMagicDefense =
+                magicDefenseFilter === "all" ||
+                monster.magicDefenseType.value === magicDefenseFilter;
 
-            return matchesName && matchesType && matchesDefense;
+            return matchesName && matchesType && matchesPhysicalDefense && matchesMagicDefense;
         });
-    }, [monsterData, searchText, typeFilter, defenseFilter]);
+    }, [monsterData, searchText, typeFilter, physicalDefenseFilter, magicDefenseFilter]);
 
     const selectedMonster =
         filteredMonsters.find(
@@ -307,7 +316,7 @@ export default function MonsterDatabasePage() {
             <PageHeader
                 icon={<Icon name="monster-database.svg" />}
                 title="敵人角色資料"
-                description="查詢敵人類型、防禦類型及技能效果。"
+                description="查詢敵人類型、物理與魔法防禦程度及技能效果。"
                 size="large"
                 as="h1"
             />
@@ -365,33 +374,29 @@ export default function MonsterDatabasePage() {
                             </div>
                         </div>
 
-                        {/* 防禦類型 */}
+                        {/* 物理防禦程度 */}
                         <div className="monster-filter-section">
-                            <h3 className="monster-filter-title">
-                                防禦類型
-                            </h3>
-
+                            <h3 className="monster-filter-title">物理防禦</h3>
                             <div className="monster-filter-group">
-                                {(
-                                    [
-                                        "all",
-                                        "弱物",
-                                        "弱魔",
-                                        "物魔雙弱",
-                                        "物魔雙高",
-                                        "無弱點",
-                                    ] as const
-                                ).map((defense) => (
-                                    <button
-                                        key={defense}
-                                        type="button"
-                                        className={`monster-filter-button ${defenseFilter === defense ? "active" : ""
-                                            }`}
-                                        onClick={() => setDefenseFilter(defense)}
-                                    >
-                                        {defense === "all"
-                                            ? "全部"
-                                            : defense}
+                                {(["all", "低", "平均", "高"] as const).map((level) => (
+                                    <button key={level} type="button"
+                                        className={`monster-filter-button ${physicalDefenseFilter === level ? "active" : ""}`}
+                                        onClick={() => setPhysicalDefenseFilter(level)}>
+                                        {level === "all" ? "全部" : level}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* 魔法防禦程度 */}
+                        <div className="monster-filter-section">
+                            <h3 className="monster-filter-title">魔法防禦</h3>
+                            <div className="monster-filter-group">
+                                {(["all", "低", "平均", "高"] as const).map((level) => (
+                                    <button key={level} type="button"
+                                        className={`monster-filter-button ${magicDefenseFilter === level ? "active" : ""}`}
+                                        onClick={() => setMagicDefenseFilter(level)}>
+                                        {level === "all" ? "全部" : level}
                                     </button>
                                 ))}
                             </div>
@@ -431,9 +436,7 @@ export default function MonsterDatabasePage() {
                                                     monster.monsterType
                                                 )}
                                                 {" · "}
-                                                {getFieldValue(
-                                                    monster.defenseType
-                                                )}
+                                                物理{getFieldValue(monster.physicalDefenseType)}／魔法{getFieldValue(monster.magicDefenseType)}
                                             </span>
                                         </button>
                                     ))}

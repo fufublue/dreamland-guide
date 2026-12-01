@@ -23,36 +23,13 @@ const ELEMENT_MULTIPLIERS = {
     neutral: 1.0,
 } as const
 
-// 敵人防禦類型倍率（暫定）
-// 之後有實測資料時，只需要修改這裡
-const ENEMY_DEFENSE_TYPE_MULTIPLIERS = {
-    弱物: {
-        physical: 1.5,
-        magic: 0.7,
-    },
-    弱魔: {
-        physical: 0.7,
-        magic: 1.5,
-    },
-    物魔雙弱: {
-        physical: 1.5,
-        magic: 1.5,
-    },
-    物魔雙高: {
-        physical: 0.7,
-        magic: 0.7,
-    },
-    無弱點: {
-        physical: 1.0,
-        magic: 1.0,
-    },
-} as const satisfies Record<
-    StrengthEnemySettings['defenseType'],
-    {
-        physical: number
-        magic: number
-    }
->
+// 敵人物理／魔法防禦程度倍率（暫定）
+// 低防禦：1.5 倍；平均：1.0 倍；高防禦：0.7 倍。
+const ENEMY_DEFENSE_LEVEL_MULTIPLIERS = {
+    低: 1.5,
+    平均: 1.0,
+    高: 0.7,
+} as const
 
 export type ElementRelation =
     | 'advantage'
@@ -226,22 +203,7 @@ export function calculateDefenseMultiplier(
 // ======================================================
 
 /**
- * 根據角色攻擊類型及敵人防禦類型取得傷害倍率。
- *
- * 弱物：
- * 物理 1.5 倍、魔法 0.7 倍
- *
- * 弱魔：
- * 物理 0.7 倍、魔法 1.5 倍
- *
- * 物魔雙弱：
- * 物理及魔法皆為 1.5 倍
- *
- * 物魔雙高：
- * 物理及魔法皆為 0.7 倍
- *
- * 無弱點：
- * 物理及魔法皆為 1.0 倍
+ * 依角色的攻擊類型，分別讀取敵人的物理或魔法防禦程度。
  */
 export function getEnemyDefenseTypeMultiplier(
     enemy: StrengthEnemySettings,
@@ -251,14 +213,11 @@ export function getEnemyDefenseTypeMultiplier(
         return null
     }
 
-    const multipliers =
-        ENEMY_DEFENSE_TYPE_MULTIPLIERS[enemy.defenseType]
+    const defenseLevel = attackType === 'physical'
+        ? enemy.physicalDefenseType
+        : enemy.magicDefenseType
 
-    if (!multipliers) {
-        return null
-    }
-
-    return multipliers[attackType]
+    return ENEMY_DEFENSE_LEVEL_MULTIPLIERS[defenseLevel] ?? null
 }
 
 // ======================================================
@@ -422,7 +381,7 @@ export function calculateSkillDamage(
   );
 
   if (enemyDefenseTypeMultiplier === null) {
-    warnings.push("無法判斷角色攻擊類型或敵人防禦類型，防禦類型倍率暫未套用。");
+    warnings.push("無法判斷角色攻擊類型或敵人對應的防禦程度，防禦倍率暫未套用。");
   }
 
   // --------------------------------------------------

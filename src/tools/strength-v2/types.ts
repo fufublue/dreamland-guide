@@ -28,12 +28,7 @@ export type CharacterClass =
 
 export type AttackType = 'physical' | 'magic'
 
-export type EnemyDefenseType =
-    | '弱物'
-    | '弱魔'
-    | '物魔雙弱'
-    | '物魔雙高'
-    | '無弱點'
+export type EnemyDefenseLevel = '低' | '平均' | '高'
 
 export type WeaponQuality = 'gold' | 'rainbow'
 
@@ -217,8 +212,9 @@ export type StrengthEnemySettings = {
     // BOSS、小怪或 BOSS小怪
     kind: StrengthEnemyKind
 
-    // 敵人的防禦類型
-    defenseType: EnemyDefenseType
+    // 敵人的物理、魔法防禦程度
+    physicalDefenseType: EnemyDefenseLevel
+    magicDefenseType: EnemyDefenseLevel
 
     // 小怪生命上限；BOSS 為 null，代表無限生命
     maxHp: NullableNumber

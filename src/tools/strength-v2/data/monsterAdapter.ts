@@ -1,19 +1,20 @@
 
-import type { MonsterData } from '../../../enemies/monsterTypes'
+import type { MonsterData, DefenseLevel } from '../../../enemies/monsterTypes'
 import type {
     StrengthEnemyKind,
     NullableNumber,
-    EnemyDefenseType,
+    EnemyDefenseLevel,
 } from '../types'
 
 // ======================================================
 // 敵人資料轉換後的型別
 // ======================================================
 
-export type AdaptedMonsterData = Omit<MonsterData, 'defenseType'> & {
+export type AdaptedMonsterData = Omit<MonsterData, 'physicalDefenseType' | 'magicDefenseType'> & {
     kind: StrengthEnemyKind
     maxHp: NullableNumber
-    defenseType: EnemyDefenseType
+    physicalDefenseType: EnemyDefenseLevel
+    magicDefenseType: EnemyDefenseLevel
 }
 
 // ======================================================
@@ -27,22 +28,18 @@ const MONSTER_DEFAULT_HP = {
 } satisfies Record<StrengthEnemyKind, NullableNumber>
 
 // ======================================================
-// 防禦類型確認
+// 防禦程度確認
 // ======================================================
 
-function adaptDefenseType(value: string): EnemyDefenseType {
+function adaptDefenseLevel(value: DefenseLevel | ''): EnemyDefenseLevel {
     switch (value) {
-        case '弱物':
-        case '弱魔':
-        case '物魔雙弱':
-        case '物魔雙高':
-        case '無弱點':
+        case '低':
+        case '平均':
+        case '高':
             return value
 
         default:
-            throw new Error(
-                `未知的敵人防禦類型：${value}`,
-            )
+            throw new Error(`未知的敵人防禦程度：${value || '空白'}`)
     }
 }
 
@@ -79,8 +76,11 @@ export function adaptMonsterData(
             ...monster,
             kind,
             maxHp: MONSTER_DEFAULT_HP[kind],
-            defenseType: adaptDefenseType(
-                monster.defenseType.value,
+            physicalDefenseType: adaptDefenseLevel(
+                monster.physicalDefenseType.value,
+            ),
+            magicDefenseType: adaptDefenseLevel(
+                monster.magicDefenseType.value,
             ),
         }
     })

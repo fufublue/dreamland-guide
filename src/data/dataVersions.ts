@@ -28,5 +28,5 @@ export const DATA_VERSIONS = {
   activityData: "6",
 
   // Google 試算表發布的敵人與技能 CSV
-  monsterCsv: "2",
+  monsterCsv: "3",
 } as const;

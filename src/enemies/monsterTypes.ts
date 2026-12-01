@@ -17,13 +17,11 @@ export type MonsterType =
     | "BOSS小怪"
     | "小怪";
 
-/** 防禦類型 */
-export type DefenseType =
-    | "弱物"
-    | "弱魔"
-    | "物魔雙弱"
-    | "物魔雙高"
-    | "無弱點";
+/** 單一攻擊類型對應的敵人防禦程度 */
+export type DefenseLevel =
+    | "低"
+    | "平均"
+    | "高";
 
 /** 技能類型 */
 export type SkillType =
@@ -56,7 +54,8 @@ export interface MonsterData {
     id: string;
     name: string;
     monsterType: MonsterType | "";
-    defenseType: MonsterField<DefenseType | "">;
+    physicalDefenseType: MonsterField<DefenseLevel | "">;
+    magicDefenseType: MonsterField<DefenseLevel | "">;
     notes: string;
     skills: MonsterSkill[];
 }
