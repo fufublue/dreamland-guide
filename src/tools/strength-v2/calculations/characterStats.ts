@@ -28,7 +28,7 @@ export function calculateCharacterStats(
     hangingTraitType: HangingTraitType,
     hangingTraitRarity: HangingTraitRarity,
     accessoryQuality: AccessoryQuality,
-    hangingTraitDamageBonus: HangingTraitDamageBonus,
+    hangingTraitDamageBonus: HangingTraitDamageBonus | 0,
     autoApplyWandEffects: AutoApplyWandEffects,
     useJingyanHangingPanel = false,
 ) {
