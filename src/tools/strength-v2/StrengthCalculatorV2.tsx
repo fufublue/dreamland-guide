@@ -1168,13 +1168,17 @@ export default function StrengthCalculatorV2() {
                 </div>
 
                 <div className="strength-v2-equipment-field">
-                  <label htmlFor="strength-v2-accessory-quality">飾品品質</label>
+                  <label htmlFor="strength-v2-accessory-quality">
+                    飾品品質
+                  </label>
 
                   <select
                     id="strength-v2-accessory-quality"
                     value={accessoryQuality}
                     onChange={(event) => {
-                      setAccessoryQuality(event.target.value as AccessoryQuality);
+                      setAccessoryQuality(
+                        event.target.value as AccessoryQuality,
+                      );
                     }}
                   >
                     <option value="gold">金色飾品</option>
@@ -2442,8 +2446,10 @@ export default function StrengthCalculatorV2() {
                                       id: selectedMonster.id,
                                       name: selectedMonster.name,
                                       kind: selectedMonster.kind,
-                                      physicalDefenseType: selectedMonster.physicalDefenseType,
-                                      magicDefenseType: selectedMonster.magicDefenseType,
+                                      physicalDefenseType:
+                                        selectedMonster.physicalDefenseType,
+                                      magicDefenseType:
+                                        selectedMonster.magicDefenseType,
                                       maxHp: selectedMonster.maxHp,
                                     }
                                   : null,
@@ -2472,7 +2478,10 @@ export default function StrengthCalculatorV2() {
 
                     <div className="strength-v2-result-stat">
                       <span>物理／魔法防禦</span>
-                      <strong>{item.enemy.physicalDefenseType}／{item.enemy.magicDefenseType}</strong>
+                      <strong>
+                        {item.enemy.physicalDefenseType}／
+                        {item.enemy.magicDefenseType}
+                      </strong>
                     </div>
 
                     <div className="strength-v2-result-stat">
@@ -2587,7 +2596,7 @@ export default function StrengthCalculatorV2() {
 
             {isCalculating && (
               <p className="strength-v2-calculation-progress" role="status">
-                正在背景計算：
+                {isCalculationPaused ? "計算已暫停：" : "正在背景計算："}
                 {calculationProgress.currentCharacterName || "準備中"}
                 （已完成 {calculationProgress.completed}／
                 {calculationProgress.total}）
