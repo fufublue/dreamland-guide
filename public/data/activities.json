@@ -1,7 +1,7 @@
 {
   "success": true,
-  "updatedAt": "2026-11-28T17:15:29.811Z",
-  "count": 129,
+  "updatedAt": "2026-12-02T06:51:42.879Z",
+  "count": 130,
   "events": [
     {
       "id": "馬戲團魅影_2023-08-16",
@@ -2070,6 +2070,21 @@
       "type": "專屬時刻",
       "images": {
         "pool1": "data/images/594fcc1116d62dea68b6000ef987ee75dfd943e38bf54349be4fc34f351330fb.png"
+      },
+      "note": "",
+      "link": ""
+    },
+    {
+      "id": "專屬時刻-繆爾夏[琥珀誓約]_2026-12-02",
+      "cnStartDate": "2026-12-02",
+      "startDate": "2028/08/16",
+      "endDate": "2028/08/23",
+      "dateText": "2028/08/16~2028/08/23",
+      "rerun": "復刻",
+      "name": "專屬時刻\n繆爾夏[琥珀誓約]",
+      "type": "專屬時刻",
+      "images": {
+        "pool1": "data/images/7906940682bdff464a62d3599f5beca2144bcf17dbc8e4b670063bb626cd9e51.jpg"
       },
       "note": "",
       "link": ""
