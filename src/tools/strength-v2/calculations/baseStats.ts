@@ -171,6 +171,7 @@ export function calculateBaseStats(
     hangingTraitRarity: HangingTraitRarity,
     accessoryQuality: AccessoryQuality,
     autoApplyWandEffects: boolean,
+    useJingyanHangingPanel = false,
 ): BaseStatsResult {
     const warnings: string[] = []
 
@@ -212,15 +213,21 @@ export function calculateBaseStats(
     // 取得輔助 UR 面板
     // --------------------------------------------------
 
-    const assistant = findHangingTraitStat(
-        character,
-        data,
-        autoApplyWandEffects,
-    )
+    const assistant = useJingyanHangingPanel
+        ? data.generalStats.find(
+            row => row.rarity === 'SSR' && row.class === '盾',
+        )
+        : findHangingTraitStat(
+            character,
+            data,
+            autoApplyWandEffects,
+        )
 
     if (!assistant) {
         warnings.push(
-            `${character.name} 找不到 UR ${getHangingTraitClass(character, autoApplyWandEffects)} 輔助面板資料。`,
+            useJingyanHangingPanel
+                ? `${character.name} 找不到京彥（SSR／盾）輔助面板資料。`
+                : `${character.name} 找不到 UR ${getHangingTraitClass(character, autoApplyWandEffects)} 輔助面板資料。`,
         )
     }
 

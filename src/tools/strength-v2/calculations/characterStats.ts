@@ -30,6 +30,7 @@ export function calculateCharacterStats(
     accessoryQuality: AccessoryQuality,
     hangingTraitDamageBonus: HangingTraitDamageBonus,
     autoApplyWandEffects: AutoApplyWandEffects,
+    useJingyanHangingPanel = false,
 ) {
     // 第一步：計算角色基礎面板、武器、掛件及飾品
     const baseResult = calculateBaseStats(
@@ -40,6 +41,7 @@ export function calculateCharacterStats(
         hangingTraitRarity,
         accessoryQuality,
         autoApplyWandEffects,
+        useJingyanHangingPanel,
     )
 
     // 第二步：累積天賦常駐數值

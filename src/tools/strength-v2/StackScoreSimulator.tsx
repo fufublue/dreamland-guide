@@ -5,6 +5,7 @@ import { calculateCharacterStats } from "./calculations/characterStats";
 import {
   calculateBreakthroughTraitDamageBonus,
   calculateBreakthroughTraitHealingBonus,
+  getBreakthroughUltimateGaugeMultiplier,
 } from "./calculations/breakthroughTrait";
 import { getSkillEffectsWithTalent } from "./calculations/effects";
 import { getEffectiveTalentNode } from "./calculations/talent";
@@ -36,6 +37,7 @@ import "./StackScoreSimulator.css";
 
 type SkillKey = "normalAttack" | "skill1" | "skill2" | "ultimate";
 type SkillLevel = "initial" | "max";
+type HangingTraitSelection = HangingTraitDamageBonus | "jingyan";
 
 type SkillSetting = {
   level: SkillLevel;
@@ -51,7 +53,7 @@ type CharacterSetting = {
   skill1PreCastSeconds: string;
   skill2PreCastSeconds: string;
   weaponQuality: WeaponQuality;
-  hangingTraitDamageBonus: HangingTraitDamageBonus;
+  hangingTraitDamageBonus: HangingTraitSelection;
   autoApplyWandEffects: boolean;
   initialUltimateGauge: number;
   minimumHealingCastsEnabled: boolean;
@@ -64,6 +66,47 @@ type CharacterFilters = {
   element: CharacterElement[];
   characterClass: CharacterClass[];
 };
+
+type SavedStackScoreSettings = {
+  version: 1;
+  slotFilters: CharacterFilters[];
+  slotSearch: string[];
+  team: (string | null)[];
+  settings: (CharacterSetting | null)[];
+  duration: number;
+  selectedEnemyIds: string[];
+  enemyOpeningEffects: Record<string, TeamEnemyOpeningEffect[]>;
+  bossSettings: TeamBossSettings;
+};
+
+const STACK_SCORE_STORAGE_KEY = "dreamland-stack-score-simulator-v1";
+
+function loadSavedStackScoreSettings(): SavedStackScoreSettings | null {
+  try {
+    if (typeof window === "undefined") return null;
+    const raw = window.localStorage.getItem(STACK_SCORE_STORAGE_KEY);
+    if (!raw) return null;
+
+    const saved = JSON.parse(raw) as Partial<SavedStackScoreSettings>;
+    if (
+      saved.version !== 1 ||
+      !Array.isArray(saved.slotFilters) ||
+      !Array.isArray(saved.slotSearch) ||
+      !Array.isArray(saved.team) ||
+      !Array.isArray(saved.settings) ||
+      typeof saved.duration !== "number" ||
+      !Array.isArray(saved.selectedEnemyIds) ||
+      !saved.enemyOpeningEffects ||
+      !saved.bossSettings
+    ) {
+      return null;
+    }
+
+    return saved as SavedStackScoreSettings;
+  } catch {
+    return null;
+  }
+}
 
 const rarityOptions: CharacterRarity[] = ["UR", "SSR", "SR", "R"];
 const elementOptions: CharacterElement[] = [
@@ -190,6 +233,11 @@ function createCharacterSetting(character: EngineCharacter): CharacterSetting {
 }
 
 export default function StackScoreSimulator() {
+  // 使用 lazy initializer 在首次 render 時讀取本機設定，避免預設值覆蓋舊設定。
+  const [savedSettings] = useState<SavedStackScoreSettings | null>(
+    loadSavedStackScoreSettings,
+  );
+
   const [characters, setCharacters] = useState<EngineCharacter[]>([]);
   const [strengthBaseData, setStrengthBaseData] =
     useState<StrengthBaseDataV2 | null>(null);
@@ -197,32 +245,44 @@ export default function StackScoreSimulator() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [slotFilters, setSlotFilters] = useState<CharacterFilters[]>([
-    { rarity: [], element: [], characterClass: [] },
-    { rarity: [], element: [], characterClass: [] },
-    { rarity: [], element: [], characterClass: [] },
-  ]);
-  const [slotSearch, setSlotSearch] = useState(["", "", ""]);
+  const [slotFilters, setSlotFilters] = useState<CharacterFilters[]>(
+    () =>
+      savedSettings?.slotFilters ?? [
+        { rarity: [], element: [], characterClass: [] },
+        { rarity: [], element: [], characterClass: [] },
+        { rarity: [], element: [], characterClass: [] },
+      ],
+  );
+  const [slotSearch, setSlotSearch] = useState<string[]>(
+    () => savedSettings?.slotSearch ?? ["", "", ""],
+  );
 
-  const [team, setTeam] = useState<(string | null)[]>([null, null, null]);
-  const [settings, setSettings] = useState<(CharacterSetting | null)[]>([
-    null,
-    null,
-    null,
-  ]);
-  const [duration, setDuration] = useState(50);
-  const [selectedEnemyIds, setSelectedEnemyIds] = useState<string[]>([]);
+  const [team, setTeam] = useState<(string | null)[]>(
+    () => savedSettings?.team ?? [null, null, null],
+  );
+  const [settings, setSettings] = useState<(CharacterSetting | null)[]>(
+    () => savedSettings?.settings ?? [null, null, null],
+  );
+  const [duration, setDuration] = useState(
+    () => savedSettings?.duration ?? 50,
+  );
+  const [selectedEnemyIds, setSelectedEnemyIds] = useState<string[]>(
+    () => savedSettings?.selectedEnemyIds ?? [],
+  );
   const [enemyOpeningEffects, setEnemyOpeningEffects] = useState<
     Record<string, TeamEnemyOpeningEffect[]>
-  >({});
-  const [bossSettings, setBossSettings] = useState<TeamBossSettings>({
-    element: "",
-    normalAttack: { enabled: true, target: "all" },
-    ultimate: { enabled: true, target: "all" },
-    ultimateGaugeMaximum: 10000,
-    ultimateGaugePerSecond: 5000 / 15,
-    initialUltimateGauge: 5000,
-  });
+  >(() => savedSettings?.enemyOpeningEffects ?? {});
+  const [bossSettings, setBossSettings] = useState<TeamBossSettings>(
+    () =>
+      savedSettings?.bossSettings ?? {
+        element: "",
+        normalAttack: { enabled: true, target: "all" },
+        ultimate: { enabled: true, target: "all" },
+        ultimateGaugeMaximum: 10000,
+        ultimateGaugePerSecond: 5000 / 15,
+        initialUltimateGauge: 5000,
+      },
+  );
   const [simulationResult, setSimulationResult] =
     useState<TeamSimulationResult | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -268,6 +328,39 @@ export default function StackScoreSimulator() {
       cancelled = true;
     };
   }, []);
+
+  // 所有會影響模擬輸入的設定變更時，自動保存到目前瀏覽器。
+  useEffect(() => {
+    try {
+      const saved: SavedStackScoreSettings = {
+        version: 1,
+        slotFilters,
+        slotSearch,
+        team,
+        settings,
+        duration,
+        selectedEnemyIds,
+        enemyOpeningEffects,
+        bossSettings,
+      };
+      window.localStorage.setItem(
+        STACK_SCORE_STORAGE_KEY,
+        JSON.stringify(saved),
+      );
+    } catch (reason) {
+      // 本機儲存空間不可用或已滿時，不影響模擬器本身。
+      console.warn("疊分樂模擬設定無法保存至本機：", reason);
+    }
+  }, [
+    slotFilters,
+    slotSearch,
+    team,
+    settings,
+    duration,
+    selectedEnemyIds,
+    enemyOpeningEffects,
+    bossSettings,
+  ]);
 
   const selectedCharacters = team.map(
     (id) => characters.find((character) => character.id === id) ?? null,
@@ -509,8 +602,11 @@ export default function StackScoreSimulator() {
           "same",
           "UR",
           "rainbow",
-          setting.hangingTraitDamageBonus,
+          setting.hangingTraitDamageBonus === "jingyan"
+            ? 0
+            : setting.hangingTraitDamageBonus,
           setting.autoApplyWandEffects,
+          setting.hangingTraitDamageBonus === "jingyan",
         );
         const combatStats = {
           ...calculated.stats,
@@ -588,7 +684,7 @@ export default function StackScoreSimulator() {
         const skill2PreCastElapsed = toPreCastElapsed(
           setting.skill2PreCastSeconds,
         );
-        return createTeamMemberScheduleInput(
+        const scheduleInput = createTeamMemberScheduleInput(
           config,
           setting.initialUltimateGauge,
           {
@@ -596,6 +692,14 @@ export default function StackScoreSimulator() {
             skill2PreCastSeconds: skill2PreCastElapsed,
           },
         );
+        // 京彥[楓紅槍刃]的滿突破特性為必殺槽上升 9%，
+        // 作為掛件時套用到該位置角色的必殺值獲取倍率，不加入隊伍。
+        if (setting.hangingTraitDamageBonus === "jingyan") {
+          scheduleInput.ultimateGaugeMultiplier =
+            (scheduleInput.ultimateGaugeMultiplier ?? 1) *
+            getBreakthroughUltimateGaugeMultiplier("必殺槽上升9%");
+        }
+        return scheduleInput;
       });
 
       const input: TeamSimulationInput = {
@@ -878,9 +982,12 @@ export default function StackScoreSimulator() {
                           value={setting.hangingTraitDamageBonus}
                           onChange={(event) =>
                             updateCharacterSetting(slot, {
-                              hangingTraitDamageBonus: Number(
-                                event.target.value,
-                              ) as HangingTraitDamageBonus,
+                              hangingTraitDamageBonus:
+                                event.target.value === "jingyan"
+                                  ? "jingyan"
+                                  : (Number(
+                                      event.target.value,
+                                    ) as HangingTraitDamageBonus),
                             })
                           }
                         >
@@ -889,6 +996,7 @@ export default function StackScoreSimulator() {
                               {value}%
                             </option>
                           ))}
+                          <option value="jingyan">京彥</option>
                         </select>
                       </label>
                     </div>

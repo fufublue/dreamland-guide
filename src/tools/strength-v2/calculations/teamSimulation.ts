@@ -1608,14 +1608,28 @@ function getTeamEffectCoverageTieBreak(result: TeamSimulationResult): number {
   }, 0);
 }
 
-function hasUnmetTeamSupportRequirement(result: TeamSimulationResult): boolean {
-  return result.warnings.some((warning) => warning.includes("回血技能最低要求"));
+function getTeamSupportRequirementDeficit(
+  result: TeamSimulationResult,
+  requirements: TeamSimulationInput["supportRequirements"],
+): number {
+  return (requirements ?? []).reduce((total, requirement) => {
+    if (!requirement.minimumHealingCastsEnabled) return total;
+    const required = Math.max(0, requirement.minimumHealingCasts ?? 2);
+    const actual = result.supportCastCounts[requirement.characterId]?.healing ?? 0;
+    return total + Math.max(0, required - actual);
+  }, 0);
 }
 
-function compareTeamBeamNodes(left: TeamBeamNode, right: TeamBeamNode): number {
-  const leftUnmet = hasUnmetTeamSupportRequirement(left.result);
-  const rightUnmet = hasUnmetTeamSupportRequirement(right.result);
-  if (leftUnmet !== rightUnmet) return leftUnmet ? 1 : -1;
+function compareTeamBeamNodes(
+  left: TeamBeamNode,
+  right: TeamBeamNode,
+  requirements: TeamSimulationInput["supportRequirements"],
+): number {
+  // 先比較「還差幾次」而不是只判斷有沒有達標。
+  // 否則 0/2 與 1/2 都被視為未達標，搜尋器可能因為傷害較高而保留完全沒回血的路線。
+  const leftDeficit = getTeamSupportRequirementDeficit(left.result, requirements);
+  const rightDeficit = getTeamSupportRequirementDeficit(right.result, requirements);
+  if (leftDeficit !== rightDeficit) return leftDeficit - rightDeficit;
   if (Math.abs(left.result.totalDamage - right.result.totalDamage) > EPSILON) {
     return right.result.totalDamage - left.result.totalDamage;
   }
@@ -1655,7 +1669,17 @@ function getTeamSearchBranches(
       b.effectValue - a.effectValue ||
       b.damage - a.damage,
   );
-  byEffect.filter((option) => option.helpsMeetHealingMinimum).slice(0, 2).forEach(add);
+  // 每位有最低回血要求的角色至少保留一條回血分支，避免多名角色同時
+  // 有要求時，前兩個高排序選項把其他角色的回血選項全部擠掉。
+  const healingOptionBySlot = new Map<number, TeamDecisionOption>();
+  byEffect
+    .filter((option) => option.helpsMeetHealingMinimum)
+    .forEach((option) => {
+      if (!healingOptionBySlot.has(option.slot)) {
+        healingOptionBySlot.set(option.slot, option);
+      }
+    });
+  healingOptionBySlot.forEach(add);
   byEffect.filter((option) => option.hasBeneficialEffect).slice(0, 1).forEach(add);
   const ultimateOption = [...options]
     .filter((option) => option.skillKey === "ultimate")
@@ -1731,13 +1755,15 @@ export function optimizeTeamBattle(
         simulations += 1;
         const candidate = { sequence, result };
         expanded.push(candidate);
-        if (compareTeamBeamNodes(candidate, best) < 0) best = candidate;
+        if (compareTeamBeamNodes(candidate, best, input.supportRequirements) < 0) best = candidate;
       }
       if (simulations >= TEAM_MAX_SIMULATIONS) break;
     }
 
     if (expanded.length === 0) break;
-    expanded.sort(compareTeamBeamNodes);
+    expanded.sort((a, b) =>
+      compareTeamBeamNodes(a, b, input.supportRequirements),
+    );
     const unique = new Map<string, TeamBeamNode>();
     for (const node of expanded) {
       const signature = node.sequence
@@ -1749,8 +1775,10 @@ export function optimizeTeamBattle(
     beam = Array.from(unique.values());
     if (beam.length === 0 || allFinished || simulations >= TEAM_MAX_SIMULATIONS) break;
     if (beam.every((node) => !node.result.decisionPoints?.[node.sequence.length])) {
-      const completedBest = [...beam].sort(compareTeamBeamNodes)[0];
-      if (completedBest && compareTeamBeamNodes(completedBest, best) < 0) best = completedBest;
+      const completedBest = [...beam].sort((a, b) =>
+        compareTeamBeamNodes(a, b, input.supportRequirements),
+      )[0];
+      if (completedBest && compareTeamBeamNodes(completedBest, best, input.supportRequirements) < 0) best = completedBest;
       break;
     }
   }
