@@ -41,6 +41,8 @@ export interface CharacterNormalAttackDamageInput {
     character: EngineCharacter
     selectedNode: TalentNodeSelection
     normalAttackLevel: SkillLevelType
+    /** 使用百分比輸入時，轉回小數字串覆寫普通攻擊倍率。 */
+    coefficientOverride?: string
     stats: CharacterCombatStats
 
     // 普通攻擊只會攻擊第一隻敵人
@@ -126,6 +128,7 @@ export function calculateCharacterNormalAttackDamage(
         character,
         selectedNode,
         normalAttackLevel,
+        coefficientOverride,
         stats,
         enemy,
         elementRelation,
@@ -148,8 +151,12 @@ export function calculateCharacterNormalAttackDamage(
     )
 
     // 取得普通攻擊倍率
-    const rawCoefficient =
-        character.normalAttack[normalAttackLevel]
+    const parsedOverride = coefficientOverride === undefined || coefficientOverride.trim() === ""
+        ? null
+        : Number(coefficientOverride)
+    const rawCoefficient = parsedOverride !== null && Number.isFinite(parsedOverride)
+        ? parsedOverride
+        : character.normalAttack[normalAttackLevel]
 
     // 天賦 6：普通攻擊倍率增加 0.10
     const talent6Bonus =

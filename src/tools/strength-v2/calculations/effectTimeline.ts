@@ -306,6 +306,25 @@ function applySuccessfulStatusDownClear(
 export function getEffectTimelineGroupKey(effect: EngineEffect): string {
     const attribute = effect.attribute || effect.category;
 
+    // 敵人開場的物防／魔防下降，必須與角色技能對同一敵人施加的降防
+    // 使用相同群組，讓排程器能比較「敵人原有中幅降防」與「角色大幅降防」。
+    // 其他開場效果仍保留獨立群組，避免意外與角色效果互相覆蓋。
+    if (
+        effect.id.startsWith("enemy-opening-") &&
+        effect.category === "defense" &&
+        effect.action === "decrease"
+    ) {
+        if (attribute === "物防") {
+            return `defense|decrease|physicalDefense|${effect.targetEnemyId ?? "all"}`;
+        }
+        if (attribute === "魔防") {
+            return `defense|decrease|magicDefense|${effect.targetEnemyId ?? "all"}`;
+        }
+    }
+    if (effect.id.startsWith("enemy-opening-")) {
+        return `enemy-opening|${effect.targetEnemyId ?? "unknown"}|${effect.action}|${attribute}`;
+    }
+
     // 使用者新增的自訂環境列各自保留時間軸，不因同類效果而互相覆蓋。
     if (effect.id.startsWith('custom-')) {
         return `custom|${effect.id}|${effect.targetEnemyId ?? "all"}`;

@@ -1,155 +1,153 @@
-
-import type { EngineCharacter } from '../../../engine/types/character'
-import type { EngineEffect } from '../../../engine/types/effect'
+import type { EngineCharacter } from "../../../engine/types/character";
+import type { EngineEffect } from "../../../engine/types/effect";
 
 import type {
-    CharacterCombatStats,
-    MaximumModeEnvironment,
-    StrengthCalculationMode,
-    StrengthEnemySettings,
-    SkillLevelType,
-    TalentNodeSelection,
-    SkillDamageResult,
-} from '../types'
+  CharacterCombatStats,
+  MaximumModeEnvironment,
+  StrengthCalculationMode,
+  StrengthEnemySettings,
+  SkillLevelType,
+  TalentNodeSelection,
+  SkillDamageResult,
+} from "../types";
+
+import { calculateCharacterNormalAttackDamage } from "./normalAttackDamage";
+
+import { calculateCharacterSkillDamage } from "./skillDamage";
+
+import { getSkillEffectsWithTalent, type SkillSlot } from "./effects";
 
 import {
-    calculateCharacterNormalAttackDamage,
-} from './normalAttackDamage'
-
-import {
-    calculateCharacterSkillDamage,
-} from './skillDamage'
-
-import {
-    getSkillEffectsWithTalent,
-    type SkillSlot,
-} from './effects'
-
-import {
-    createSkillSchedule,
-    type SkillScheduleResult,
-    type ScheduledSkillKey,
-} from './skillSchedule'
+  createSkillSchedule,
+  type SkillScheduleResult,
+  type ScheduledSkillKey,
+} from "./skillSchedule";
 
 import { getBreakthroughUltimateGaugeMultiplier } from "./breakthroughTrait";
 
-import type { EffectTimelineState } from './effectTimeline'
-import type { RawTimedEffectV2 } from './effectTimelineV2'
-import { compactDamageEffectHistoryForDamageV2, toDamageElementV2 } from './effectResolutionV2'
+import type { EffectTimelineState } from "./effectTimeline";
+import type { RawTimedEffectV2 } from "./effectTimelineV2";
+import {
+  compactDamageEffectHistoryForDamageV2,
+  toDamageElementV2,
+} from "./effectResolutionV2";
 
-type ElementRelation =
-    Parameters<typeof calculateCharacterSkillDamage>[0]['elementRelation']
+type ElementRelation = Parameters<
+  typeof calculateCharacterSkillDamage
+>[0]["elementRelation"];
 
-type SkillLevel =
-    Parameters<typeof calculateCharacterSkillDamage>[0]['skillLevel']
+type SkillLevel = Parameters<
+  typeof calculateCharacterSkillDamage
+>[0]["skillLevel"];
 
 export interface CharacterSkillScheduleInput {
-    character: EngineCharacter
+  character: EngineCharacter;
 
-    normalAttackLevel: SkillLevelType
-    skillLevel: SkillLevel
+  normalAttackLevel: SkillLevelType;
+  skillLevel: SkillLevel;
 
-    selectedNode: TalentNodeSelection
+  skill1Level?: SkillLevel;
+  skill2Level?: SkillLevel;
+  ultimateLevel?: SkillLevel;
+  skillCoefficientOverrides?: Partial<Record<SkillSlot, string>>;
 
-    stats: CharacterCombatStats
+  selectedNode: TalentNodeSelection;
 
-    // 同一場戰鬥中的全部敵人
-    enemies: StrengthEnemySettings[]
+  stats: CharacterCombatStats;
 
-    elementRelation: ElementRelation
+  // 同一場戰鬥中的全部敵人
+  enemies: StrengthEnemySettings[];
 
-    mode: StrengthCalculationMode
-    environment: MaximumModeEnvironment
+  elementRelation: ElementRelation;
 
-    speed: number | null
-    remainingSeconds: number
-    ultimateUses: number | null
-    initialSkill1CooldownElapsedSeconds?: number | null
-    initialSkill2CooldownElapsedSeconds?: number | null
+  mode: StrengthCalculationMode;
+  environment: MaximumModeEnvironment;
 
-    // 武器與掛件傷害加成
-    weaponDamageBonus?: number | null
-    hangingTraitDamageBonus?: number | null
+  speed: number | null;
+  remainingSeconds: number;
+  ultimateUses: number | null;
+  initialSkill1CooldownElapsedSeconds?: number | null;
+  initialSkill2CooldownElapsedSeconds?: number | null;
 
-    // 角色滿突破傷害特性，使用百分點格式（例如 10 代表 10%）
-    breakthroughTraitDamageBonus?: number | null
+  // 武器與掛件傷害加成
+  weaponDamageBonus?: number | null;
+  hangingTraitDamageBonus?: number | null;
 
-    // 是否將自身生命值條件視為成立
-    treatSelfHpConditionAsMet?: boolean
+  // 角色滿突破傷害特性，使用百分點格式（例如 10 代表 10%）
+  breakthroughTraitDamageBonus?: number | null;
 
-    initialEffectState?: EffectTimelineState[]
-    onSearchProgress?: (progress: {
-        searchCalls: number;
-        memoHits: number;
-        memoEntries: number;
-        transitionCount: number;
-        elapsedMs: number;
-        keyBuildMs: number;
-        damageCalculationMs: number;
-        effectApplicationMs: number;
-        actionTimeCalculationMs: number;
-        finalAggregationMs: number;
-        branchProcessingMs: number;
-        environmentApplicationMs: number;
-        historyRecordsSeen: number;
-        maxHistoryRecords: number;
-        historyCompactionMs: number;
-        historyCompactionCalls: number;
-        historyCompactionFastPathHits: number;
-        historyCompactionCacheHits: number;
-        historyCompactionCacheMisses: number;
-        historyCompactionCacheKeyBuildMs: number;
-        historyCompactionResolveCalls: number;
-        effectStateKeyBuildMs: number;
-        memoStateKeyBuildMs: number;
-        memoLookupMs: number;
-        candidateGenerationMs: number;
-        scheduledSkillResultCalculations: number;
-        scheduledNormalAttackCalculations: number;
-        healingResultReuses: number;
-        healingFallbackCalculations: number;
-        damageCacheHits: number;
-        damageCacheMisses: number;
-        healingCacheHits: number;
-        healingCacheMisses: number;
-        depthStats: string;
-    }) => void
+  // 是否將自身生命值條件視為成立
+  treatSelfHpConditionAsMet?: boolean;
 
-    // 角色突破治療特性
-    breakthroughTraitHealingBonus?: number | null
+  initialEffectState?: EffectTimelineState[];
+  onSearchProgress?: (progress: {
+    searchCalls: number;
+    memoHits: number;
+    memoEntries: number;
+    transitionCount: number;
+    elapsedMs: number;
+    keyBuildMs: number;
+    damageCalculationMs: number;
+    effectApplicationMs: number;
+    actionTimeCalculationMs: number;
+    finalAggregationMs: number;
+    branchProcessingMs: number;
+    environmentApplicationMs: number;
+    historyRecordsSeen: number;
+    maxHistoryRecords: number;
+    historyCompactionMs: number;
+    historyCompactionCalls: number;
+    historyCompactionFastPathHits: number;
+    historyCompactionCacheHits: number;
+    historyCompactionCacheMisses: number;
+    historyCompactionCacheKeyBuildMs: number;
+    historyCompactionResolveCalls: number;
+    effectStateKeyBuildMs: number;
+    memoStateKeyBuildMs: number;
+    memoLookupMs: number;
+    candidateGenerationMs: number;
+    scheduledSkillResultCalculations: number;
+    scheduledNormalAttackCalculations: number;
+    healingResultReuses: number;
+    healingFallbackCalculations: number;
+    damageCacheHits: number;
+    damageCacheMisses: number;
+    healingCacheHits: number;
+    healingCacheMisses: number;
+    depthStats: string;
+  }) => void;
 
-    // 掛件治癒特性
-    hangingTraitHealingBonus?: number | null
+  // 角色突破治療特性
+  breakthroughTraitHealingBonus?: number | null;
+
+  // 掛件治癒特性
+  hangingTraitHealingBonus?: number | null;
 }
 
 /**
-* 將技能欄位對應到角色技能資料。
-*/
-function getSkillSlot(
-    skillKey: ScheduledSkillKey,
-): SkillSlot | null {
-    switch (skillKey) {
-        case 'skill1':
-            return 'skill1'
+ * 將技能欄位對應到角色技能資料。
+ */
+function getSkillSlot(skillKey: ScheduledSkillKey): SkillSlot | null {
+  switch (skillKey) {
+    case "skill1":
+      return "skill1";
 
-        case 'skill2':
-            return 'skill2'
+    case "skill2":
+      return "skill2";
 
-        case 'ultimate':
-            return 'ultimate'
+    case "ultimate":
+      return "ultimate";
 
-        default:
-            return null
-    }
+    default:
+      return null;
+  }
 }
 
 /**
  * 取得技能傷害的期望值。
  */
-function getExpectedDamage(
-    result: SkillDamageResult,
-): number | null {
-    return result.expectedDamage
+function getExpectedDamage(result: SkillDamageResult): number | null {
+  return result.expectedDamage;
 }
 
 /**
@@ -175,6 +173,9 @@ export function createCharacterSkillSchedule(
     character,
     normalAttackLevel,
     skillLevel,
+    skill1Level = skillLevel,
+    skill2Level = skillLevel,
+    ultimateLevel = skillLevel,
     selectedNode,
     stats,
     enemies,
@@ -216,20 +217,32 @@ export function createCharacterSkillSchedule(
     const cached = skillEffectsResultCache.get(skillSlot);
     if (cached) return cached;
 
+    const levelForSlot =
+      skillSlot === "skill1"
+        ? skill1Level
+        : skillSlot === "skill2"
+          ? skill2Level
+          : ultimateLevel;
+
     const result = getSkillEffectsWithTalent(
       character,
       skillSlot,
-      skillLevel,
+      levelForSlot,
       selectedNode,
     );
+
     skillEffectsResultCache.set(skillSlot, result);
     skillEffectsCache.set(skillSlot, result.effects);
     warnings.push(...result.warnings);
+
     return result;
   }
 
   function getSkillEffects(skillSlot: SkillSlot): EngineEffect[] {
-    return skillEffectsCache.get(skillSlot) ?? getSkillEffectsResult(skillSlot).effects;
+    return (
+      skillEffectsCache.get(skillSlot) ??
+      getSkillEffectsResult(skillSlot).effects
+    );
   }
 
   /**
@@ -277,10 +290,20 @@ export function createCharacterSkillSchedule(
     damageEffectHistory?: RawTimedEffectV2[],
     actionTime = 0,
   ) {
+    const levelForSlot =
+      skillSlot === "skill1"
+        ? skill1Level
+        : skillSlot === "skill2"
+          ? skill2Level
+          : ultimateLevel;
+
     const result = calculateCharacterSkillDamage({
       character,
       skillSlot,
-      skillLevel,
+      skillLevel: levelForSlot,
+
+      coefficientOverride: input.skillCoefficientOverrides?.[skillSlot],
+
       selectedNode,
       stats,
       enemies,
@@ -325,7 +348,9 @@ export function createCharacterSkillSchedule(
     let lastSkillCalculation: {
       skillKey: ScheduledSkillKey;
       actionTime: number;
-      activeEffects: NonNullable<Parameters<typeof calculateCharacterSkillDamage>[0]["activeEffects"]>;
+      activeEffects: NonNullable<
+        Parameters<typeof calculateCharacterSkillDamage>[0]["activeEffects"]
+      >;
       damageEffectHistory: RawTimedEffectV2[];
       result: ReturnType<typeof calculateSkillResult>;
     } | null = null;
@@ -354,8 +379,10 @@ export function createCharacterSkillSchedule(
 
       skill1Cooldown: skill1EffectsResult.cooldown,
       skill2Cooldown: skill2EffectsResult.cooldown,
-      initialSkill1CooldownElapsedSeconds: input.initialSkill1CooldownElapsedSeconds,
-      initialSkill2CooldownElapsedSeconds: input.initialSkill2CooldownElapsedSeconds,
+      initialSkill1CooldownElapsedSeconds:
+        input.initialSkill1CooldownElapsedSeconds,
+      initialSkill2CooldownElapsedSeconds:
+        input.initialSkill2CooldownElapsedSeconds,
 
       ultimateUses,
       ultimateGaugeMultiplier,
@@ -366,12 +393,16 @@ export function createCharacterSkillSchedule(
       compactDamageEffectHistory: (history, actionTime, diagnostics) => {
         const characterElement = toDamageElementV2(character.element);
         if (!characterElement) return history;
-        return compactDamageEffectHistoryForDamageV2(history, {
-          time: actionTime,
-          characterId: character.id,
-          characterElement,
-          enemyIds: enemies.map(enemy => enemy.id),
-        }, diagnostics);
+        return compactDamageEffectHistoryForDamageV2(
+          history,
+          {
+            time: actionTime,
+            characterId: character.id,
+            characterElement,
+            enemyIds: enemies.map((enemy) => enemy.id),
+          },
+          diagnostics,
+        );
       },
       getAdditionalDiagnostics: () => ({
         scheduledSkillResultCalculations,
@@ -389,7 +420,12 @@ export function createCharacterSkillSchedule(
       ) => {
         if (skillKey === "normalAttack") {
           scheduledNormalAttackCalculations += 1;
-          return calculateNormalAttack(activeEffects, activeEnvironment, damageEffectHistory, actionTime);
+          return calculateNormalAttack(
+            activeEffects,
+            activeEnvironment,
+            damageEffectHistory,
+            actionTime,
+          );
         }
 
         const skillSlot = getSkillSlot(skillKey);
@@ -417,7 +453,12 @@ export function createCharacterSkillSchedule(
         return getExpectedDamage(result.damage);
       },
 
-      calculateHealing: (skillKey, actionTime, activeEffects, damageEffectHistory) => {
+      calculateHealing: (
+        skillKey,
+        actionTime,
+        activeEffects,
+        damageEffectHistory,
+      ) => {
         const skillSlot = getSkillSlot(skillKey);
 
         if (!skillSlot) {
@@ -430,7 +471,10 @@ export function createCharacterSkillSchedule(
           cached.skillKey === skillKey &&
           cached.actionTime === actionTime &&
           cached.activeEffects === activeEffects &&
-          sameDamageEffectHistory(cached.damageEffectHistory, damageEffectHistory)
+          sameDamageEffectHistory(
+            cached.damageEffectHistory,
+            damageEffectHistory,
+          ),
         );
         if (canReuseCachedResult) {
           healingResultReuses += 1;
@@ -505,8 +549,10 @@ export function createCharacterSkillSchedule(
 
     skill1Cooldown: skill1EffectsResult.cooldown,
     skill2Cooldown: skill2EffectsResult.cooldown,
-    initialSkill1CooldownElapsedSeconds: input.initialSkill1CooldownElapsedSeconds,
-    initialSkill2CooldownElapsedSeconds: input.initialSkill2CooldownElapsedSeconds,
+    initialSkill1CooldownElapsedSeconds:
+      input.initialSkill1CooldownElapsedSeconds,
+    initialSkill2CooldownElapsedSeconds:
+      input.initialSkill2CooldownElapsedSeconds,
 
     ultimateUses,
     ultimateGaugeMultiplier,

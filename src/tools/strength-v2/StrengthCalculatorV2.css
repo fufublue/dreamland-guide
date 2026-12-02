@@ -2624,6 +2624,41 @@
   margin: 0;
 }
 
+.strength-v2-calculation-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.strength-v2-calculation-buttons .strength-v2-calculate-button {
+  margin: 0;
+}
+
+.strength-v2-pause-button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.strength-v2-pause-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.strength-v2-calculate-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* ========================================
    角色傷害比較區
 ======================================== */

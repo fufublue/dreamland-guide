@@ -53,40 +53,43 @@ export interface CharacterSkillEnemyDamageResult {
 
 // 單次技能傷害計算的輸入資料
 export interface CharacterSkillDamageInput {
-    character: EngineCharacter
-    skillSlot: SkillSlot
-    skillLevel: SkillLevel
-    selectedNode: TalentNodeSelection
+  character: EngineCharacter;
+  skillSlot: SkillSlot;
+  skillLevel: SkillLevel;
+  selectedNode: TalentNodeSelection;
 
-    stats: CharacterCombatStats
-    enemies: StrengthEnemySettings[]
-    elementRelation: ElementRelation
-    mode: StrengthCalculationMode
-    environment: MaximumModeEnvironment
-    activeEffects?: TimedEffect[]
-    /** 新版傷害效果原始歷史；有提供時優先使用新版解析結果。 */
-    damageEffectHistory?: RawTimedEffectV2[]
-    /** 同一排程中的技能效果資料固定，可傳入預先解析結果避免重複整理。 */
-    skillEffectsResult?: ReturnType<typeof getSkillEffectsWithTalent>
-    actionTime?: number
+  // 模擬器自訂技能倍率
+  coefficientOverride?: string | null;
 
-    // 武器傷害加成使用小數格式（0.07 = 7%）；掛件傷害特性使用百分點（15 = 15%）
-    weaponDamageBonus?: number | null
-    hangingTraitDamageBonus?: number | null
+  stats: CharacterCombatStats;
+  enemies: StrengthEnemySettings[];
+  elementRelation: ElementRelation;
+  mode: StrengthCalculationMode;
+  environment: MaximumModeEnvironment;
+  activeEffects?: TimedEffect[];
+  /** 新版傷害效果原始歷史；有提供時優先使用新版解析結果。 */
+  damageEffectHistory?: RawTimedEffectV2[];
+  /** 同一排程中的技能效果資料固定，可傳入預先解析結果避免重複整理。 */
+  skillEffectsResult?: ReturnType<typeof getSkillEffectsWithTalent>;
+  actionTime?: number;
 
-    // 角色滿突破傷害特性，使用百分點格式（例如 10 代表 10%）
-    breakthroughTraitDamageBonus?: number | null
+  // 武器傷害加成使用小數格式（0.07 = 7%）；掛件傷害特性使用百分點（15 = 15%）
+  weaponDamageBonus?: number | null;
+  hangingTraitDamageBonus?: number | null;
 
-    // 角色突破治療特性，使用百分點格式
-    // 例如 10 代表 10%
-    breakthroughTraitHealingBonus?: number | null
+  // 角色滿突破傷害特性，使用百分點格式（例如 10 代表 10%）
+  breakthroughTraitDamageBonus?: number | null;
 
-    // 掛件治癒特性，使用百分點格式
-    // 例如 15 代表 15%
-    hangingTraitHealingBonus?: number | null
+  // 角色突破治療特性，使用百分點格式
+  // 例如 10 代表 10%
+  breakthroughTraitHealingBonus?: number | null;
 
-    // 是否將自身生命值條件視為成立
-    treatSelfHpConditionAsMet?: boolean
+  // 掛件治癒特性，使用百分點格式
+  // 例如 15 代表 15%
+  hangingTraitHealingBonus?: number | null;
+
+  // 是否將自身生命值條件視為成立
+  treatSelfHpConditionAsMet?: boolean;
 }
 
 // 單次技能傷害計算結果
@@ -275,9 +278,15 @@ export function calculateCharacterSkillDamage(
     warnings.push(...originalSkillLevel.reviewIssues)
 
     // 取得技能主倍率
-    const originalCoefficient = parseSkillCoefficient(
-        originalSkillLevel.coefficient,
-    )
+    const coefficientSource =
+      input.coefficientOverride !== undefined
+        ? input.coefficientOverride
+        : originalSkillLevel.coefficient;
+
+    const originalCoefficient =
+      coefficientSource === null
+        ? null
+        : parseSkillCoefficient(coefficientSource);
 
     // 取得目前有效的天賦節點
     const effectiveNode = getEffectiveTalentNode(

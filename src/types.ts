@@ -30,7 +30,8 @@ export type ToolId =
     | "physical-characters"
     | "magic-characters"
     | "strength-calculator"
-    | "specified-comparison";
+    | "specified-comparison"
+    | "stack-score-simulator";
 
 export interface ToolItem {
     id: ToolId;

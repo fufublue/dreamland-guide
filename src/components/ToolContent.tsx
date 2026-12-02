@@ -8,6 +8,7 @@ import FunctionSearch from "../tools/FunctionSearch";
 import CharacterSearch from "../tools/CharacterSearch";
 import StrengthCalculatorV2 from "../tools/strength-v2/StrengthCalculatorV2";
 import SpecifiedComparison from "../tools/strength-v2/SpecifiedComparison";
+import StackScoreSimulator from "../tools/strength-v2/StackScoreSimulator";
 
 interface ToolContentProps {
     toolId: ToolId;
@@ -40,6 +41,9 @@ export default function ToolContent({
 
         case "specified-comparison":
             return <SpecifiedComparison />;
+
+        case "stack-score-simulator":
+            return <StackScoreSimulator />;
 
         default:
             return (

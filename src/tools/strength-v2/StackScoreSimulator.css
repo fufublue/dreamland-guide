@@ -1,0 +1,1167 @@
+/* 疊分樂模擬：沿用強度計算／指定比較的共用版型 */
+.stack-sim-page {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+}
+
+.stack-sim-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stack-sim-header h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.stack-sim-header p,
+.stack-sim-section-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.stack-sim-team-count {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.stack-sim-section > h2 {
+  margin-bottom: 8px;
+}
+
+.stack-sim-search {
+  width: min(100%, 420px);
+  margin: 8px 0 10px;
+}
+
+.stack-sim-filters {
+  margin-top: 2px;
+}
+
+.stack-sim-filter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stack-sim-filter-footer button {
+  min-height: 32px;
+  padding: 5px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stack-sim-filter-footer button:hover {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+}
+
+.stack-sim-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.stack-sim-section-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.stack-sim-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stack-sim-slot {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.stack-sim-slot-title {
+  margin-bottom: 9px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.stack-sim-slot select {
+  width: 100%;
+  min-width: 0;
+}
+
+.stack-sim-slot-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 6px;
+}
+
+.stack-sim-slot-filters > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.stack-sim-slot-filters span {
+  flex: 0 0 42px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stack-sim-slot-filters button,
+.stack-sim-slot-filter-footer button {
+  min-height: 25px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.stack-sim-slot-filters button.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.stack-sim-slot-filter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 4px 0 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stack-sim-slot-filter-footer button {
+  color: var(--accent);
+}
+
+.stack-sim-character-meta,
+.stack-sim-empty {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.stack-sim-duration {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stack-sim-duration input {
+  width: 110px;
+}
+
+.stack-sim-error {
+  color: #c34f5b;
+}
+
+@media (max-width: 760px) {
+  .stack-sim-team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-sim-section-heading {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .stack-sim-header h2 {
+    font-size: 18px;
+  }
+
+  .stack-sim-section {
+    padding: 16px;
+  }
+}
+
+
+/* 疊分樂角色個別設定 */
+.stack-sim-character-settings {
+  margin-top: 12px;
+}
+
+.stack-sim-setting-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stack-sim-setting-grid label,
+.stack-sim-skill-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stack-sim-setting-grid select,
+.stack-sim-skill-row select,
+.stack-sim-skill-row input {
+  width: 100%;
+  min-width: 0;
+}
+
+.stack-sim-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.stack-sim-checkbox input {
+  width: auto;
+}
+
+.stack-sim-skill-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.stack-sim-skill-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stack-sim-skill-heading button,
+.stack-sim-reset-multiplier {
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.stack-sim-skill-heading button:hover,
+.stack-sim-reset-multiplier:hover {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+}
+
+.stack-sim-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stack-sim-skill-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.stack-sim-skill-name {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.stack-sim-reset-multiplier {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 760px) {
+  .stack-sim-setting-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-sim-skill-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* 第六階段：敵人／BOSS 設定與模擬結果 */
+.stack-sim-extra-settings {
+  margin-top: 10px;
+}
+
+.stack-sim-healing-minimum {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+
+.stack-sim-healing-minimum-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+}
+
+.stack-sim-healing-minimum .stack-sim-checkbox {
+  margin-top: 0;
+}
+
+.stack-sim-healing-minimum-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  margin-top: 8px; /* 與上方區塊拉開距離 */
+}
+
+.stack-sim-healing-minimum-count input {
+  width: 64px;
+  min-width: 64px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.stack-sim-healing-minimum > .stack-sim-muted {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.stack-sim-enemy-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stack-sim-enemy-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.stack-sim-enemy-option input {
+  grid-row: 1 / 3;
+  width: auto;
+}
+
+.stack-sim-enemy-option small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stack-sim-run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.stack-sim-run-button,
+.stack-sim-stop-button {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.stack-sim-run-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.stack-sim-stop-button {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.stack-sim-results h3 {
+  margin: 20px 0 10px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.stack-sim-result-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stack-sim-result-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.stack-sim-result-summary span,
+.stack-sim-result-table span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stack-sim-result-summary strong {
+  color: var(--text);
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.stack-sim-result-table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.stack-sim-result-table > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.stack-sim-result-table strong {
+  min-width: 180px;
+  color: var(--text);
+}
+
+.stack-sim-battle-log {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.stack-sim-log-entry {
+  display: grid;
+  grid-template-columns: 68px minmax(120px, 1fr) minmax(80px, auto) minmax(90px, auto);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stack-sim-log-entry.is-selected {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+}
+
+.stack-sim-log-entry > span:first-child {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-sim-effect-detail {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.stack-sim-effect-detail > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.stack-sim-effect-detail small {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+
+.stack-sim-warnings {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-left: 3px solid #c58a32;
+  background: var(--surface-soft);
+}
+
+.stack-sim-warnings p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .stack-sim-enemy-list,
+  .stack-sim-result-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stack-sim-log-entry {
+    grid-template-columns: 56px 1fr 1fr;
+  }
+
+  .stack-sim-log-entry > span:last-child {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 460px) {
+  .stack-sim-result-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stack-sim-log-entry {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .stack-sim-log-entry > span:not(:first-child) {
+    grid-column: 2;
+  }
+}
+
+
+/* 第七階段：敵人開場效果設定 */
+.stack-sim-opening-editor {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+.stack-sim-opening-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+.stack-sim-opening-heading button,
+.stack-sim-opening-remove {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.stack-sim-opening-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto;
+  align-items: end;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+.stack-sim-opening-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.stack-sim-opening-row select,
+.stack-sim-opening-row input[type="number"] {
+  width: 100%;
+  min-width: 0;
+}
+.stack-sim-opening-enabled {
+  flex-direction: row !important;
+  align-items: center;
+  min-height: 34px;
+  white-space: nowrap;
+}
+.stack-sim-opening-enabled input { width: auto; }
+.stack-sim-opening-remove { color: #c34f5b; }
+.stack-sim-muted { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+@media (max-width: 760px) {
+  .stack-sim-opening-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.stack-sim-optimization-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-color, #7c8db5);
+  border-radius: 6px;
+  background: var(--surface-secondary, rgba(127, 127, 127, 0.08));
+  color: var(--text-secondary, inherit);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* 第九階段：搜尋參數與即時進度 */
+.stack-sim-search-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.stack-sim-search-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stack-sim-search-settings input {
+  width: 100%;
+  min-width: 0;
+}
+.stack-sim-search-settings input:disabled { opacity: 0.65; }
+.stack-sim-progress {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+.stack-sim-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--text);
+  font-size: 12px;
+}
+.stack-sim-progress-heading span,
+.stack-sim-progress p { color: var(--muted); }
+.stack-sim-progress-track {
+  height: 7px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--border);
+}
+.stack-sim-progress-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 120ms linear;
+}
+.stack-sim-progress p { margin: 8px 0 0; font-size: 11px; }
+@media (max-width: 600px) {
+  .stack-sim-search-settings { grid-template-columns: 1fr; }
+}
+
+
+/* 第十二階段：搜尋結果分析 */
+.stack-sim-character-damage-row {
+  display: grid !important;
+  grid-template-columns: minmax(150px, 1.4fr) repeat(3, minmax(90px, auto));
+  align-items: center;
+  gap: 8px 14px !important;
+}
+.stack-sim-share-track {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+.stack-sim-share-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.stack-sim-skill-damage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.stack-sim-skill-damage-character {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+.stack-sim-skill-damage-character > strong {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text);
+  font-size: 13px;
+}
+.stack-sim-skill-damage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.stack-sim-skill-damage-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+.stack-sim-skill-damage-grid span,
+.stack-sim-skill-damage-grid small,
+.stack-sim-effect-timeline small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.stack-sim-skill-damage-grid strong {
+  color: var(--text);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.stack-sim-effect-timeline {
+  display: flex;
+  flex-direction: column;
+  max-height: 440px;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+}
+.stack-sim-effect-timeline > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+}
+.stack-sim-effect-timeline small {
+  flex-basis: 100%;
+}
+@media (max-width: 760px) {
+  .stack-sim-character-damage-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .stack-sim-character-damage-row strong,
+  .stack-sim-character-damage-row .stack-sim-share-track {
+    grid-column: 1 / -1;
+  }
+  .stack-sim-skill-damage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phase 13：戰鬥紀錄與效果時間軸互動 */
+.stack-sim-log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.stack-sim-log-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.stack-sim-log-filters select,
+.stack-sim-log-filters button {
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+.stack-sim-log-filters button { cursor: pointer; }
+.stack-sim-effect-groups { display: flex; flex-direction: column; gap: 12px; }
+.stack-sim-effect-group h4 { margin: 8px 0 4px; color: var(--text); font-size: 13px; }
+.stack-sim-effect-timeline-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  width: 100%;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.stack-sim-effect-timeline-item:hover { background: var(--surface-soft); }
+.stack-sim-effect-timeline-item small { flex-basis: 100%; color: var(--muted); font-size: 11px; }
+
+/* 疊分樂模擬設定補充：清單式敵人與技能說明 */
+.stack-sim-skill-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stack-sim-skill-name small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+.stack-sim-enemy-add {
+  max-width: 420px;
+  margin-top: 12px;
+}
+
+.stack-sim-enemy-add label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stack-sim-enemy-add select {
+  width: 100%;
+  min-width: 0;
+}
+
+.stack-sim-enemy-option {
+  cursor: default;
+}
+
+.stack-sim-enemy-option strong {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.stack-sim-enemy-option small {
+  grid-column: 1 / -1;
+}
+
+.stack-sim-enemy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-column: 1 / -1;
+  margin-top: 5px;
+}
+
+.stack-sim-enemy-actions button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.stack-sim-enemy-actions button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.stack-sim-boss-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.stack-sim-boss-element-setting {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.stack-sim-boss-element-setting label,
+.stack-sim-boss-setting-group > label:not(.stack-sim-checkbox) {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stack-sim-boss-setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.stack-sim-boss-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stack-sim-boss-group-heading strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.stack-sim-boss-setting-group > label:not(.stack-sim-checkbox) {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stack-sim-boss-settings select {
+  width: 100%;
+}
+
+.stack-sim-log-entry small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+@media (max-width: 760px) {
+  .stack-sim-boss-settings {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-sim-boss-element-setting {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+}
+
+.stack-sim-enemy-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-sim-skill-name .stack-sim-talent-coefficient {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+/* 疊分樂模擬頁專用：沿用網站主題強調色，尺寸貼近其他表單控制項 */
+.stack-sim-page input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 12px;
+  width: 12px;
+  min-width: 12px;
+  max-width: 12px;
+  height: 12px;
+  min-height: 12px;
+  max-height: 12px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+  color: #fff;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.stack-sim-page input[type="checkbox"]::after {
+  content: "";
+  width: 3px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform .12s ease;
+}
+
+.stack-sim-page input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.stack-sim-page input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.stack-sim-page input[type="checkbox"]:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.stack-sim-page input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 將回血與自身生命值條件集中，維持與其他設定一致的柔和區塊 */
+.stack-sim-condition-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.stack-sim-healing-minimum {
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 13px;
+}
+
+.stack-sim-healing-minimum-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  white-space: normal;
+}
+
+.stack-sim-healing-minimum-count input {
+  width: 72px;
+}
+
+.stack-sim-self-hp-condition {
+  min-height: 42px;
+  margin-top: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+
+/* 微調卡片內距與欄距，讓角色設定區閱讀更有呼吸感 */
+.stack-sim-team-grid {
+  align-items: start;
+  gap: 14px;
+}
+
+.stack-sim-slot {
+  padding: 15px;
+}
+
+.stack-sim-setting-grid {
+  column-gap: 12px;
+  row-gap: 12px;
+}
+
+.stack-sim-skill-list {
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .stack-sim-slot {
+    padding: 13px;
+  }
+
+  .stack-sim-condition-settings {
+    gap: 8px;
+  }
+}
+
+
+.stack-sim-healing-note {
+  margin: 6px 0 8px !important;/* 與上方區塊拉開距離 */
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+
+}

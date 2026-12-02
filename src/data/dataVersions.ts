@@ -10,10 +10,11 @@
  * 強度計算基準				strengthBaseData
  * 活動排程 JSON			activityData
  * 怪物資料、怪物技能 CSV		monsterCsv
+ * 更新紀錄：1202
  */
 export const DATA_VERSIONS = {
   // GAS：角色資料（物理與魔法共用同一個版本）
-  characterData: "3",
+  characterData: "4",
 
   // GAS：混池資料
   poolData: "1",
@@ -25,8 +26,8 @@ export const DATA_VERSIONS = {
   talentMultiplierData: "2",
 
   // GitHub activities.json（新版穩定 ID 與活動圖片相對路徑）
-  activityData: "6",
+  activityData: "8",
 
   // Google 試算表發布的敵人與技能 CSV
-  monsterCsv: "3",
+  monsterCsv: "4",
 } as const;

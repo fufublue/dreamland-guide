@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadStrengthData } from "./data/loadStrengthData";
 import { loadTaiwanReleasedCharacterNames } from "./data/taiwanCharacterFilter";
 import { DEFAULT_CHARACTER_FILTERS, DEFAULT_ENVIRONMENT } from "./settings";
@@ -78,6 +78,8 @@ type CalculationWorkerResponse =
       depthStats: string;
     }
   | { type: "character-error"; characterName: string; message: string }
+  | { type: "paused" }
+  | { type: "resumed" }
   | { type: "complete" };
 
 type EnemySelectionItem = {
@@ -322,7 +324,7 @@ export default function StrengthCalculatorV2() {
   const [autoApplyWandEffects, setAutoApplyWandEffects] =
     useState<AutoApplyWandEffects>(false);
 
-  const [accessoryQuality] = useState<AccessoryQuality>("rainbow");
+  const [accessoryQuality, setAccessoryQuality] = useState<AccessoryQuality>("rainbow");
 
   // 最大值模式的環境效果
   const [environmentEffects, setEnvironmentEffects] =
@@ -362,6 +364,8 @@ export default function StrengthCalculatorV2() {
     CalculatedCharacterItem[]
   >([]);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [isCalculationPaused, setIsCalculationPaused] = useState(false);
+  const calculationWorkerRef = useRef<Worker | null>(null);
   const [calculationProgress, setCalculationProgress] = useState({
     completed: 0,
     total: 0,
@@ -586,6 +590,7 @@ export default function StrengthCalculatorV2() {
       depthStats: "",
     });
     setIsCalculating(true);
+    setIsCalculationPaused(false);
 
     worker.onmessage = (event: MessageEvent<CalculationWorkerResponse>) => {
       const message = event.data;
@@ -686,8 +691,14 @@ export default function StrengthCalculatorV2() {
           ...previous,
           `${message.characterName}：${message.message}`,
         ]);
+      } else if (message.type === "paused") {
+        setIsCalculationPaused(true);
+      } else if (message.type === "resumed") {
+        setIsCalculationPaused(false);
       } else if (message.type === "complete") {
         setIsCalculating(false);
+        setIsCalculationPaused(false);
+        calculationWorkerRef.current = null;
         worker.terminate();
       }
     };
@@ -698,16 +709,23 @@ export default function StrengthCalculatorV2() {
         `計算工作執行失敗：${event.message || "未知錯誤"}`,
       ]);
       setIsCalculating(false);
+      setIsCalculationPaused(false);
+      calculationWorkerRef.current = null;
       worker.terminate();
     };
 
+    calculationWorkerRef.current = worker;
     worker.postMessage({
-      characters: appliedCharacters,
-      strengthBaseData: data.strengthBaseData,
-      snapshot: calculationSnapshot,
+      type: "start",
+      request: {
+        characters: appliedCharacters,
+        strengthBaseData: data.strengthBaseData,
+        snapshot: calculationSnapshot,
+      },
     });
 
     return () => {
+      if (calculationWorkerRef.current === worker) calculationWorkerRef.current = null;
       worker.terminate();
     };
   }, [data, calculationSnapshot, getFilteredCharacters, hasCalculated]);
@@ -1146,6 +1164,21 @@ export default function StrengthCalculatorV2() {
                     <option value={10}>10%</option>
                     <option value={8}>8%</option>
                     <option value={5}>5%</option>
+                  </select>
+                </div>
+
+                <div className="strength-v2-equipment-field">
+                  <label htmlFor="strength-v2-accessory-quality">飾品品質</label>
+
+                  <select
+                    id="strength-v2-accessory-quality"
+                    value={accessoryQuality}
+                    onChange={(event) => {
+                      setAccessoryQuality(event.target.value as AccessoryQuality);
+                    }}
+                  >
+                    <option value="gold">金色飾品</option>
+                    <option value="rainbow">彩色飾品</option>
                   </select>
                 </div>
               </div>
@@ -2485,46 +2518,71 @@ export default function StrengthCalculatorV2() {
                 當前符合條件：{filteredCharacters.length} 名角色
               </div>
 
-              <button
-                type="button"
-                className="strength-v2-calculate-button"
-                onClick={() => {
-                  setCalculationSnapshot({
-                    filters: {
-                      rarity: [...filters.rarity],
-                      element: [...filters.element],
-                      characterClass: [...filters.characterClass],
-                      attackType: [...filters.attackType],
-                    },
+              <div className="strength-v2-calculation-buttons">
+                <button
+                  type="button"
+                  className="strength-v2-calculate-button"
+                  onClick={() => {
+                    if (isCalculating) {
+                      const worker = calculationWorkerRef.current;
 
-                    calculationMode,
+                      if (worker) {
+                        // 先移除事件處理器，再終止背景工作，避免停止後仍更新畫面。
+                        worker.onmessage = null;
+                        worker.onerror = null;
+                        worker.terminate();
+                        calculationWorkerRef.current = null;
+                      }
 
-                    skillLevel,
-                    talentNode,
+                      // 停止後保留已完成的部分結果；再次按下同一按鈕即可重新計算。
+                      setIsCalculating(false);
+                      setIsCalculationPaused(false);
+                      return;
+                    }
 
-                    weaponQuality,
-                    accessoryQuality,
-                    hangingTraitDamageBonus,
-                    autoApplyWandEffects,
+                    // 開始或重新計算時，將目前畫面設定保存為本次計算快照。
+                    setCalculationSnapshot({
+                      filters: {
+                        rarity: [...filters.rarity],
+                        element: [...filters.element],
+                        characterClass: [...filters.characterClass],
+                        attackType: [...filters.attackType],
+                      },
 
-                    treatSelfHpConditionAsMet,
+                      calculationMode,
 
-                    remainingSeconds,
-                    ultimateUses,
+                      skillLevel,
+                      talentNode,
 
-                    environmentEffects: { ...environmentEffects },
+                      weaponQuality,
+                      accessoryQuality,
+                      hangingTraitDamageBonus,
+                      autoApplyWandEffects,
 
-                    enemySelections: enemySelections.map((item) => ({
-                      ...item,
-                      enemy: item.enemy ? { ...item.enemy } : null,
-                    })),
-                  });
+                      treatSelfHpConditionAsMet,
 
-                  setHasCalculated(true);
-                }}
-              >
-                {hasCalculated ? "重新計算" : "開始計算"}
-              </button>
+                      remainingSeconds,
+                      ultimateUses,
+
+                      environmentEffects: { ...environmentEffects },
+
+                      enemySelections: enemySelections.map((item) => ({
+                        ...item,
+                        enemy: item.enemy ? { ...item.enemy } : null,
+                      })),
+                    });
+
+                    setHasCalculated(true);
+                    setIsCalculationPaused(false);
+                  }}
+                >
+                  {isCalculating
+                    ? "停止計算"
+                    : hasCalculated
+                      ? "重新計算"
+                      : "開始計算"}
+                </button>
+              </div>
             </div>
 
             {isCalculating && (

@@ -14,7 +14,7 @@ import type { EngineConditionalBonus } from '../../../engine/types/effect'
 // 計算常數
 // ======================================================
 
-// 暫定值，尚未經遊戲實測確認
+// 屬性克制：優勢屬性傷害 +30%；被剋制時傷害 ×0.7。
 const DEFENSE_CONSTANT = 1000
 
 const ELEMENT_MULTIPLIERS = {

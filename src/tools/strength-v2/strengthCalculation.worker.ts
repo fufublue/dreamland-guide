@@ -91,17 +91,35 @@ type WorkerResponse =
       depthStats: string;
     }
   | { type: "character-error"; characterName: string; message: string }
+  | { type: "paused" }
+  | { type: "resumed" }
   | { type: "complete" };
 
+type WorkerCommand =
+  | { type: "start"; request: CalculationRequest }
+  | { type: "pause" }
+  | { type: "resume" };
+
 type WorkerScope = {
-  onmessage: ((event: MessageEvent<CalculationRequest>) => void) | null;
+  onmessage: ((event: MessageEvent<WorkerCommand>) => void) | null;
   postMessage: (message: WorkerResponse) => void;
 };
 
 const workerScope = self as unknown as WorkerScope;
+let paused = false;
 
-workerScope.onmessage = (event) => {
-  const { characters, strengthBaseData, snapshot } = event.data;
+function waitWhilePaused(): Promise<void> {
+  return new Promise((resolve) => {
+    const check = () => {
+      if (!paused) resolve();
+      else setTimeout(check, 50);
+    };
+    check();
+  });
+}
+
+async function runCalculation(request: CalculationRequest): Promise<void> {
+  const { characters, strengthBaseData, snapshot } = request;
 
   const enemies = snapshot.enemySelections.flatMap((item) =>
     item.enemy ? [{ ...item.enemy, id: String(item.key) }] : [],
@@ -109,7 +127,9 @@ workerScope.onmessage = (event) => {
 
   const batch: CalculatedCharacterItem[] = [];
 
-  characters.forEach((character, index) => {
+  for (let index = 0; index < characters.length; index += 1) {
+    await waitWhilePaused();
+    const character = characters[index];
     workerScope.postMessage({
       type: "character-start",
       characterName: character.name,
@@ -205,7 +225,25 @@ workerScope.onmessage = (event) => {
       completed: index + 1,
       total: characters.length,
     });
-  });
+
+    // 讓 Worker 有機會接收暫停／繼續訊息；暫停會在目前角色完成後生效。
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    await waitWhilePaused();
+  }
 
   workerScope.postMessage({ type: "complete" });
+}
+
+workerScope.onmessage = (event) => {
+  const command = event.data;
+  if (command.type === "pause") {
+    paused = true;
+    workerScope.postMessage({ type: "paused" });
+  } else if (command.type === "resume") {
+    paused = false;
+    workerScope.postMessage({ type: "resumed" });
+  } else {
+    paused = false;
+    void runCalculation(command.request);
+  }
 };
