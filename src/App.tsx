@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./styles/App.css";
 import { navigation } from "./data/navigation";
 import { toolGroups } from "./data/toolGroups";
@@ -30,7 +29,13 @@ export default function App() {
     scrollToTop,
   } = useAppNavigation();
 
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("dreamland-dark-mode") === "true";
+});
+
+useEffect(() => {
+    localStorage.setItem("dreamland-dark-mode", String(darkMode));
+}, [darkMode]);
   const showBackToTop = useBackToTop();
 
   useToolGroupScroll({
