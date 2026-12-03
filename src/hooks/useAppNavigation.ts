@@ -94,6 +94,7 @@ function updateNavigationUrl(state: NavigationState) {
     url.searchParams.delete("group");
     url.searchParams.delete("tool");
     url.searchParams.delete("database");
+    url.searchParams.delete("character");
 
     if (state.selectedToolGroupId) {
         url.searchParams.set(
