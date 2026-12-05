@@ -1,7 +1,7 @@
 {
   "success": true,
-  "updatedAt": "2026-12-02T06:51:42.879Z",
-  "count": 130,
+  "updatedAt": "2026-12-05T13:05:38.690Z",
+  "count": 131,
   "events": [
     {
       "id": "馬戲團魅影_2023-08-16",
@@ -779,8 +779,7 @@
       "name": "專屬時刻\n瑟琉[青緲仙逸]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/742744e818285a441c8a181c60d67ba782b499afef7162e8455a86357e44b904.jpg",
-        "carriage": "data/images/5b15430ca34c337ce437c7ad5f502ac88301ef7d6179f92ec60a92fd81625735.png"
+        "pool1": "data/images/742744e818285a441c8a181c60d67ba782b499afef7162e8455a86357e44b904.jpg"
       },
       "note": "",
       "link": ""
@@ -797,7 +796,8 @@
       "images": {
         "pool1": "data/images/c6861deb9c5537156054b7b5c4e7660828d2c7005376010f9b1322d0985eab24.jpg",
         "pool2": "data/images/14ad37cae34327bd2c161c5d4ca2f01fb1f5b7d76476331c40de62e57247557b.jpg",
-        "freeCharacter": "data/images/3e47e63b91e8e8c090c83ee04d855f228e39ecd0bf2e57f67fc3cda94861f9c1.jpg"
+        "freeCharacter": "data/images/3e47e63b91e8e8c090c83ee04d855f228e39ecd0bf2e57f67fc3cda94861f9c1.jpg",
+        "carriage": "data/images/5b15430ca34c337ce437c7ad5f502ac88301ef7d6179f92ec60a92fd81625735.png"
       },
       "note": "",
       "link": ""
@@ -827,8 +827,7 @@
       "name": "專屬時刻\n以剎[風雪散時]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/47d4ac00dcc0795f16ccaeaeefec6bbec71abf6a45c5c69fd9722d785cfcfcfc.jpg",
-        "carriage": "data/images/ce6a1b63c0883dc125e6396013e4d6eb417214f5f3e34501f08d30a5032cbe5a.png"
+        "pool1": "data/images/47d4ac00dcc0795f16ccaeaeefec6bbec71abf6a45c5c69fd9722d785cfcfcfc.jpg"
       },
       "note": "",
       "link": ""
@@ -844,7 +843,8 @@
       "type": "限時活動",
       "images": {
         "pool1": "data/images/de63fec340f15b455613e2c3719184031379fb8eff92cb225a0a4dffef3bfe51.jpg",
-        "freeCharacter": "data/images/c2ede9516132634d8b837c689b70f5b436afe0abad9427b6c33045f5f37c5181.jpg"
+        "freeCharacter": "data/images/c2ede9516132634d8b837c689b70f5b436afe0abad9427b6c33045f5f37c5181.jpg",
+        "carriage": "data/images/ce6a1b63c0883dc125e6396013e4d6eb417214f5f3e34501f08d30a5032cbe5a.png"
       },
       "note": "",
       "link": ""
@@ -876,8 +876,7 @@
       "images": {
         "pool1": "data/images/7afa4650c98e7f499251fab6d242091f8cd7293a6fc7d6eab9d6323d8e74b9a2.jpg",
         "pool2": "data/images/a05ae31a76e33c6b6f8acfcee5167aa6df4079b7c504c8c7197cd979e77bcef4.jpg",
-        "freeCharacter": "data/images/9abc90cf0c6a4df096eb8dd8247fcbd16c3baa52566eaebd8149bcd3f4c52169.jpg",
-        "carriage": "data/images/73630111a3bbe7db9d9e6f6d2e3ea1794ffd652bc748fb10d2d0ba145e900a86.png"
+        "freeCharacter": "data/images/9abc90cf0c6a4df096eb8dd8247fcbd16c3baa52566eaebd8149bcd3f4c52169.jpg"
       },
       "note": "",
       "link": ""
@@ -892,7 +891,8 @@
       "name": "特別邀約\n京彥",
       "type": "特別邀約",
       "images": {
-        "freeCharacter": "data/images/d57f2f2195bc84053ffbf0b5862d0d0d8111cb5b8ce2d51acc38b4ce9cdc3176.jpg"
+        "freeCharacter": "data/images/d57f2f2195bc84053ffbf0b5862d0d0d8111cb5b8ce2d51acc38b4ce9cdc3176.jpg",
+        "carriage": "data/images/73630111a3bbe7db9d9e6f6d2e3ea1794ffd652bc748fb10d2d0ba145e900a86.png"
       },
       "note": "",
       "link": ""
@@ -924,8 +924,7 @@
       "images": {
         "pool1": "data/images/8e764be8dc80df79d7159690da029656f5fa28dc18e3da604b253b72f59bbbbf.jpg",
         "pool2": "data/images/90400355a98b13d2f7aac45c245e8e28a43a3076cd8f5da74c1f3d64d237478b.jpg",
-        "freeCharacter": "data/images/20b45eca697749d7e82c36a1c13e99d0bc197fd3b92c8dd97b37f24e6c880abb.jpg",
-        "carriage": "data/images/83d40f113109162428abe832635e4430c172d83d53633e97b8c87198c4a40ce9.png"
+        "freeCharacter": "data/images/20b45eca697749d7e82c36a1c13e99d0bc197fd3b92c8dd97b37f24e6c880abb.jpg"
       },
       "note": "",
       "link": ""
@@ -942,7 +941,8 @@
       "images": {
         "pool1": "data/images/f689ec8ef01d2934f40e7b9f256b82b759dbc30bb81fa186e645b3013230f152.jpg",
         "pool2": "data/images/038a57b1c25c69e6ab9e9f060d0d54765571f3768c39164480a748ffa7cb178c.jpg",
-        "freeCharacter": "data/images/373391c77ff26762e9ae20ac52bb02230d2b19d565e44b1e6c7092d6395cd0c9.jpg"
+        "freeCharacter": "data/images/373391c77ff26762e9ae20ac52bb02230d2b19d565e44b1e6c7092d6395cd0c9.jpg",
+        "carriage": "data/images/83d40f113109162428abe832635e4430c172d83d53633e97b8c87198c4a40ce9.png"
       },
       "note": "",
       "link": ""
@@ -974,8 +974,7 @@
       "images": {
         "pool1": "data/images/a05aad9278f4bb27179a288c0c31972501b1b0580d2ddd180c0c1987f24affb4.jpg",
         "pool2": "data/images/c5ce731b83deec20d720151eae82b534cf4c49527483e2c0c40e054adae88175.jpg",
-        "freeCharacter": "data/images/40a7209115a9ae4908ba5dc435341bfc88276502353159f22db72e61c0f5f779.jpg",
-        "carriage": "data/images/7656a502b5bdcef5bf963d36e49310ba6648b9102a7820a452efcbb8ee33122a.png"
+        "freeCharacter": "data/images/40a7209115a9ae4908ba5dc435341bfc88276502353159f22db72e61c0f5f779.jpg"
       },
       "note": "",
       "link": ""
@@ -990,7 +989,8 @@
       "name": "專屬時刻\n伊斯雷爾[湛藍誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/17bb6eabe930bb71191c035208cb8df68bca1a1a6ed5aa1304506ce00719caaa.jpg"
+        "pool1": "data/images/17bb6eabe930bb71191c035208cb8df68bca1a1a6ed5aa1304506ce00719caaa.jpg",
+        "carriage": "data/images/7656a502b5bdcef5bf963d36e49310ba6648b9102a7820a452efcbb8ee33122a.png"
       },
       "note": "",
       "link": ""
@@ -1022,8 +1022,7 @@
       "images": {
         "pool1": "data/images/3f3058516416aa927b3c8c1433939344224b837f87e17779200229d30cf6e640.jpg",
         "pool2": "data/images/7deffc1f3bf0e7432db4c9733c6fb60003b6a0ac6e934839b8fedd9f0ef8b604.jpg",
-        "freeCharacter": "data/images/62f2709539a5de3abed9602bf9e32c44fbed509c053a423ea6009f93306fc73a.jpg",
-        "carriage": "data/images/39872193390fedf141b905d0c4820f47241a8ac41c067bc437e771ad3672280e.png"
+        "freeCharacter": "data/images/62f2709539a5de3abed9602bf9e32c44fbed509c053a423ea6009f93306fc73a.jpg"
       },
       "note": "",
       "link": ""
@@ -1038,7 +1037,8 @@
       "name": "專屬時刻\n繆爾夏[琥珀誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/9b235332fbc14936e8c719e82a8d571bfbf6021bc4511ff2ee9f76113e288b4d.jpg"
+        "pool1": "data/images/9b235332fbc14936e8c719e82a8d571bfbf6021bc4511ff2ee9f76113e288b4d.jpg",
+        "carriage": "data/images/39872193390fedf141b905d0c4820f47241a8ac41c067bc437e771ad3672280e.png"
       },
       "note": "",
       "link": ""
@@ -1560,8 +1560,7 @@
       "name": "專屬時刻\n獠夜[灼紅誓約]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/3067fee4ed0f1e5acf99f14d034a6189239717c8cb900e6b5a8d0cbbb1d3349e.jpg",
-        "carriage": "data/images/636d24bead882890dd7f8114f1044f0603ae9aa70ace97a3ff68d7dba3ae31ee.png"
+        "pool1": "data/images/3067fee4ed0f1e5acf99f14d034a6189239717c8cb900e6b5a8d0cbbb1d3349e.jpg"
       },
       "note": "",
       "link": ""
@@ -1576,7 +1575,8 @@
       "name": "專屬時刻\n恩貝爾[輪盤籌碼]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/f089111543328fa8f5dab7a9eadc94f4e1dfa08b6c2df492977f2a9ba6cce960.jpg"
+        "pool1": "data/images/f089111543328fa8f5dab7a9eadc94f4e1dfa08b6c2df492977f2a9ba6cce960.jpg",
+        "carriage": "data/images/636d24bead882890dd7f8114f1044f0603ae9aa70ace97a3ff68d7dba3ae31ee.png"
       },
       "note": "",
       "link": ""
@@ -1640,8 +1640,7 @@
       "images": {
         "pool1": "data/images/af802bc7a5efa3217ecd5badbe8ab9a74623bdfb8fef497074003a52ad01729e.jpg",
         "pool2": "data/images/666fdfba532dbd976051cdfac7d0df2024e3f009742d3892cd69a047b709bea9.jpg",
-        "freeCharacter": "data/images/9abc90cf0c6a4df096eb8dd8247fcbd16c3baa52566eaebd8149bcd3f4c52169.jpg",
-        "carriage": "data/images/6ee9a92b0187e2ba11fcfbabd30b8e24a5b9a1c48c51b8bfb84ae9fdb59d7cb2.png"
+        "freeCharacter": "data/images/9abc90cf0c6a4df096eb8dd8247fcbd16c3baa52566eaebd8149bcd3f4c52169.jpg"
       },
       "note": "",
       "link": ""
@@ -1656,7 +1655,8 @@
       "name": "專屬時刻\n德米安[拂曉兔耳]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/c5996d7d5fdac25f89b3efe725f18d3bad6f63acce8caefa0c2b076fcd21d75b.jpg"
+        "pool1": "data/images/c5996d7d5fdac25f89b3efe725f18d3bad6f63acce8caefa0c2b076fcd21d75b.jpg",
+        "carriage": "data/images/6ee9a92b0187e2ba11fcfbabd30b8e24a5b9a1c48c51b8bfb84ae9fdb59d7cb2.png"
       },
       "note": "",
       "link": ""
@@ -1688,8 +1688,7 @@
       "images": {
         "pool1": "data/images/9ab5085997ea225786674edee81d2905aaa55c9e2edc82d9cc34d35956e4d7b8.jpg",
         "pool2": "data/images/5fdbf21a2a22b8923448745607eabbea425273edb79296a5498bbcaf8b6dd64d.jpg",
-        "freeCharacter": "data/images/b2e19b599eb51d99f7c4a58459acdcdf4e49cbcfe523834be09cec52f3069c16.jpg",
-        "carriage": "data/images/0a054ccf977392f62b84344f40e65bdf054dcfa6e6e03afb5e6b98fe1077eef6.png"
+        "freeCharacter": "data/images/b2e19b599eb51d99f7c4a58459acdcdf4e49cbcfe523834be09cec52f3069c16.jpg"
       },
       "note": "",
       "link": ""
@@ -1704,7 +1703,8 @@
       "name": "專屬時刻\n瑟琉[青緲仙逸]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/742744e818285a441c8a181c60d67ba782b499afef7162e8455a86357e44b904.jpg"
+        "pool1": "data/images/742744e818285a441c8a181c60d67ba782b499afef7162e8455a86357e44b904.jpg",
+        "carriage": "data/images/0a054ccf977392f62b84344f40e65bdf054dcfa6e6e03afb5e6b98fe1077eef6.png"
       },
       "note": "",
       "link": ""
@@ -1847,8 +1847,7 @@
       "images": {
         "pool1": "data/images/03a9702acafbd59df1c6926e1c146e9a3ae7fd1e8393da5630d793fb03dcafb0.jpg",
         "pool2": "data/images/862e2e533a08c6aa3801be74081a851e65584aab6629610a3a7ecb0e3a703bad.jpg",
-        "freeCharacter": "data/images/4692608d120475322198ecfa301ac5afd3af2a5885f3175a69022842f429b3cf.jpg",
-        "carriage": "data/images/3fc86c66765efabf547ee2d66fdcbffe3f280c3c7a324253ec7e83da84cb86b4.png"
+        "freeCharacter": "data/images/4692608d120475322198ecfa301ac5afd3af2a5885f3175a69022842f429b3cf.jpg"
       },
       "note": "",
       "link": ""
@@ -1863,7 +1862,8 @@
       "name": "專屬時刻\n枯霧[惡意禱告]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/ded6ef12af4e053aff316be5b615c721bcd077a17c248972b6fdf8a0bd8b9ca3.jpg"
+        "pool1": "data/images/ded6ef12af4e053aff316be5b615c721bcd077a17c248972b6fdf8a0bd8b9ca3.jpg",
+        "carriage": "data/images/3fc86c66765efabf547ee2d66fdcbffe3f280c3c7a324253ec7e83da84cb86b4.png"
       },
       "note": "",
       "link": ""
@@ -1926,8 +1926,7 @@
       "type": "主線劇情",
       "images": {
         "pool1": "data/images/2a7fbb244df4343ae92c961823d7f2ee8f27fc636730f77602af05eb8a1e1684.png",
-        "pool2": "data/images/2baa1568b2df293c77a16b2f7fa9d537411403aa8c40e91290614c6b5bc91ae1.png",
-        "carriage": "data/images/3becfc593150e9ce0511ff21f34ac3fdcef846f50468b935d67bfff960e599cf.png"
+        "pool2": "data/images/2baa1568b2df293c77a16b2f7fa9d537411403aa8c40e91290614c6b5bc91ae1.png"
       },
       "note": "",
       "link": ""
@@ -1942,7 +1941,8 @@
       "name": "專屬時刻\n洛蜜歐[暮夜沉醉]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/cbc5f8ade3ed2862ea66de7f3208b1f2ba70d75116c91d1a288d99acd0097310.png"
+        "pool1": "data/images/cbc5f8ade3ed2862ea66de7f3208b1f2ba70d75116c91d1a288d99acd0097310.png",
+        "carriage": "data/images/3becfc593150e9ce0511ff21f34ac3fdcef846f50468b935d67bfff960e599cf.png"
       },
       "note": "",
       "link": ""
@@ -1974,8 +1974,7 @@
       "images": {
         "pool1": "data/images/b8c925be3f0abf21c0d8c81a23e0252154a8830087db0a379d2c8810449940b8.png",
         "pool2": "data/images/bd16b0268b5e4dec6b989ec9f0fff7507d1407baab080047a0b2c18001f304d7.png",
-        "freeCharacter": "data/images/d84e12281d4a15a9d67c4e12de6433739b9db460123248e965c19b969e8f4023.jpg",
-        "carriage": "data/images/969d6aaffef707776b8d3535245c07b3b031b3d0fd24a0b95f0f0ca0518cdb3b.png"
+        "freeCharacter": "data/images/d84e12281d4a15a9d67c4e12de6433739b9db460123248e965c19b969e8f4023.jpg"
       },
       "note": "",
       "link": ""
@@ -1990,7 +1989,8 @@
       "name": "專屬時刻\n吉露安[揚帆啟航]",
       "type": "專屬時刻",
       "images": {
-        "pool1": "data/images/5ae5d485c40e145cfe5b4fd16305c28e714c262775e8464c9274e163f7e604d6.png"
+        "pool1": "data/images/5ae5d485c40e145cfe5b4fd16305c28e714c262775e8464c9274e163f7e604d6.png",
+        "carriage": "data/images/969d6aaffef707776b8d3535245c07b3b031b3d0fd24a0b95f0f0ca0518cdb3b.png"
       },
       "note": "",
       "link": ""
@@ -2086,6 +2086,19 @@
       "images": {
         "pool1": "data/images/7906940682bdff464a62d3599f5beca2144bcf17dbc8e4b670063bb626cd9e51.jpg"
       },
+      "note": "",
+      "link": ""
+    },
+    {
+      "id": "湖心的黑白序曲_2026-12-09",
+      "cnStartDate": "2026-12-09",
+      "startDate": "2028/08/23",
+      "endDate": "2028/09/06",
+      "dateText": "2028/08/23~2028/09/06",
+      "rerun": "非復刻",
+      "name": "湖心的黑白序曲",
+      "type": "限時活動",
+      "images": {},
       "note": "",
       "link": ""
     }
