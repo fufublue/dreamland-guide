@@ -14,7 +14,7 @@
  */
 export const DATA_VERSIONS = {
   // GAS：角色資料（物理與魔法共用同一個版本）
-  characterData: "4",
+  characterData: "5",
 
   // GAS：混池資料
   poolData: "1",
@@ -26,7 +26,7 @@ export const DATA_VERSIONS = {
   talentMultiplierData: "2",
 
   // GitHub activities.json（新版穩定 ID 與活動圖片相對路徑）
-  activityData: "8",
+  activityData: "9",
 
   // Google 試算表發布的敵人與技能 CSV
   monsterCsv: "4",
