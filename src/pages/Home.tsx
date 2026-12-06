@@ -27,9 +27,7 @@ export default function Home({
 
                     <h1>歡迎來到夢樂園資料站</h1>
 
-                    <p>
-                        整理遊戲資訊、活動資料與實用工具。
-                    </p>
+                    <p>整理活動排程、角色資料與小工具。</p>
                 </div>
             </section>
 
