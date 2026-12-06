@@ -68,7 +68,7 @@ export default function ToolsPage({
             <PageHeader
                 icon={<Icon name={icon} />}
                 title="工具中心"
-                description={"內含資源計算、資料查詢到角色分析等實用工具。"}
+                description={"內含資源計算、資料查詢到角色分析等小工具。"}
                 size="large"
                 as="h1"
             />
