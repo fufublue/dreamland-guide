@@ -18,61 +18,68 @@ export default function Home({
     );
 
     return (
-        <div className="home-page">
-            <section className="welcome-section">
-                <div className="welcome-content">
-                    <span className="welcome-label">
-                        DREAMLAND GUIDE
-                    </span>
+      <div className="home-page">
+        <section className="welcome-section">
+          <div className="welcome-content">
+          </div>
+        </section>
 
-                    <h1>歡迎來到夢樂園資料站</h1>
+        <section className="section-block">
+          <div className="section-heading">
+            <PageHeader
+              title="功能分類"
+              description="選擇想使用的功能，開始探索夢樂園。"
+              size="medium"
+              as="h2"
+              iconVariant="plain"
+            />
+          </div>
 
-                    <p>整理活動排程、角色資料與小工具。</p>
-                </div>
-            </section>
+          <div className="category-grid">
+            {categories.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="category-card"
+                onClick={() => onNavigate(item.id)}
+              >
+                <span className="category-icon">
+                  <Icon name={item.icon} />
+                </span>
 
-            <section className="section-block">
-                <div className="section-heading">
-                    <PageHeader
-                        title="功能分類"
-                        description="選擇想使用的功能，開始探索夢樂園。"
-                        size="medium"
-                        as="h2"
-                        iconVariant="plain"
-                    />
-                </div>
+                <span className="category-text">
+                  <span className="category-title">{item.label}</span>
 
-                <div className="category-grid">
-                    {categories.map((item) => (
-                        <button
-                            key={item.id}
-                            type="button"
-                            className="category-card"
-                            onClick={() => onNavigate(item.id)}
-                        >
-                            <span className="category-icon">
-                                <Icon name={item.icon} />
-                            </span>
+                  <span className="category-description">
+                    {item.description}
+                  </span>
+                </span>
 
-                            <span className="category-text">
-                                <span className="category-title">
-                                    {item.label}
-                                </span>
+                <span className="category-arrow">→</span>
+              </button>
+            ))}
+          </div>
+        </section>
 
-                                <span className="category-description">
-                                    {item.description}
-                                </span>
-                            </span>
+        <DataVersionInfo />
 
-                            <span className="category-arrow">
-                                →
-                            </span>
-                        </button>
-                    ))}
-                </div>
-            </section>
+        <section className="data-version-section" aria-label="特別感謝">
+          <div className="data-version-heading">
+            <h2>特別感謝</h2>
+          </div>
 
-            <DataVersionInfo />
-        </div>
+          <div className="data-version-grid">
+            {[
+              { label: "角色資料蒐集", name: "@mookhyang" },
+              { label: "活動排程整理", name: "@0.1" },
+            ].map((item) => (
+              <div className="data-version-item" key={item.label}>
+                <span className="data-version-label">{item.label}</span>
+                <strong className="data-version-number">{item.name}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     );
 }
