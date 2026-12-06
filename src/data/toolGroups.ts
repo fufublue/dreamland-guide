@@ -29,13 +29,13 @@ export const toolGroups: ToolGroup[] = [
     },
     {
         id: "lookup",
-        title: "遊戲資料查詢",
-        description: "查找遊戲內各項功能及資訊",
+        title: "效果資料查詢",
+        description: "查找遊戲內技能效果及對應角色",
         tools: [
             {
                 id: "function-search",
                 title: "功能查找",
-                description: "搜尋遊戲內各項功能及資訊",
+                description: "查找擁有目標效果的角色",
                 icon: "function-search.svg",
             },
         ],
