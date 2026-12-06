@@ -1,400 +1,470 @@
 /* ===== 首頁歡迎區 ===== */
 
 .welcome-section {
-    position: relative;
-    overflow: hidden;
-    padding: 48px 45px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 48px 45px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  min-height: 0;
+  aspect-ratio: 4 / 1;
+  padding: 0;
 
-    background:
-        linear-gradient(115deg,
-            #FFFFFF 0%,
-            #F8F2FC 42%,
-            #EDE1F5 75%,
-            #F8EAF2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  background-image: url("/images/home-cover.png");
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
 }
 
 /* 裝飾文字 */
 .welcome-section::after {
-    position: absolute;
-    right: 55px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 150px;
-    font-weight: 700;
+  position: absolute;
+  right: 55px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 150px;
+  font-weight: 700;
 
-    background: linear-gradient(135deg,
-            #8052B8 0%,
-            #A66BC9 50%,
-            #D77FAF 100%);
+  background: linear-gradient(135deg, #8052b8 0%, #a66bc9 50%, #d77faf 100%);
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 
-    opacity: 0.42;
-    pointer-events: none;
+  opacity: 0.42;
+  pointer-events: none;
 }
 
 .welcome-label {
-    color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 650;
-    
+  position: relative;
+  z-index: 1;
+  color: #68458f;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 750;
 }
 
 .welcome-section h1 {
-    position: relative;
-    z-index: 1;
-    margin: 17px 0 12px;
-    display: block;
-    width: fit-content;
-    font-size: 36px;
-    font-weight: 550;
-    letter-spacing: 1.5px;
+  position: relative;
+  z-index: 1;
+  margin: 17px 0 12px;
+  display: block;
+  width: fit-content;
+  font-size: 36px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
 
-    background: linear-gradient(90deg,
-            #8966C1 0%,
-            #B184D1 50%,
-            #e29abe 100%);
+  background: linear-gradient(90deg, #65418f 0%, #8655a9 50%, #b45e91 100%);
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .welcome-section p {
-    position: relative;
-    z-index: 1;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-
+  position: relative;
+  z-index: 1;
+  color: #514858;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.9;
 }
 
 /* ===== 首頁區塊標題 ===== */
 
 .section-block {
-    margin-top: 42px;
+  margin-top: 42px;
 }
 
 .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
 }
 
 .section-heading h2 {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 650;
-    letter-spacing: 0.5px;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
 }
 
 .section-heading p {
-    margin: 7px 0 0;
-    color: var(--muted);
-    font-size: 12px;
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 /* ===== 首頁功能分類卡片 ===== */
 
 .category-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .category-card {
-    position: relative;
-    min-height: 90px;
-    padding: 16px 22px;
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 16px;
-    gap: 16px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-    transition:
-        border-color 0.2s,
-        transform 0.2s,
-        box-shadow 0.2s,
-        background 0.2s;
+  position: relative;
+  min-height: 90px;
+  padding: 16px 22px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
 
 .category-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(70, 58, 44, 0.07);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(70, 58, 44, 0.07);
 }
 
 .dark .category-card:hover {
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
 }
 
 .category-icon {
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--accent-bg);
-    color: var(--accent);
-    font-size: 22px;
-    flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 22px;
+  flex-shrink: 0;
 }
 
 .category-title {
-    font-size: 15px;
-    font-weight: 650;
+  font-size: 15px;
+  font-weight: 650;
 }
 
 .category-text {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    gap: 6px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
 }
 
 .category-description {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .category-arrow {
-    position: absolute;
-    right: 23px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent);
-    font-size: 18px;
-    transition: transform 0.2s;
+  position: absolute;
+  right: 23px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 18px;
+  transition: transform 0.2s;
 }
 
 .category-card:hover .category-arrow {
-    transform: translate(4px, -50%);
+  transform: translate(4px, -50%);
 }
 
 /* ===== 首頁使用說明 ===== */
 
 .info-panel {
-    padding: 24px 26px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2;
+  padding: 24px 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
 }
 
 .info-panel p {
-    margin: 0 0 8px;
+  margin: 0 0 8px;
 }
 
 .info-panel p:last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 /* ===== 首頁手機版 ===== */
 
 @media (max-width: 760px) {
-    .welcome-section {
-        padding: 34px 24px;
-        border-radius: 16px;
-    }
+  .welcome-section {
+    min-height: unset;
+    aspect-ratio: 4 / 1.3;
+    padding: 0;
+    border-radius: 16px;
 
-    .welcome-section::after {
-        right: 10px;
-        font-size: 105px;
-    }
+    background-size: 140%;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+  }
 
-    .welcome-section h1 {
-        font-size: 27px;
-    }
+  .welcome-section::after {
+    right: 10px;
+    font-size: 105px;
+  }
 
-    .welcome-section p {
-        max-width: 260px;
-        font-size: 13px;
-    }
+  .welcome-section h1 {
+    font-size: 27px;
+  }
 
-    .section-block {
-        margin-top: 32px;
-    }
+  .welcome-section p {
+    max-width: 260px;
+    font-size: 13px;
+  }
 
-    .section-heading h2 {
-        font-size: 17px;
-    }
+  .section-block {
+    margin-top: 32px;
+  }
 
-    .category-grid {
-        grid-template-columns: 1fr;
-        gap: 11px;
-    }
+  .section-heading h2 {
+    font-size: 17px;
+  }
 
-    .category-card {
-        min-height: 90px;
-        padding: 16px 21px;
-    }
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
 
-    .category-arrow {
-        right: 20px;
-        top: 50%;
-        bottom: auto;
-    }
+  .category-card {
+    min-height: 90px;
+    padding: 16px 21px;
+  }
 
-    .info-panel {
-        padding: 19px;
-    }
+  .category-arrow {
+    right: 20px;
+    top: 50%;
+    bottom: auto;
+  }
+
+  .info-panel {
+    padding: 19px;
+  }
 }
 
 /* ===== 小螢幕微調 ===== */
 
 @media (max-width: 380px) {
-    .welcome-section {
-        padding: 29px 19px;
-    }
+  .welcome-section {
+    min-height: 280px;
+    padding: 29px 19px;
+  }
 
-    .welcome-section h1 {
-        font-size: 24px;
-    }
+  .welcome-section h1 {
+    font-size: 24px;
+  }
 }
 
 /* ===== 首頁夜間模式 ===== */
 
 .dark .welcome-section {
-    background:
-        radial-gradient(circle at 90% 20%,
-            rgba(177, 132, 209, 0.16),
-            transparent 35%),
-        linear-gradient(115deg,
-            #292333 0%,
-            #332A40 45%,
-            #3B2E43 75%,
-            #382C3B 100%);
+  background-image: url("/images/home-cover-night.png");
+  background-size: cover;
+  background-position: center 5%;
+  background-repeat: no-repeat;
+}
+
+/* 夜間模式淡色遮罩 */
+.dark .welcome-section::before {
+  background: linear-gradient(
+    90deg,
+    rgba(35, 29, 43, 0.38) 0%,
+    rgba(35, 29, 43, 0.22) 55%,
+    rgba(35, 29, 43, 0) 100%
+  );
+}
+
+@media (max-width: 760px) {
+  .dark .welcome-section {
+    min-height: unset;
+    aspect-ratio: 4 / 1.3;
+    padding: 0;
+    border-radius: 16px;
+
+    background-size: 120%;
+    background-position: center 5%;
+    background-repeat: no-repeat;
+  }
+
+  .dark .welcome-section::before {
+    width: 75%;
+    background: linear-gradient(
+      90deg,
+      rgba(35, 29, 43, 0.32) 0%,
+      rgba(35, 29, 43, 0.16) 65%,
+      rgba(35, 29, 43, 0) 100%
+    );
+  }
 }
 
 /* 夜間模式裝飾文字 */
 .dark .welcome-section::after {
-    background: linear-gradient(135deg,
-            #D8B8FF 0%,
-            #E6BDF2 50%,
-            #F3B9D7 100%);
+  background: linear-gradient(135deg, #d8b8ff 0%, #e6bdf2 50%, #f3b9d7 100%);
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 
-    opacity: 0.38;
+  opacity: 0.38;
 }
 
-/* 夜間模式主標題 */
+.dark .welcome-label {
+  color: #dfc5f5;
+}
+
 .dark .welcome-section h1 {
-    background: linear-gradient(90deg,
-            #C5A5E8 0%,
-            #D6B5E9 50%,
-            #EABBD5 100%);
+  background: linear-gradient(90deg, #d5b8f5 0%, #e3bce9 50%, #f0b9d5 100%);
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
+
+.dark .welcome-section p {
+  color: #f0e8f5;
+}
+
 /* ===== 首頁資料版本資訊 ===== */
 
 .data-version-section {
-    margin-top: 38px;
-    padding: 20px 22px 16px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
+  margin-top: 38px;
+  padding: 20px 22px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
 }
 
 .data-version-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
 }
 
 .data-version-heading h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 650;
-    letter-spacing: 0.3px;
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
 }
 
 .data-version-heading > span {
-    color: var(--muted);
-    font-size: 11px;
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .data-version-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .data-version-item {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 9px;
-    background: var(--surface-soft);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
 }
 
 .data-version-label {
-    min-width: 0;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.5;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .data-version-number {
-    flex-shrink: 0;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .data-version-note {
-    margin: 13px 0 0;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.6;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 @media (max-width: 760px) {
-    .data-version-section {
-        margin-top: 30px;
-        padding: 17px 16px 14px;
-    }
+  .data-version-section {
+    margin-top: 30px;
+    padding: 17px 16px 14px;
+  }
 
-    .data-version-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
+  .data-version-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 
-    .data-version-item {
-        padding: 9px 10px;
-    }
+  .data-version-item {
+    padding: 9px 10px;
+  }
+
+  .data-version-label,
+  .data-version-number {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 380px) {
-    .data-version-grid {
-        grid-template-columns: 1fr;
-    }
+  .data-version-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .data-version-label,
+  .data-version-number {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .data-version-section {
+    margin-top: 30px;
+    padding: 17px 16px 14px;
+  }
+
+  .data-version-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .data-version-item {
+    padding: 9px 10px;
+  }
 }
