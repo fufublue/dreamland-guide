@@ -26,7 +26,7 @@ export const DATA_VERSIONS = {
   talentMultiplierData: "2",
 
   // GitHub activities.json（新版穩定 ID 與活動圖片相對路徑）
-  activityData: "9",
+  activityData: "10",
 
   // Google 試算表發布的敵人與技能 CSV
   monsterCsv: "4",
