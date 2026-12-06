@@ -34,7 +34,7 @@ export default function DataVersionInfo() {
         </div>
 
         <p className="data-version-note">
-          資料版本更新時，網站會依各資料來源的快取設定重新取得資料。
+          資料版本更新時，網站會依各資料來源的快取設定重新取得資料。目前計畫每7~14天更新一次版本，屆時請重新整理網站。
         </p>
       </section>
     );
