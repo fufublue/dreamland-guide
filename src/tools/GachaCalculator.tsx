@@ -373,7 +373,7 @@ export default function GachaCalculator() {
                 <h2>計算條件</h2>
 
                 <p className="gacha-hint">
-                    選擇課金方案與目標活動，估算活動開始前或結束前可累積的抽卡資源。
+                    選擇課金方案與目標活動，估算活動開始前或結束前可累積的抽卡資源。※僅供參考，請以實際為準
                 </p>
 
                 <div className="gacha-condition-section">
